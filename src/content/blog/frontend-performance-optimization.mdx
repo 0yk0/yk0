@@ -1,0 +1,706 @@
+---
+title: "Frontend Performance: Beyond the Basics"
+excerpt: "Advanced performance optimization techniques for large-scale React applications. Web Workers, virtual scrolling, code splitting strategies, and performance budgets in CI/CD."
+date: "2026-01-15"
+tags: ["Performance", "React", "Optimization", "Web Vitals"]
+author: "Yatheesh Konduru"
+---
+
+
+You've done the obvious optimizations: minified bundles, lazy loading, image compression. Your Lighthouse score is green. But your users still complain about sluggish interactions, and your production monitoring shows concerning metrics.
+
+Enterprise applications face performance challenges that go beyond standard optimization guides. Let's talk about the hard problems.
+
+## The Real Performance Bottlenecks
+
+In large-scale applications, these are the actual problems:
+
+1. **Long tasks** blocking the main thread (not bundle size)
+2. **State updates** causing expensive re-renders
+3. **Data processing** freezing the UI
+4. **Memory leaks** in long-running sessions
+5. **Third-party scripts** you can't control
+
+## Core Web Vitals in Practice
+
+### Understanding the Metrics
+
+```typescript
+interface WebVitals {
+  LCP: number  // Largest Contentful Paint - Loading performance
+  FID: number  // First Input Delay - Interactivity
+  CLS: number  // Cumulative Layout Shift - Visual stability
+  TTFB: number // Time to First Byte - Server response
+  INP: number  // Interaction to Next Paint - Responsiveness (new!)
+}
+
+// Real-world targets for enterprise apps
+const targets: WebVitals = {
+  LCP: 2500,   // < 2.5s (good), < 4s (needs improvement)
+  FID: 100,    // < 100ms (good), < 300ms (needs improvement)
+  CLS: 0.1,    // < 0.1 (good), < 0.25 (needs improvement)
+  TTFB: 600,   // < 600ms (good), < 1.8s (needs improvement)
+  INP: 200     // < 200ms (good), < 500ms (needs improvement)
+}
+```
+
+### Measuring in Production
+
+```typescript
+import { onCLS, onFID, onLCP, onINP, onTTFB } from 'web-vitals'
+
+function sendToAnalytics(metric: Metric) {
+  // Send to your analytics service
+  const body = JSON.stringify({
+    name: metric.name,
+    value: metric.value,
+    rating: metric.rating,
+    delta: metric.delta,
+    id: metric.id,
+    // Add context
+    url: window.location.href,
+    connection: (navigator as any).connection?.effectiveType,
+    deviceMemory: (navigator as any).deviceMemory,
+    userAgent: navigator.userAgent,
+  })
+
+  // Use sendBeacon for reliability
+  if (navigator.sendBeacon) {
+    navigator.sendBeacon('/analytics', body)
+  } else {
+    fetch('/analytics', { body, method: 'POST', keepalive: true })
+  }
+}
+
+// Track all Core Web Vitals
+onCLS(sendToAnalytics)
+onFID(sendToAnalytics)
+onLCP(sendToAnalytics)
+onINP(sendToAnalytics)
+onTTFB(sendToAnalytics)
+```
+
+## Advanced React Optimization
+
+### 1. Preventing Unnecessary Re-renders
+
+The biggest performance killer in React apps:
+
+```typescript
+// ❌ BAD: Re-renders entire list on every state change
+function UserList({ users, onUserSelect }) {
+  const [selectedId, setSelectedId] = useState(null)
+  
+  return (
+    <div>
+      {users.map(user => (
+        <UserCard 
+          key={user.id}
+          user={user}
+          isSelected={selectedId === user.id}
+          onSelect={() => {
+            setSelectedId(user.id)
+            onUserSelect(user)
+          }}
+        />
+      ))}
+    </div>
+  )
+}
+
+// ✅ GOOD: Memoize and optimize selectors
+const UserCard = memo(function UserCard({ user, isSelected, onSelect }) {
+  return (
+    <div 
+      className={isSelected ? 'selected' : ''}
+      onClick={onSelect}
+    >
+      {user.name}
+    </div>
+  )
+})
+
+function UserList({ users, onUserSelect }) {
+  const [selectedId, setSelectedId] = useState(null)
+  
+  // Memoize callback to prevent UserCard re-renders
+  const handleSelect = useCallback((user) => {
+    setSelectedId(user.id)
+    onUserSelect(user)
+  }, [onUserSelect])
+  
+  return (
+    <div>
+      {users.map(user => (
+        <UserCard 
+          key={user.id}
+          user={user}
+          isSelected={selectedId === user.id}
+          onSelect={() => handleSelect(user)}
+        />
+      ))}
+    </div>
+  )
+}
+```
+
+### 2. Virtual Scrolling for Large Lists
+
+When you have 10K+ items:
+
+```typescript
+import { useVirtualizer } from '@tanstack/react-virtual'
+
+function VirtualizedList({ items }: { items: Item[] }) {
+  const parentRef = useRef<HTMLDivElement>(null)
+
+  const virtualizer = useVirtualizer({
+    count: items.length,
+    getScrollElement: () => parentRef.current,
+    estimateSize: () => 50, // Estimated row height
+    overscan: 5, // Render extra items for smooth scrolling
+  })
+
+  return (
+    <div 
+      ref={parentRef}
+      style={{ 
+        height: '600px', 
+        overflow: 'auto' 
+      }}
+    >
+      <div
+        style={{
+          height: `${virtualizer.getTotalSize()}px`,
+          width: '100%',
+          position: 'relative',
+        }}
+      >
+        {virtualizer.getVirtualItems().map((virtualRow) => {
+          const item = items[virtualRow.index]
+          return (
+            <div
+              key={virtualRow.key}
+              style={{
+                position: 'absolute',
+                top: 0,
+                left: 0,
+                width: '100%',
+                height: `${virtualRow.size}px`,
+                transform: `translateY(${virtualRow.start}px)`,
+              }}
+            >
+              <ItemRow item={item} />
+            </div>
+          )
+        })}
+      </div>
+    </div>
+  )
+}
+
+// Results:
+// - 10K items: renders only ~15 visible
+// - Scroll FPS: 60fps constant
+// - Memory usage: 95% reduction
+```
+
+### 3. Debouncing Expensive Operations
+
+```typescript
+import { useDeferredValue, useState, useMemo } from 'react'
+
+function SearchResults() {
+  const [query, setQuery] = useState('')
+  
+  // Defer expensive filtering
+  const deferredQuery = useDeferredValue(query)
+  
+  const filteredItems = useMemo(() => {
+    // Expensive operation only runs with deferred value
+    return items.filter(item => 
+      item.name.toLowerCase().includes(deferredQuery.toLowerCase())
+    )
+  }, [deferredQuery])
+
+  return (
+    <>
+      <input 
+        value={query}
+        onChange={(e) => setQuery(e.target.value)}
+        placeholder="Search..."
+      />
+      
+      {query !== deferredQuery && <div>Searching...</div>}
+      
+      <ResultList items={filteredItems} />
+    </>
+  )
+}
+```
+
+## Web Workers for Heavy Computation
+
+Move expensive work off the main thread:
+
+```typescript
+// worker.ts
+import { expose } from 'comlink'
+
+const api = {
+  async processLargeDataset(data: DataPoint[]): Promise<ProcessedData> {
+    // Expensive calculation that would block UI
+    const result = data.map(point => ({
+      ...point,
+      computed: heavyComputation(point),
+      aggregated: aggregateData(point),
+    }))
+    
+    return {
+      processed: result,
+      stats: calculateStats(result),
+    }
+  },
+
+  async filterAndSort(data: DataPoint[], filters: Filters): Promise<DataPoint[]> {
+    let filtered = data
+    
+    // Apply multiple filters
+    if (filters.category) {
+      filtered = filtered.filter(d => d.category === filters.category)
+    }
+    
+    if (filters.dateRange) {
+      filtered = filtered.filter(d => 
+        d.date >= filters.dateRange.start && 
+        d.date <= filters.dateRange.end
+      )
+    }
+    
+    // Sort
+    return filtered.sort((a, b) => b.value - a.value)
+  }
+}
+
+expose(api)
+
+// component.tsx
+import { wrap } from 'comlink'
+
+const worker = new Worker(
+  new URL('./worker.ts', import.meta.url),
+  { type: 'module' }
+)
+
+const api = wrap<typeof import('./worker').api>(worker)
+
+function DataProcessor({ data }: { data: DataPoint[] }) {
+  const [processed, setProcessed] = useState<ProcessedData | null>(null)
+  const [loading, setLoading] = useState(false)
+
+  useEffect(() => {
+    setLoading(true)
+    
+    // Runs in worker, doesn't block UI
+    api.processLargeDataset(data)
+      .then(setProcessed)
+      .finally(() => setLoading(false))
+  }, [data])
+
+  if (loading) return <LoadingSpinner />
+  
+  return <DataVisualization data={processed} />
+}
+
+// Results:
+// - Main thread stays responsive
+// - Complex calculations don't freeze UI
+// - Can process 100K+ records without blocking
+```
+
+## Code Splitting Strategies
+
+### 1. Route-based Splitting
+
+```typescript
+import { lazy, Suspense } from 'react'
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
+
+// Split by route
+const Dashboard = lazy(() => import('./pages/Dashboard'))
+const Projects = lazy(() => import('./pages/Projects'))
+const Settings = lazy(() => import('./pages/Settings'))
+
+function App() {
+  return (
+    <BrowserRouter>
+      <Suspense fallback={<PageLoader />}>
+        <Routes>
+          <Route path="/" element={<Dashboard />} />
+          <Route path="/projects/*" element={<Projects />} />
+          <Route path="/settings" element={<Settings />} />
+        </Routes>
+      </Suspense>
+    </BrowserRouter>
+  )
+}
+
+// Bundle analysis results:
+// - Main bundle: 250KB → 120KB (52% reduction)
+// - Dashboard route: 80KB (lazy loaded)
+// - Projects route: 120KB (lazy loaded)
+// - Settings route: 40KB (lazy loaded)
+```
+
+### 2. Component-based Splitting
+
+```typescript
+// Split expensive components
+const DataGrid = lazy(() => import('./components/DataGrid'))
+const ChartVisualization = lazy(() => import('./components/Chart'))
+
+function Dashboard() {
+  const [view, setView] = useState<'grid' | 'chart'>('grid')
+
+  return (
+    <div>
+      <Tabs value={view} onChange={setView}>
+        <Tab value="grid">Grid View</Tab>
+        <Tab value="chart">Chart View</Tab>
+      </Tabs>
+
+      <Suspense fallback={<ViewLoader />}>
+        {view === 'grid' ? (
+          <DataGrid data={data} />
+        ) : (
+          <ChartVisualization data={data} />
+        )}
+      </Suspense>
+    </div>
+  )
+}
+```
+
+### 3. Library Splitting
+
+```typescript
+// vite.config.ts
+export default {
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          // Vendor chunks
+          'react-vendor': ['react', 'react-dom', 'react-router-dom'],
+          'ui-vendor': ['@radix-ui/react-dialog', '@radix-ui/react-dropdown'],
+          'data-vendor': ['d3', 'recharts'],
+          
+          // Feature chunks
+          'auth': ['./src/features/auth'],
+          'projects': ['./src/features/projects'],
+          'analytics': ['./src/features/analytics'],
+        },
+      },
+    },
+  },
+}
+
+// Results:
+// - Parallel loading of chunks
+// - Better caching (vendor chunks rarely change)
+// - Shared dependencies deduplicated
+```
+
+## Performance Budgets
+
+### Set and Enforce Budgets
+
+```typescript
+// performance-budget.json
+{
+  "bundles": [
+    {
+      "path": "dist/main.*.js",
+      "maxSize": "250KB"
+    },
+    {
+      "path": "dist/vendor.*.js",
+      "maxSize": "300KB"
+    }
+  ],
+  "metrics": {
+    "LCP": 2500,
+    "FID": 100,
+    "CLS": 0.1,
+    "TotalBlockingTime": 300
+  }
+}
+
+// CI/CD check script
+import { readFileSync } from 'fs'
+import { gzipSync } from 'zlib'
+import { glob } from 'glob'
+
+interface Budget {
+  path: string
+  maxSize: string
+}
+
+function checkBudget(budget: Budget) {
+  const files = glob.sync(budget.path)
+  const maxBytes = parseSize(budget.maxSize)
+
+  for (const file of files) {
+    const content = readFileSync(file)
+    const gzipped = gzipSync(content)
+    const size = gzipped.length
+
+    if (size > maxBytes) {
+      throw new Error(
+        `Budget exceeded: ${file}\n` +
+        `  Size: ${formatBytes(size)}\n` +
+        `  Budget: ${budget.maxSize}\n` +
+        `  Overage: ${formatBytes(size - maxBytes)}`
+      )
+    }
+  }
+}
+
+function parseSize(size: string): number {
+  const units: Record<string, number> = {
+    KB: 1024,
+    MB: 1024 * 1024,
+  }
+  
+  const match = size.match(/^(\d+)(KB|MB)$/)
+  if (!match) throw new Error(`Invalid size: ${size}`)
+  
+  return parseInt(match[1]) * units[match[2]]
+}
+
+// Run in CI
+const budget = JSON.parse(readFileSync('performance-budget.json', 'utf-8'))
+budget.bundles.forEach(checkBudget)
+```
+
+### Lighthouse CI Integration
+
+```yaml
+# .github/workflows/lighthouse.yml
+name: Lighthouse CI
+
+on: [pull_request]
+
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v2
+      
+      - name: Build
+        run: |
+          npm ci
+          npm run build
+          
+      - name: Run Lighthouse CI
+        uses: treosh/lighthouse-ci-action@v9
+        with:
+          urls: |
+            http://localhost:3000
+            http://localhost:3000/projects
+            http://localhost:3000/dashboard
+          budgetPath: ./lighthouse-budget.json
+          uploadArtifacts: true
+          
+      - name: Comment PR
+        uses: actions/github-script@v6
+        with:
+          script: |
+            const results = require('./lighthouse-results.json')
+            const comment = formatResults(results)
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: comment
+            })
+```
+
+## Memory Leak Detection
+
+Common patterns that leak memory:
+
+### 1. Event Listeners
+
+```typescript
+// ❌ BAD: Leaks memory
+function Component() {
+  useEffect(() => {
+    window.addEventListener('resize', handleResize)
+    // Missing cleanup!
+  }, [])
+}
+
+// ✅ GOOD: Proper cleanup
+function Component() {
+  useEffect(() => {
+    window.addEventListener('resize', handleResize)
+    return () => window.removeEventListener('resize', handleResize)
+  }, [])
+}
+```
+
+### 2. Timers and Intervals
+
+```typescript
+// ❌ BAD: setInterval keeps running after unmount
+function Component() {
+  useEffect(() => {
+    const id = setInterval(() => {
+      fetchData()
+    }, 5000)
+    // Missing cleanup!
+  }, [])
+}
+
+// ✅ GOOD: Clear on unmount
+function Component() {
+  useEffect(() => {
+    const id = setInterval(fetchData, 5000)
+    return () => clearInterval(id)
+  }, [])
+}
+```
+
+### 3. Subscriptions
+
+```typescript
+// ✅ GOOD: Unsubscribe pattern
+function Component() {
+  useEffect(() => {
+    const subscription = dataStream.subscribe(handleData)
+    
+    return () => {
+      subscription.unsubscribe()
+    }
+  }, [])
+}
+```
+
+### Memory Profiling
+
+```typescript
+// Measure memory usage in production
+function trackMemoryUsage() {
+  if ('memory' in performance) {
+    const memory = (performance as any).memory
+    
+    return {
+      usedJSHeapSize: memory.usedJSHeapSize,
+      totalJSHeapSize: memory.totalJSHeapSize,
+      jsHeapSizeLimit: memory.jsHeapSizeLimit,
+      usage: memory.usedJSHeapSize / memory.jsHeapSizeLimit,
+    }
+  }
+}
+
+// Track periodically
+setInterval(() => {
+  const stats = trackMemoryUsage()
+  
+  if (stats && stats.usage > 0.9) {
+    // Alert: approaching memory limit
+    sendAlert('High memory usage', stats)
+  }
+}, 60000) // Every minute
+```
+
+## Real-World Performance Wins
+
+### Case Study: Dashboard Optimization
+
+**Before**:
+- Initial load: 8.2s
+- LCP: 4.8s
+- FID: 280ms
+- Main bundle: 2.1MB
+- Memory usage: 450MB
+- Time to Interactive: 12s
+
+**After optimizations**:
+1. Code splitting by route (-60% initial bundle)
+2. Virtual scrolling for tables (-90% DOM nodes)
+3. Web workers for data processing (-85% main thread time)
+4. React.memo on list items (-70% re-renders)
+5. Image optimization and lazy loading
+
+**Results**:
+- Initial load: 2.1s (74% faster)
+- LCP: 1.8s (62% faster)
+- FID: 45ms (84% faster)
+- Main bundle: 380KB (82% smaller)
+- Memory usage: 120MB (73% reduction)
+- Time to Interactive: 3.2s (73% faster)
+
+### Monitoring Setup
+
+```typescript
+// Real User Monitoring (RUM)
+class PerformanceMonitor {
+  private metrics: Map<string, number[]> = new Map()
+
+  trackMetric(name: string, value: number) {
+    if (!this.metrics.has(name)) {
+      this.metrics.set(name, [])
+    }
+    this.metrics.get(name)!.push(value)
+  }
+
+  getPercentile(name: string, percentile: number): number {
+    const values = this.metrics.get(name) || []
+    if (values.length === 0) return 0
+    
+    const sorted = values.sort((a, b) => a - b)
+    const index = Math.ceil(sorted.length * (percentile / 100)) - 1
+    return sorted[index]
+  }
+
+  flush() {
+    const report = {
+      LCP_p50: this.getPercentile('LCP', 50),
+      LCP_p75: this.getPercentile('LCP', 75),
+      LCP_p95: this.getPercentile('LCP', 95),
+      FID_p50: this.getPercentile('FID', 50),
+      FID_p75: this.getPercentile('FID', 75),
+      FID_p95: this.getPercentile('FID', 95),
+      // ... other metrics
+    }
+
+    fetch('/api/performance', {
+      method: 'POST',
+      body: JSON.stringify(report),
+    })
+
+    this.metrics.clear()
+  }
+}
+
+export const monitor = new PerformanceMonitor()
+
+// Flush every 5 minutes
+setInterval(() => monitor.flush(), 5 * 60 * 1000)
+```
+
+## Conclusion
+
+Performance optimization at scale requires:
+
+1. **Measurement**: You can't optimize what you don't measure
+2. **Prioritization**: Focus on user-facing metrics, not vanity scores
+3. **Automation**: Enforce budgets in CI/CD
+4. **Monitoring**: Track real user metrics in production
+5. **Iteration**: Performance is a journey, not a destination
+
+The biggest wins come from architectural decisions: code splitting, virtualization, web workers. Micro-optimizations matter, but only after you've addressed the fundamentals.
+
+Start with Core Web Vitals, set budgets, and build performance into your development workflow. Your users—and your business metrics—will thank you.

@@ -1,0 +1,571 @@
+@import "tailwindcss";
+
+:root {
+  --color-1: #EBE5E5;
+  --color-2: #101010;
+  --color-3: #656464;
+  --color-4: #848483;
+  --color-5: #7D7C7C;
+  --color-6: #8C8484;
+}
+
+/* Dark mode colors */
+.dark {
+  --bg-primary: var(--color-2);
+  --bg-secondary: #1a1a1a;
+  --text-primary: var(--color-1);
+  --text-secondary: var(--color-4);
+  --accent: var(--color-3);
+  --border: var(--color-5);
+}
+
+/* Light mode colors */
+.light {
+  --bg-primary: var(--color-1);
+  --bg-secondary: #f5f5f5;
+  --text-primary: var(--color-2);
+  --text-secondary: var(--color-3);
+  --accent: var(--color-6);
+  --border: var(--color-4);
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+code {
+  font-family: 'Fira Code', 'Courier New', monospace;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Modern utility classes */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+/* Custom border widths for QR corner decorations */
+.border-t-3 {
+  border-top-width: 3px;
+}
+
+.border-r-3 {
+  border-right-width: 3px;
+}
+
+.border-b-3 {
+  border-bottom-width: 3px;
+}
+
+.border-l-3 {
+  border-left-width: 3px;
+}
+
+/* Backdrop filter support check */
+@supports (backdrop-filter: blur(10px)) {
+  .backdrop-blur-md {
+    backdrop-filter: blur(12px);
+  }
+  
+  .backdrop-blur-xl {
+    backdrop-filter: blur(20px);
+  }
+}
+
+/* Syntax Highlighting - VS Code Dark+ Theme */
+code[class*="language-"],
+pre[class*="language-"] {
+  color: #d4d4d4;
+  font-size: 14px;
+  text-shadow: none;
+  font-family: 'Fira Code', 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace;
+  direction: ltr;
+  text-align: left;
+  white-space: pre;
+  word-spacing: normal;
+  word-break: normal;
+  line-height: 1.7;
+  tab-size: 4;
+  hyphens: none;
+}
+
+/* Code blocks */
+pre[class*="language-"] {
+  padding: 1.5rem;
+  margin: 0;
+  overflow: auto;
+  background: #1e1e1e;
+}
+
+:not(pre) > code[class*="language-"] {
+  padding: 0.1em 0.3em;
+  border-radius: 0.3em;
+  color: #db4c69;
+  background: #1e1e1e;
+}
+
+/* Syntax highlighting colors - VS Code Dark+ inspired */
+.token.comment,
+.token.prolog,
+.token.doctype,
+.token.cdata {
+  color: #6a9955;
+  font-style: italic;
+}
+
+.token.namespace {
+  opacity: 0.7;
+}
+
+.token.string,
+.token.attr-value {
+  color: #ce9178;
+}
+
+.token.punctuation,
+.token.operator {
+  color: #d4d4d4;
+}
+
+.token.entity,
+.token.url,
+.token.symbol,
+.token.number,
+.token.boolean,
+.token.variable,
+.token.constant,
+.token.property,
+.token.regex,
+.token.inserted {
+  color: #b5cea8;
+}
+
+.token.atrule,
+.token.keyword,
+.token.attr-name,
+.language-autohotkey .token.selector {
+  color: #569cd6;
+}
+
+.token.function,
+.token.deleted,
+.language-autohotkey .token.tag {
+  color: #dcdcaa;
+}
+
+.token.tag,
+.token.selector,
+.language-autohotkey .token.keyword {
+  color: #569cd6;
+}
+
+.token.important,
+.token.function,
+.token.bold {
+  font-weight: bold;
+}
+
+.token.italic {
+  font-style: italic;
+}
+
+.token.class-name {
+  color: #4ec9b0;
+}
+
+.token.builtin,
+.token.char,
+.token.selector {
+  color: #ce9178;
+}
+
+/* TypeScript specific */
+.language-typescript .token.keyword {
+  color: #569cd6;
+}
+
+.language-typescript .token.type-annotation,
+.language-typescript .token.type {
+  color: #4ec9b0;
+}
+
+/* JSX/TSX */
+.language-jsx .token.tag,
+.language-tsx .token.tag {
+  color: #569cd6;
+}
+
+.language-jsx .token.attr-name,
+.language-tsx .token.attr-name {
+  color: #9cdcfe;
+}
+
+.language-jsx .token.class-name,
+.language-tsx .token.class-name {
+  color: #4ec9b0;
+}
+
+/* JSON */
+.language-json .token.property {
+  color: #9cdcfe;
+}
+
+.language-json .token.string {
+  color: #ce9178;
+}
+
+/* CSS */
+.language-css .token.selector {
+  color: #d7ba7d;
+}
+
+.language-css .token.property {
+  color: #9cdcfe;
+}
+
+/* Line highlighting */
+pre[class*="language-"] > code {
+  display: block;
+}
+
+.line-highlight {
+  background: rgba(255, 255, 255, 0.08);
+  border-left: 3px solid #656464;
+  margin-left: -1.5rem;
+  margin-right: -1.5rem;
+  padding-left: calc(1.5rem - 3px);
+  padding-right: 1.5rem;
+}
+
+/* Line numbers */
+pre[class*="language-"].line-numbers {
+  position: relative;
+  padding-left: 3.8em;
+  counter-reset: linenumber;
+}
+
+pre[class*="language-"].line-numbers > code {
+  position: relative;
+  white-space: inherit;
+}
+
+.line-numbers .line-numbers-rows {
+  position: absolute;
+  pointer-events: none;
+  top: 0;
+  font-size: 100%;
+  left: -3.8em;
+  width: 3em;
+  letter-spacing: -1px;
+  border-right: 1px solid #2d2d2d;
+  user-select: none;
+}
+
+.line-numbers-rows > span {
+  display: block;
+  counter-increment: linenumber;
+}
+
+.line-numbers-rows > span:before {
+  content: counter(linenumber);
+  color: #6a6a6a;
+  display: block;
+  padding-right: 0.8em;
+  text-align: right;
+}
+
+/* Code block wrapper enhancements */
+.code-block-wrapper {
+  position: relative;
+  margin: 2rem 0;
+  border-radius: 0.5rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.code-block-wrapper:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.2);
+}
+
+.code-block-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  user-select: none;
+  backdrop-filter: blur(10px);
+}
+
+/* Add subtle animation to copy button */
+.code-block-header button {
+  transition: all 0.2s ease;
+}
+
+.code-block-header button:active {
+  transform: scale(0.95);
+}
+
+/* Scrollbar styling for code blocks */
+pre[class*="language-"]::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
+}
+
+pre[class*="language-"]::-webkit-scrollbar-track {
+  background: #2d2d2d;
+  border-radius: 4px;
+}
+
+pre[class*="language-"]::-webkit-scrollbar-thumb {
+  background: #4a4a4a;
+  border-radius: 4px;
+}
+
+pre[class*="language-"]::-webkit-scrollbar-thumb:hover {
+  background: #5a5a5a;
+}
+
+/* Code selection styling */
+pre[class*="language-"] ::selection,
+code[class*="language-"] ::selection {
+  background: rgba(86, 156, 214, 0.3);
+  color: inherit;
+}
+
+pre[class*="language-"] ::-moz-selection,
+code[class*="language-"] ::-moz-selection {
+  background: rgba(86, 156, 214, 0.3);
+  color: inherit;
+}
+
+/* Blog post content enhancements */
+article pre {
+  position: relative;
+  font-size: 0.875rem;
+  line-height: 1.7;
+  font-variant-ligatures: common-ligatures;
+}
+
+article pre code {
+  display: block;
+  font-family: 'Fira Code', 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace;
+  font-size: 0.875rem;
+  line-height: 1.7;
+  font-feature-settings: 'liga' 1, 'calt' 1;
+  font-variant-ligatures: common-ligatures;
+  text-rendering: optimizeLegibility;
+}
+
+/* Inline code */
+article :not(pre) > code {
+  font-family: 'Fira Code', 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace;
+  font-size: 0.9em;
+  padding: 0.2em 0.4em;
+  border-radius: 0.25rem;
+  font-variant-ligatures: none;
+}
+
+/* Enhanced heading styles */
+article h2 {
+  position: relative;
+  scroll-margin-top: 5rem;
+}
+
+article h2::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent), transparent);
+}
+
+article h3 {
+  position: relative;
+  scroll-margin-top: 5rem;
+}
+
+article h3::before {
+  content: '';
+  position: absolute;
+  left: -4px;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--accent);
+  border-radius: 2px;
+}
+
+article h4 {
+  scroll-margin-top: 5rem;
+}
+
+/* Add subtle animation on heading hover */
+article h2:hover,
+article h3:hover,
+article h4:hover {
+  transform: translateX(4px);
+  transition: transform 0.2s ease;
+}
+
+/* Section spacing - add visual break after major sections */
+article h2 + * {
+  margin-top: 1.5rem !important;
+}
+
+article h3 + * {
+  margin-top: 1rem !important;
+}
+
+/* Add subtle background to h3 sections */
+article h3 {
+  background: linear-gradient(90deg, var(--accent) 0%, transparent 100%);
+  background-size: 4px 100%;
+  background-repeat: no-repeat;
+  background-position: 0 0;
+  margin-left: -1rem;
+  padding-left: 1rem;
+  margin-right: -0.5rem;
+  padding-right: 0.5rem;
+  border-radius: 0 0.25rem 0.25rem 0;
+}
+
+/* Better spacing for nested lists */
+article li > ul,
+article li > ol {
+  margin-top: 0.75rem;
+  margin-bottom: 0.75rem;
+  padding-left: 0.5rem;
+}
+
+/* Nested lists indentation */
+article ul ul,
+article ol ul,
+article ul ol,
+article ol ol {
+  margin-left: 1rem;
+  margin-top: 0.5rem;
+  padding-left: 1rem;
+  border-left: 2px solid var(--border);
+}
+
+/* Add subtle hover effect to list items */
+article li {
+  transition: transform 0.2s ease;
+}
+
+article li:hover {
+  transform: translateX(4px);
+}
+
+/* Better table styling */
+article table {
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+article thead {
+  background-color: var(--bg-secondary);
+}
+
+article tbody tr:hover {
+  background-color: var(--bg-secondary);
+  transition: background-color 0.2s ease;
+}
+
+/* Improved blockquote styling */
+article blockquote p:first-of-type::before {
+  content: '"';
+  font-size: 2rem;
+  color: var(--accent);
+  margin-right: 0.25rem;
+  line-height: 0;
+  vertical-align: -0.4rem;
+}
+
+article blockquote p:last-of-type::after {
+  content: '"';
+  font-size: 2rem;
+  color: var(--accent);
+  margin-left: 0.25rem;
+  line-height: 0;
+  vertical-align: -0.4rem;
+}
+
+/* Better link styling */
+article a {
+  position: relative;
+  transition: color 0.2s ease;
+}
+
+article a::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--accent);
+  transition: width 0.3s ease;
+}
+
+article a:hover::after {
+  width: 100%;
+}
+
+/* Headings anchor links */
+article h2:hover,
+article h3:hover,
+article h4:hover {
+  color: var(--accent);
+  cursor: pointer;
+}
+
+/* Add numbering to major sections (optional - can be toggled) */
+.blog-content {
+  counter-reset: section subsection;
+}
+
+article h2::after {
+  counter-increment: section;
+}
+
+article h3::after {
+  counter-increment: subsection;
+}
+
+/* Visual separator between major sections */
+article h2:not(:first-child)::after {
+  content: '';
+  display: block;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border), transparent);
+  margin-top: 4rem;
+  position: absolute;
+  top: -2rem;
+  left: 0;
+}
+
+/* Print styles */
+@media print {
+  article {
+    max-width: 100%;
+  }
+  
+  article pre {
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+}

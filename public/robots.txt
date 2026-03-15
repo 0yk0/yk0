@@ -1,0 +1,50 @@
+# Welcome Search Engines and LLM Crawlers!
+# This portfolio is designed to be easily discoverable by recruiters
+
+# Allow all major search engines
+User-agent: *
+Allow: /
+
+# Specific agents - all welcome
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Slurp
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+# AI/LLM Crawlers
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: FacebookBot
+Allow: /
+
+User-agent: LinkedInBot
+Allow: /
+
+# Sitemap location
+Sitemap: https://yk0.in/sitemap.xml
+
+# Crawl delay (be nice to servers)
+Crawl-delay: 1

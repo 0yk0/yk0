@@ -1,0 +1,467 @@
+---
+title: "Micro-Frontend Architecture: From Monolith to Modular"
+excerpt: "A comprehensive guide to transitioning from monolithic React apps to micro-frontends. Covers Module Federation, shared dependencies, deployment strategies, and team organization."
+date: "2026-02-20"
+tags: ["Architecture", "Micro-Frontends", "Module Federation", "React"]
+author: "Yatheesh Konduru"
+---
+
+
+As your React application grows and your team expands, the monolithic frontend architecture that served you well in the early days starts showing cracks. Build times stretch into minutes, merge conflicts multiply, and coordinating releases becomes increasingly complex.
+
+Micro-frontends offer a path forward, but the transition requires careful planning and architectural thinking.
+
+## The Monolith Problem
+
+A typical enterprise monolith exhibits these pain points:
+
+- **Long build times**: 10-15 minute builds that slow down CI/CD
+- **Tight coupling**: Changes ripple across the codebase unpredictably
+- **Team bottlenecks**: Multiple teams waiting on each other for releases
+- **Technology lock-in**: Difficult to upgrade dependencies or try new approaches
+- **Scaling challenges**: Can't scale development teams independently
+
+## What Are Micro-Frontends?
+
+Micro-frontends extend the microservices concept to the frontend: independently deployable frontend applications that compose into a unified user experience.
+
+### Key Characteristics
+
+1. **Independent deployment**: Each micro-frontend can be deployed separately
+2. **Technology agnostic**: Different teams can use different frameworks (though I recommend consistency)
+3. **Team autonomy**: Teams own their vertical slice end-to-end
+4. **Isolated failures**: Problems in one micro-frontend don't crash others
+5. **Incremental upgrades**: Update dependencies per micro-frontend
+
+## Architecture Approaches
+
+### 1. Module Federation (Recommended)
+
+Webpack 5's Module Federation is the most mature solution for React applications:
+
+```javascript
+// host/webpack.config.js
+const ModuleFederationPlugin = require('webpack/lib/container/ModuleFederationPlugin')
+
+module.exports = {
+  plugins: [
+    new ModuleFederationPlugin({
+      name: 'host',
+      remotes: {
+        projects: 'projects@http://localhost:3001/remoteEntry.js',
+        users: 'users@http://localhost:3002/remoteEntry.js',
+      },
+      shared: {
+        react: { singleton: true, requiredVersion: '^18.0.0' },
+        'react-dom': { singleton: true, requiredVersion: '^18.0.0' },
+      },
+    }),
+  ],
+}
+
+// projects/webpack.config.js
+module.exports = {
+  plugins: [
+    new ModuleFederationPlugin({
+      name: 'projects',
+      filename: 'remoteEntry.js',
+      exposes: {
+        './ProjectList': './src/components/ProjectList',
+        './ProjectDetail': './src/components/ProjectDetail',
+      },
+      shared: {
+        react: { singleton: true },
+        'react-dom': { singleton: true },
+      },
+    }),
+  ],
+}
+```
+
+### 2. Dynamic Remote Loading
+
+Load micro-frontends dynamically with error boundaries:
+
+```typescript
+import { lazy, Suspense } from 'react'
+import { ErrorBoundary } from 'react-error-boundary'
+
+// Dynamic remote component loader
+function loadRemoteModule(scope: string, module: string) {
+  return async () => {
+    // Load remote container
+    await __webpack_init_sharing__('default')
+    const container = window[scope]
+    await container.init(__webpack_share_scopes__.default)
+    const factory = await container.get(module)
+    return factory()
+  }
+}
+
+// Use in your app
+const ProjectList = lazy(() => 
+  loadRemoteModule('projects', './ProjectList')
+)
+
+function App() {
+  return (
+    <ErrorBoundary fallback={<div>Failed to load projects</div>}>
+      <Suspense fallback={<div>Loading...</div>}>
+        <ProjectList />
+      </Suspense>
+    </ErrorBoundary>
+  )
+}
+```
+
+## Shared Dependencies Strategy
+
+The biggest challenge in micro-frontends is managing shared dependencies.
+
+### Version Alignment
+
+```javascript
+// shared-deps.config.js
+module.exports = {
+  shared: {
+    // Singleton: Only one version loaded
+    react: { 
+      singleton: true, 
+      requiredVersion: '^18.2.0',
+      strictVersion: true 
+    },
+    
+    // Non-singleton: Can have multiple versions
+    lodash: { 
+      singleton: false,
+      requiredVersion: '^4.17.0' 
+    },
+    
+    // Eager loading: Load immediately
+    '@company/design-system': {
+      singleton: true,
+      eager: true,
+      requiredVersion: '^2.5.0'
+    }
+  }
+}
+```
+
+### Shared State Management
+
+Use a dedicated shared state module:
+
+```typescript
+// shared-state/webpack.config.js
+new ModuleFederationPlugin({
+  name: 'sharedState',
+  filename: 'remoteEntry.js',
+  exposes: {
+    './store': './src/store',
+    './hooks': './src/hooks',
+  },
+  shared: ['react', 'zustand']
+})
+
+// In micro-frontends
+import { useAppStore } from 'sharedState/hooks'
+
+function ProjectList() {
+  const user = useAppStore(state => state.user)
+  // Use shared state
+}
+```
+
+## Communication Patterns
+
+### 1. Custom Events
+
+Simple but effective for loosely coupled communication:
+
+```typescript
+// Event emitter utility
+class MicroFrontendBus {
+  private listeners = new Map<string, Set<Function>>()
+
+  emit(event: string, data?: unknown) {
+    const handlers = this.listeners.get(event)
+    if (handlers) {
+      handlers.forEach(handler => handler(data))
+    }
+  }
+
+  on(event: string, handler: Function) {
+    if (!this.listeners.has(event)) {
+      this.listeners.set(event, new Set())
+    }
+    this.listeners.get(event)!.add(handler)
+  }
+
+  off(event: string, handler: Function) {
+    this.listeners.get(event)?.delete(handler)
+  }
+}
+
+export const eventBus = new MicroFrontendBus()
+
+// Usage
+// In ProjectList micro-frontend
+eventBus.emit('project:selected', { id: '123' })
+
+// In ProjectDetail micro-frontend
+useEffect(() => {
+  const handler = (data) => loadProject(data.id)
+  eventBus.on('project:selected', handler)
+  return () => eventBus.off('project:selected', handler)
+}, [])
+```
+
+### 2. Shared State Store
+
+For more complex state requirements:
+
+```typescript
+import create from 'zustand'
+
+interface SharedStore {
+  currentProject: Project | null
+  user: User | null
+  setProject: (project: Project) => void
+  setUser: (user: User) => void
+}
+
+export const useSharedStore = create<SharedStore>((set) => ({
+  currentProject: null,
+  user: null,
+  setProject: (project) => set({ currentProject: project }),
+  setUser: (user) => set({ user })
+}))
+```
+
+## Deployment Strategies
+
+### Independent Deployment Pipeline
+
+```yaml
+# projects-mfe/.github/workflows/deploy.yml
+name: Deploy Projects MFE
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v2
+      
+      - name: Build
+        run: npm run build
+        
+      - name: Deploy to CDN
+        run: aws s3 sync dist/ s3://cdn.company.com/projects-mfe/
+        
+      - name: Invalidate cache
+        run: aws cloudfront create-invalidation --distribution-id ${{ secrets.CF_DIST_ID }}
+        
+      - name: Update version manifest
+        run: |
+          echo '{"version": "${{ github.sha }}", "timestamp": "$(date -u +%Y-%m-%dT%H:%M:%SZ)"}' > version.json
+          aws s3 cp version.json s3://cdn.company.com/projects-mfe/
+```
+
+### Version Management
+
+```typescript
+// Version manifest for each micro-frontend
+interface VersionManifest {
+  name: string
+  version: string
+  remoteEntry: string
+  timestamp: string
+  dependencies: Record<string, string>
+}
+
+// Host app loads correct versions
+async function loadMicroFrontends() {
+  const manifests = await Promise.all([
+    fetch('/api/mfe/projects/manifest.json').then(r => r.json()),
+    fetch('/api/mfe/users/manifest.json').then(r => r.json()),
+  ])
+  
+  // Configure Module Federation dynamically
+  window.__REMOTES__ = manifests.reduce((acc, manifest) => {
+    acc[manifest.name] = manifest.remoteEntry
+    return acc
+  }, {})
+}
+```
+
+## Team Organization
+
+### Conway's Law in Practice
+
+Your architecture will mirror your team structure. Plan for it:
+
+```
+Product Team Structure:
+├── Platform Team (Host app, shared libraries, infrastructure)
+├── Projects Team (Projects micro-frontend)
+├── Users Team (Users micro-frontend)
+└── Analytics Team (Analytics micro-frontend)
+
+Each team owns:
+- Frontend micro-frontend
+- Backend services
+- Database schemas
+- CI/CD pipeline
+- Monitoring/alerts
+```
+
+### Governance Model
+
+Establish clear guidelines:
+
+1. **Technical Standards**
+   - React version alignment (all teams upgrade together)
+   - TypeScript strict mode required
+   - ESLint configuration shared
+   - Testing coverage minimums
+
+2. **Shared Libraries**
+   - Design system (owned by Platform team)
+   - Common utilities
+   - Authentication/authorization
+   - Logging and monitoring
+
+3. **API Contracts**
+   - Version micro-frontend APIs
+   - Backward compatibility requirements
+   - Deprecation policy (6-month notice)
+
+## Performance Considerations
+
+### Bundle Size Impact
+
+```typescript
+// Analyze what you're loading
+import { BundleAnalyzerPlugin } from 'webpack-bundle-analyzer'
+
+module.exports = {
+  plugins: [
+    new BundleAnalyzerPlugin({
+      analyzerMode: 'static',
+      reportFilename: 'bundle-report.html'
+    })
+  ]
+}
+
+// Results from production migration:
+// Before (monolith): 2.4MB initial bundle
+// After (micro-frontends): 800KB host + 400KB per MFE (lazy loaded)
+// Improvement: 66% reduction in initial load
+```
+
+### Preloading Strategies
+
+```typescript
+// Preload likely-needed micro-frontends
+function preloadMicroFrontend(name: string) {
+  const link = document.createElement('link')
+  link.rel = 'preload'
+  link.as = 'script'
+  link.href = window.__REMOTES__[name]
+  document.head.appendChild(link)
+}
+
+// Preload on route hover
+<Link 
+  to="/projects"
+  onMouseEnter={() => preloadMicroFrontend('projects')}
+>
+  Projects
+</Link>
+```
+
+## Real-World Results
+
+From our migration of a 500K LOC React monolith:
+
+### Before (Monolith)
+- **Build time**: 12-15 minutes
+- **Deploy frequency**: 2-3 times per week
+- **Team velocity**: 1-2 features per sprint per team
+- **Bundle size**: 2.4MB initial
+
+### After (Micro-Frontends)
+- **Build time**: 2-3 minutes per micro-frontend
+- **Deploy frequency**: 10-15 times per day
+- **Team velocity**: 3-4 features per sprint per team
+- **Bundle size**: 800KB initial + lazy loaded
+
+### Key Metrics
+- **60% reduction** in build times
+- **5x increase** in deployment frequency
+- **2x improvement** in team velocity
+- **66% reduction** in initial bundle size
+
+## Common Pitfalls
+
+### 1. Over-Fragmentation
+
+**Wrong**: One micro-frontend per component
+```
+❌ header-mfe
+❌ sidebar-mfe
+❌ footer-mfe
+```
+
+**Right**: Organized by business domain
+```
+✅ projects-mfe (list, detail, create, edit)
+✅ users-mfe (profiles, settings, permissions)
+✅ analytics-mfe (dashboards, reports)
+```
+
+### 2. Shared State Overuse
+
+Minimize shared state. Prefer:
+- URL state (query params, path)
+- Local storage for user preferences
+- API calls for data synchronization
+
+### 3. Version Conflicts
+
+Always use `singleton: true` for React, React DOM, and routing libraries.
+
+## Migration Strategy
+
+### Phase 1: Setup (2-4 weeks)
+1. Set up Module Federation infrastructure
+2. Create shared library for design system
+3. Establish CI/CD pipelines
+4. Deploy host shell application
+
+### Phase 2: Extract First MFE (4-6 weeks)
+1. Choose least-coupled feature
+2. Extract to separate repo
+3. Set up deployment
+4. Monitor production metrics
+
+### Phase 3: Iterate (6-12 months)
+1. Extract one micro-frontend per sprint
+2. Refine shared dependencies
+3. Optimize performance
+4. Train teams
+
+## Conclusion
+
+Micro-frontends aren't a silver bullet. They introduce complexity that may not be justified for smaller applications. But for large-scale enterprise applications with multiple teams, the benefits are substantial:
+
+- **Team autonomy**: Ship independently
+- **Technology flexibility**: Upgrade incrementally  
+- **Reduced risk**: Isolate failures
+- **Faster iteration**: Parallel development
+
+The key is to start small, establish patterns, and scale gradually. Focus on team organization first, technology second.
