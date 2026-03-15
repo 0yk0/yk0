@@ -5,6 +5,13 @@ import type { Project } from '../../types/blog'
 
 const projects: Project[] = [
   {
+    id: '0',
+    name: 'AI EYE Inspector',
+    description: 'A browser extension that reveals how AI crawlers, LLMs, and screen readers interpret any webpage. Visualises semantic structure, heading hierarchy, and accessibility signals with one click. Supports OpenAI, Ollama, and a built-in offline heuristic — no API key required. Zero telemetry, fully local.',
+    tech: ['Browser Extension', 'JavaScript', 'OpenAI API', 'Ollama', 'Accessibility', 'Semantic HTML'],
+    link: 'https://aieye.yk0.in/',
+  },
+  {
     id: '1',
     name: 'Enterprise Hybrid Desktop Application',
     description: 'Architected and built a React + Electron desktop application for field engineers working in offline environments. Implemented offline-first data sync, IndexedDB storage, and conflict resolution strategies supporting 10K+ active users.',
