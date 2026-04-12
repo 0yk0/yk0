@@ -1,18 +1,24 @@
 import { useParams } from 'react-router-dom'
-import { ArrowLeft, MapPin, Calendar, ExternalLink, Images } from 'lucide-react'
+import { ArrowLeft, MapPin, Calendar, ExternalLink, Images, BookOpen } from 'lucide-react'
 import { motion } from 'framer-motion'
+import { useEffect } from 'react'
 import { getTalkBySlug } from '../lib/talksData.ts'
 import { SEO } from '../components/seo/SEO.tsx'
 import { PageBreadcrumb } from '../components/ui/PageBreadcrumb.tsx'
 import { TalkPhotoGrid } from '../components/talks/TalkPhotoGrid.tsx'
 import { TalkActions } from '../components/talks/TalkActions.tsx'
 import { useRippleNavigate } from '../hooks/useRippleNavigate.ts'
+import { track } from '../lib/analytics.ts'
 
 
 export function TalkDetailPage() {
   const { slug } = useParams<{ slug: string }>()
   const talk = slug ? getTalkBySlug(slug) : undefined
   const rippleNavigate = useRippleNavigate()
+
+  useEffect(() => {
+    if (talk) track('talk_detail_view', { slug: talk.slug, title: talk.title, venue: talk.venue })
+  }, [slug]) // eslint-disable-line react-hooks/exhaustive-deps
 
   function handleBackClick(e: React.MouseEvent<HTMLAnchorElement>) {
     e.preventDefault()
@@ -164,6 +170,49 @@ export function TalkDetailPage() {
                 </h2>
                 <div style={{ borderTop: '1px solid var(--gr-tan)', paddingTop: '1rem' }}>
                   <TalkPhotoGrid photos={talk.photos} />
+                </div>
+              </section>
+            )}
+
+            {/* Section: References */}
+            {talk.references && talk.references.length > 0 && (
+              <section className="mb-10">
+                <h2
+                  className="mb-3 text-xs font-semibold uppercase tracking-widest"
+                  style={{ color: 'var(--gr-mocha)' }}
+                >
+                  Related &amp; Reference Links
+                </h2>
+                <div style={{ borderTop: '1px solid var(--gr-tan)', paddingTop: '1rem' }}>
+                  <ul className="space-y-4">
+                    {talk.references.map((ref) => (
+                      <li key={ref.url} className="flex items-start gap-3">
+                        <BookOpen
+                          size={14}
+                          strokeWidth={2}
+                          className="mt-0.5 flex-shrink-0"
+                          style={{ color: 'var(--gr-mocha)' }}
+                        />
+                        <div>
+                          <a
+                            href={ref.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-sm font-medium hover:underline"
+                            style={{ color: 'var(--gr-link)', textDecoration: 'none' }}
+                          >
+                            {ref.label}
+                            <ExternalLink size={11} strokeWidth={2} className="inline ml-1 opacity-60" />
+                          </a>
+                          {ref.description && (
+                            <p className="mt-0.5 text-xs leading-relaxed" style={{ color: 'var(--gr-brown-mid)' }}>
+                              {ref.description}
+                            </p>
+                          )}
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               </section>
             )}

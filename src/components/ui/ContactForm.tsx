@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { Send, CheckCircle, AlertCircle } from 'lucide-react'
+import { track } from '../../lib/analytics.ts'
 
 export function ContactForm() {
   const [formState, setFormState] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle')
@@ -25,15 +26,18 @@ export function ContactForm() {
       })
 
       if (response.ok) {
+        track('contact_form_submit_success', { has_company: formData.company ? 'true' : 'false' })
         setFormState('success')
         setFormData({ name: '', email: '', company: '', message: '' })
         setTimeout(() => setFormState('idle'), 5000)
       } else {
+        track('contact_form_submit_error', { reason: 'server_error' })
         setFormState('error')
         setTimeout(() => setFormState('idle'), 5000)
       }
     } catch (error) {
       console.error('Form submission error:', error)
+      track('contact_form_submit_error', { reason: 'network_error' })
       setFormState('error')
       setTimeout(() => setFormState('idle'), 5000)
     }

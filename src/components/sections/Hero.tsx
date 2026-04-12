@@ -3,6 +3,7 @@ import { Linkedin, Mail, MapPin, CheckCircle } from 'lucide-react'
 import profilePhoto from '../../assets/yatheesh_profile_photo.jpeg'
 import { PageBreadcrumb } from '../ui/PageBreadcrumb.tsx'
 import { useRippleNavigate } from '../../hooks/useRippleNavigate.ts'
+import { track } from '../../lib/analytics.ts'
 
 const highlights = [
   '10+ years architecting enterprise-grade frontend systems',
@@ -16,6 +17,7 @@ export function Hero() {
 
   function handleRippleClick(e: React.MouseEvent<HTMLAnchorElement>, to: string) {
     e.preventDefault()
+    track('hero_cta_click', { to })
     const rect = e.currentTarget.getBoundingClientRect()
     rippleNavigate(to, { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 })
   }

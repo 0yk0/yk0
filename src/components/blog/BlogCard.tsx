@@ -2,6 +2,7 @@ import { formatDate } from '../../lib/blog.ts'
 import type { BlogPost } from '../../types/blog'
 import { useRippleNavigate } from '../../hooks/useRippleNavigate.ts'
 import { Clock } from 'lucide-react'
+import { track } from '../../lib/analytics.ts'
 
 interface BlogCardProps {
   post: BlogPost
@@ -12,6 +13,7 @@ export function BlogCard({ post }: BlogCardProps) {
 
   function handleClick(e: React.MouseEvent<HTMLAnchorElement>) {
     e.preventDefault()
+    track('blog_post_click', { slug: post.slug, title: post.title })
     const rect = e.currentTarget.getBoundingClientRect()
     rippleNavigate(`/blog/${post.slug}`, { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 })
   }

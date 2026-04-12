@@ -34,6 +34,23 @@ const talks: Talk[] = [
       { src: '/talks/react_meetup_101/20260411_162409.jpg', alt: 'Audience at React Meetup #101' },
       { src: '/talks/react_meetup_101/20260411_165242.jpg', alt: 'Networking after the talk' },
     ],
+    references: [
+      {
+        label: 'Schema.org',
+        url: 'https://schema.org/',
+        description: 'Vocabulary for structured data markup — used by search engines and AI models to understand page content.',
+      },
+      {
+        label: 'AI EYE Inspector',
+        url: 'https://aieye.yk0.in/',
+        description: 'See your webpage the way AI does — inspect how AI crawlers and assistants read your site.',
+      },
+      {
+        label: 'llms.txt specification',
+        url: 'https://llmstxt.org/',
+        description: 'A proposed standard for helping LLMs discover and use the content of a website.',
+      },
+    ],
   },
 ]
 

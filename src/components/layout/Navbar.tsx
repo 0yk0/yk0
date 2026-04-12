@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { Menu, X, Sun, BookOpen } from 'lucide-react'
 import { useTheme } from '../../hooks/useTheme.ts'
 import { useRippleNavigate } from '../../hooks/useRippleNavigate.ts'
+import { track } from '../../lib/analytics.ts'
 
 const navLinks = [
   { label: 'Home', to: '/' },
@@ -58,8 +59,9 @@ export function Navbar() {
       ? location.pathname === '/'
       : location.pathname === to || location.pathname.startsWith(to + '/')
 
-  function handleNavClick(e: React.MouseEvent<HTMLElement>, to: string) {
+  function handleNavClick(e: React.MouseEvent<HTMLElement>, to: string, label?: string) {
     e.preventDefault()
+    track('nav_click', { to, label: label ?? to })
     rippleNavigate(to, originFromEvent(e))
   }
 
@@ -73,7 +75,7 @@ export function Navbar() {
           {/* Logo */}
           <a
             href="/"
-            onClick={(e) => handleNavClick(e, '/')}
+            onClick={(e) => handleNavClick(e, '/', 'Logo')}
             className="flex items-center"
             style={{ textDecoration: 'none' }}
             aria-label="Yatheesh Konduru home"
@@ -99,7 +101,7 @@ export function Navbar() {
               <a
                 key={link.to}
                 href={link.to}
-                onClick={(e) => handleNavClick(e, link.to)}
+                onClick={(e) => handleNavClick(e, link.to, link.label)}
                 className="px-3.5 py-2 rounded text-sm font-medium transition-colors"
                 style={{
                   color: c.text,
@@ -116,6 +118,7 @@ export function Navbar() {
               type="button"
               onClick={(e) => {
                 const rect = e.currentTarget.getBoundingClientRect()
+                track('theme_toggle', { from: theme, to: theme === 'goodreads' ? 'light' : 'goodreads' })
                 toggleTheme({ x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 })
               }}
               className="ml-2 p-2 rounded transition-colors"
@@ -146,6 +149,7 @@ export function Navbar() {
               type="button"
               onClick={(e) => {
                 const rect = e.currentTarget.getBoundingClientRect()
+                track('theme_toggle', { from: theme, to: theme === 'goodreads' ? 'light' : 'goodreads' })
                 toggleTheme({ x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 })
               }}
               className="p-1.5 rounded transition-colors"
@@ -185,7 +189,7 @@ export function Navbar() {
                   href={link.to}
                   onClick={(e) => {
                     setMobileOpen(false)
-                    handleNavClick(e, link.to)
+                    handleNavClick(e, link.to, link.label)
                   }}
                   className="px-3 py-2.5 rounded text-sm font-medium transition-colors"
                   style={{

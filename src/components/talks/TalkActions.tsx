@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { FileText, Presentation } from 'lucide-react'
 import { SlidesViewer } from './SlidesViewer.tsx'
+import { track } from '../../lib/analytics.ts'
 
 interface TalkActionsProps {
   slidesUrl: string
@@ -23,7 +24,7 @@ export function TalkActions({ slidesUrl, talkTitle, compact = false }: TalkActio
         {/* Primary: open slides viewer */}
         <button
           type="button"
-          onClick={() => setSlidesOpen(true)}
+          onClick={() => { track('talk_slides_view', { title: talkTitle }); setSlidesOpen(true) }}
           className={btnBase}
           style={{
             backgroundColor: 'var(--gr-green)',
@@ -51,7 +52,7 @@ export function TalkActions({ slidesUrl, talkTitle, compact = false }: TalkActio
             textDecoration: 'none',
           }}
           onMouseEnter={(e) => { (e.currentTarget as HTMLAnchorElement).style.borderColor = 'var(--gr-mocha)' }}
-          onMouseLeave={(e) => { (e.currentTarget as HTMLAnchorElement).style.borderColor = 'var(--gr-tan)' }}
+          onClick={() => track('talk_slides_download', { title: talkTitle })}
         >
           <FileText size={iconSize} strokeWidth={2} />
           Download PDF

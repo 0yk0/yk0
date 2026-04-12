@@ -12,6 +12,7 @@ import { ResumePage } from './pages/ResumePage.tsx'
 import { TalksPage } from './pages/TalksPage.tsx'
 import { TalkDetailPage } from './pages/TalkDetailPage.tsx'
 import { NotFound } from './pages/NotFound.tsx'
+import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage.tsx'
 import { useTheme } from './hooks/useTheme.ts'
 import { useClickParticles } from './hooks/useClickParticles.ts'
 
@@ -121,6 +122,14 @@ function App() {
             }
           />
           <Route path="*" element={<NotFound />} />
+          <Route
+            path="/privacy"
+            element={
+              <PageLayout>
+                <PrivacyPolicyPage />
+              </PageLayout>
+            }
+          />
         </Routes>
       </Router>
     </HelmetProvider>

@@ -1,12 +1,18 @@
 import { motion } from 'framer-motion'
+import { useEffect } from 'react'
 import { Mic } from 'lucide-react'
 import { SEO } from '../components/seo/SEO.tsx'
 import { PageBreadcrumb } from '../components/ui/PageBreadcrumb.tsx'
 import { TalkPreviewCard } from '../components/talks/TalkPreviewCard.tsx'
 import { getAllTalks } from '../lib/talksData.ts'
+import { track } from '../lib/analytics.ts'
 
 export function TalksPage() {
   const allTalks = getAllTalks()
+
+  useEffect(() => {
+    track('talks_page_view')
+  }, [])
 
   return (
     <>

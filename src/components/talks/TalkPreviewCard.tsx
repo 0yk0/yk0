@@ -2,6 +2,7 @@ import { motion } from 'framer-motion'
 import { MapPin, Calendar, ArrowRight } from 'lucide-react'
 import { useRippleNavigate } from '../../hooks/useRippleNavigate.ts'
 import type { Talk } from '../../lib/talks.ts'
+import { track } from '../../lib/analytics.ts'
 
 interface TalkPreviewCardProps {
   talk: Talk
@@ -14,6 +15,7 @@ export function TalkPreviewCard({ talk }: TalkPreviewCardProps) {
 
   function handleClick(e: React.MouseEvent<HTMLAnchorElement>) {
     e.preventDefault()
+    track('talk_card_click', { slug: talk.slug, title: talk.title, venue: talk.venue })
     const rect = e.currentTarget.getBoundingClientRect()
     rippleNavigate(detailUrl, { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 })
   }

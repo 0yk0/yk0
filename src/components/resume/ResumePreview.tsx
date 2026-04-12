@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import { Download } from 'lucide-react'
 import { PageBreadcrumb } from '../ui/PageBreadcrumb.tsx'
+import { track } from '../../lib/analytics.ts'
 
 const RESUME_PDF = '/Yatheesh_Konduru_Resume.pdf'
 
@@ -25,6 +26,7 @@ export function ResumePreview() {
             className="gr-btn gr-btn-secondary self-start sm:self-auto"
             style={{ textDecoration: 'none' }}
             aria-label="Download resume PDF"
+            onClick={() => track('resume_download', { location: 'header_button' })}
           >
             <Download size={15} aria-hidden="true" />
             Download PDF
@@ -47,7 +49,13 @@ export function ResumePreview() {
         </motion.div>
         <p className="mt-3 text-xs text-center" style={{ color: 'var(--gr-mocha)' }}>
           If the PDF does not render,{' '}
-          <a href={RESUME_PDF} download className="hover:underline" style={{ color: 'var(--gr-link)' }}>
+          <a
+            href={RESUME_PDF}
+            download
+            className="hover:underline"
+            style={{ color: 'var(--gr-link)' }}
+            onClick={() => track('resume_download', { location: 'fallback_link' })}
+          >
             download it directly
           </a>.
         </p>

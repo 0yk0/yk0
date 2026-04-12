@@ -7,6 +7,7 @@ import { MDXProvider } from '@mdx-js/react'
 import { useMDXComponents } from '../components/MDXComponents.tsx'
 import { PageBreadcrumb } from '../components/ui/PageBreadcrumb.tsx'
 import { useRippleNavigate } from '../hooks/useRippleNavigate.ts'
+import { track } from '../lib/analytics.ts'
 
 // ── Reading progress bar ─────────────────────────────────────────
 function ReadingProgressBar() {
@@ -91,6 +92,11 @@ export function BlogPostPage() {
     const rect = e.currentTarget.getBoundingClientRect()
     rippleNavigate(to, { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 })
   }
+
+  // Track blog post view on slug change
+  useEffect(() => {
+    if (post) track('blog_post_view', { slug: post.slug, title: post.title })
+  }, [slug]) // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     if (!slug) return
@@ -231,7 +237,7 @@ export function BlogPostPage() {
                 {prevPost ? (
                   <a
                     href={`/blog/${prevPost.slug}`}
-                    onClick={(e) => handleRippleClick(e, `/blog/${prevPost.slug}`)}
+                    onClick={(e) => { track('blog_prev_post_click', { from: slug ?? '', to: prevPost.slug }); handleRippleClick(e, `/blog/${prevPost.slug}`) }}
                     className="flex-1 group block rounded-sm p-4"
                     style={{
                       textDecoration: 'none',
@@ -254,7 +260,7 @@ export function BlogPostPage() {
                 {nextPost ? (
                   <a
                     href={`/blog/${nextPost.slug}`}
-                    onClick={(e) => handleRippleClick(e, `/blog/${nextPost.slug}`)}
+                    onClick={(e) => { track('blog_next_post_click', { from: slug ?? '', to: nextPost.slug }); handleRippleClick(e, `/blog/${nextPost.slug}`) }}
                     className="flex-1 group block rounded-sm p-4 text-right"
                     style={{
                       textDecoration: 'none',
