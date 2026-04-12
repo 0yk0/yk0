@@ -1,76 +1,56 @@
 import { Link } from 'react-router-dom'
-import { Card } from '../ui/Card'
-import { Calendar, Clock } from 'lucide-react'
-import { formatDate, generateRandomColor } from '../../lib/blog'
+import { FileText } from 'lucide-react'
+import { formatDate } from '../../lib/blog'
 import type { BlogPost } from '../../types/blog'
+import { motion } from 'framer-motion'
 
 interface BlogCardProps {
   post: BlogPost
 }
 
 export function BlogCard({ post }: BlogCardProps) {
-  const bgColor = post.image ? undefined : generateRandomColor(post.slug)
+  const fileName = `${post.slug}.md`
 
   return (
     <Link to={`/blog/${post.slug}`} className="block">
-      <Card>
-        <article>
-          {post.image ? (
-            <figure>
-              <img 
-                src={post.image} 
-                alt={post.title}
-                className="w-full h-48 object-cover rounded-lg mb-4"
-              />
-            </figure>
-          ) : (
-            <div 
-              className="w-full h-48 rounded-lg mb-4 flex items-center justify-center"
-              style={{ backgroundColor: bgColor }}
-              aria-hidden="true"
-            >
-              <span className="text-4xl font-bold text-white opacity-50">
-                {post.title.charAt(0)}
-              </span>
+      <motion.article 
+        className="group cursor-pointer rounded-xl border border-transparent px-4 py-4 transition-all duration-200 hover:border-white/10 hover:bg-white/5 sm:p-4"
+        whileHover={{ x: 2 }}
+        transition={{ duration: 0.15 }}
+      >
+        <div className="flex items-start gap-3">
+          {/* File Icon */}
+          <div className="flex-shrink-0">
+            <div className="w-10 h-10 flex items-center justify-center rounded-lg bg-gradient-to-br from-blue-500/20 to-blue-600/20 border border-blue-400/30 group-hover:border-blue-400/50 transition-colors">
+              <FileText size={20} className="text-blue-400" strokeWidth={1.5} />
             </div>
-          )}
+          </div>
 
-          <header>
-            <h3 className="text-xl font-semibold text-[var(--text-primary)] mb-2 hover:opacity-80 transition-opacity">
-              {post.title}
+          {/* File Details */}
+          <div className="flex-1 min-w-0">
+            {/* File Name */}
+            <h3 className="mb-0.5 truncate text-sm font-medium text-white transition-colors group-hover:text-blue-400">
+              {fileName}
             </h3>
-
-            <p className="text-[var(--text-secondary)] mb-4 line-clamp-2">
+            
+            {/* Description */}
+            <p className="mb-2 line-clamp-2 text-xs leading-5 text-gray-500 sm:line-clamp-1">
               {post.description}
             </p>
-          </header>
 
-          <ul role="list" className="flex flex-wrap gap-2 mb-4">
-            {post.tags.slice(0, 3).map((tag) => (
-              <li key={tag}>
-                <span
-                  className="text-xs px-2 py-1 bg-[var(--accent)] bg-opacity-20 text-[var(--text-primary)] rounded"
-                >
-                  {tag}
-                </span>
-              </li>
-            ))}
-          </ul>
-
-          <footer className="flex items-center gap-4 text-sm text-[var(--text-secondary)]">
-            <span className="flex items-center gap-1">
-              <Calendar size={14} aria-hidden="true" />
+            {/* Meta info */}
+            <div className="flex flex-wrap items-center gap-2 text-xs text-gray-600 sm:gap-3">
               <time dateTime={post.date}>{formatDate(post.date)}</time>
-            </span>
-            {post.readingTime && (
-              <span className="flex items-center gap-1">
-                <Clock size={14} aria-hidden="true" />
-                {post.readingTime} min read
-              </span>
-            )}
-          </footer>
-        </article>
-      </Card>
+              {post.readingTime && (
+                <>
+                  <span>•</span>
+                  <span>{post.readingTime} min</span>
+                </>
+              )}
+            </div>
+          </div>
+        </div>
+      </motion.article>
     </Link>
   )
 }

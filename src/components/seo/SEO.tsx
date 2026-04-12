@@ -35,8 +35,7 @@ export function SEO({
     "description": "UI Architect specializing in enterprise-grade frontend systems, React + Electron applications, micro-frontends, and design systems with 10+ years of experience",
     "url": "https://yk0.in",
     "sameAs": [
-      "https://www.linkedin.com/in/yatheeshkonduru/",
-      "https://github.com/yatheeshkonduru"
+      "https://www.linkedin.com/in/yatheeshkonduru/"
     ],
     "knowsAbout": [
       "React",

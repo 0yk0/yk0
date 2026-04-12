@@ -1,128 +1,111 @@
 import { motion } from 'framer-motion'
-import { Button } from '../ui/Button'
-import { ArrowRight, Linkedin } from 'lucide-react'
+import { Sparkles } from 'lucide-react'
 import profilePhoto from '../../assets/yatheesh_profile_photo.jpeg'
 
 export function Hero() {
   return (
-    <section className="container mx-auto px-4 py-20 md:py-32" aria-label="Hero introduction">
-      <article className="max-w-6xl">
+    <section className="px-5 py-8 md:px-16 md:py-20" aria-label="Hero introduction">
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+        className="max-w-5xl mx-auto"
+      >
+        {/* Availability Badge - Refined */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="flex flex-col md:flex-row items-center md:items-start gap-12"
+          transition={{ duration: 0.5, delay: 0.1 }}
+          className="mb-10 md:mb-16"
         >
-          {/* Profile Picture - Modern Sleek Design */}
-          <motion.figure
-            initial={{ opacity: 0, scale: 0.9, rotateY: -10 }}
-            animate={{ opacity: 1, scale: 1, rotateY: 0 }}
-            transition={{ 
-              duration: 0.8, 
-              delay: 0.2,
-              ease: [0.22, 1, 0.36, 1] // Custom easing for smooth motion
-            }}
-            className="flex-shrink-0 perspective-1000"
-            aria-label="Profile picture of Yatheesh Konduru"
-          >
-            <div className="relative group">
-              {/* Animated gradient ring */}
-              <motion.div 
-                className="absolute -inset-2 bg-gradient-to-r from-[var(--accent)] via-[var(--secondary)] to-[var(--accent)] rounded-full opacity-0 group-hover:opacity-100 blur-xl transition-all duration-500"
-                animate={{
-                  rotate: [0, 360],
-                }}
-                transition={{
-                  duration: 8,
-                  repeat: Infinity,
-                  ease: "linear"
-                }}
-              />
-              
-              {/* Glassmorphism background layer */}
-              <div className="absolute -inset-1 bg-gradient-to-br from-white/10 to-white/5 dark:from-white/5 dark:to-white/2 rounded-full backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-              
-              {/* Main image container with modern styling */}
-              <div className="relative overflow-hidden rounded-full">
-                <motion.img
-                  src={profilePhoto}
-                  alt="Yatheesh Konduru"
-                  className="relative w-48 h-48 md:w-64 md:h-64 rounded-full object-cover ring-2 ring-[var(--border)] ring-offset-4 ring-offset-[var(--bg-primary)] shadow-2xl shadow-[var(--accent)]/20 transition-all duration-500 group-hover:ring-[var(--accent)] group-hover:ring-4 group-hover:shadow-[var(--accent)]/40 group-hover:scale-105"
-                  whileHover={{ scale: 1.02 }}
-                  transition={{ duration: 0.3 }}
-                />
-                
-                {/* Subtle overlay gradient on hover */}
-                <div className="absolute inset-0 rounded-full bg-gradient-to-t from-[var(--accent)]/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-              </div>
-              
-              {/* Floating particles effect */}
-              <motion.div
-                className="absolute -top-4 -right-4 w-3 h-3 bg-[var(--accent)] rounded-full blur-sm"
-                animate={{
-                  y: [-10, 10, -10],
-                  opacity: [0.3, 0.8, 0.3],
-                }}
-                transition={{
-                  duration: 4,
-                  repeat: Infinity,
-                  ease: "easeInOut"
-                }}
-              />
-              <motion.div
-                className="absolute -bottom-6 -left-6 w-4 h-4 bg-[var(--secondary)] rounded-full blur-sm"
-                animate={{
-                  y: [10, -10, 10],
-                  opacity: [0.3, 0.7, 0.3],
-                }}
-                transition={{
-                  duration: 5,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                  delay: 0.5
-                }}
-              />
+          <div className="inline-flex items-center gap-2 rounded-full border border-green-500/20 bg-green-500/5 px-3 py-2 sm:gap-2.5 sm:px-4 sm:py-2.5">
+            <div className="relative flex items-center justify-center">
+              <div className="w-2 h-2 bg-green-500 rounded-full" />
+              <div className="absolute w-2 h-2 bg-green-500 rounded-full animate-ping opacity-75" />
             </div>
+            <span className="text-xs font-medium text-green-400 sm:text-sm">Available for new opportunities</span>
+          </div>
+        </motion.div>
+
+        {/* Main Content - Improved Apple-style layout */}
+        <div className="mb-10 grid gap-8 md:mb-16 md:grid-cols-[180px_1fr] md:gap-16 items-start">
+          {/* Profile Picture - Refined minimal style */}
+          <motion.figure
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="mx-auto md:mx-0"
+          >
+            <img
+              src={profilePhoto}
+              alt="Yatheesh Konduru"
+              className="h-28 w-28 rounded-2xl object-cover ring-1 ring-white/10 shadow-xl sm:h-32 sm:w-32 md:h-44 md:w-44"
+            />
           </motion.figure>
 
-          {/* Content */}
-          <header className="flex-1">
-            <h1 className="text-5xl md:text-7xl font-bold text-[var(--text-primary)] mb-6">
+          {/* Content - Typography focused */}
+          <div className="text-center md:text-left">
+            <motion.h1
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.3 }}
+              className="mb-2 text-3xl font-semibold tracking-tight text-white sm:text-4xl md:text-6xl"
+            >
               Yatheesh Konduru
-            </h1>
-            <p className="text-2xl md:text-3xl text-[var(--text-secondary)] mb-8">
+            </motion.h1>
+            
+            <motion.p
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.4 }}
+              className="mb-6 text-base font-normal text-gray-400 sm:text-lg md:mb-12 md:text-2xl"
+            >
               UI Architect / Principal Frontend Engineer
-            </p>
-            <div className="space-y-6 text-lg text-[var(--text-secondary)] mb-12 leading-relaxed">
+            </motion.p>
+
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.5 }}
+              className="max-w-2xl space-y-4 text-sm leading-7 text-gray-400 sm:text-base md:space-y-6 md:text-lg"
+            >
               <p>
-                I design and architect <span className="text-[var(--text-primary)] font-semibold">enterprise-grade frontend systems</span> that 
+                I design and architect <span className="text-white font-medium">enterprise-grade frontend systems</span> that 
                 operate under real-world constraints — offline environments, large data volumes, 
                 long-running sessions, and strict security requirements.
               </p>
               <p>
-                Over the last <span className="text-[var(--text-primary)] font-semibold">10+ years</span>, I've worked on complex React-based platforms, 
-                including <span className="text-[var(--text-primary)] font-semibold">hybrid desktop applications (React + Electron)</span> used 
-                by field engineers and enterprise teams. My focus goes beyond UI development into <span className="text-[var(--text-primary)] font-semibold">UI architecture</span> — 
-                defining scalable frontend structures, state management strategies, performance budgets, 
-                and design system governance that hold up as products and teams grow.
+                Over <span className="text-white font-medium">10+ years</span>, I've built complex React-based platforms, 
+                including <span className="text-white font-medium">hybrid desktop applications</span> (React + Electron) used 
+                by field engineers and enterprise teams.
               </p>
-              <p>
-                I work at the intersection of <span className="text-[var(--text-primary)] font-semibold">engineering, product, and user experience</span>, 
-                solving hard frontend problems that don't have textbook answers.
+            </motion.div>
+          </div>
+        </div>
+
+        {/* Call to Actions - Separated section */}
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.6 }}
+          className="flex flex-col gap-6 border-t border-white/10 pt-6 md:gap-8 md:pt-8"
+        >
+          <div>
+            <h2 className="mb-3 text-xs font-medium uppercase tracking-wider text-gray-500 sm:mb-4 sm:text-sm">
+              What I'm Looking For
+            </h2>
+            <div className="flex items-start gap-3 max-w-3xl text-sm text-gray-400 sm:text-base">
+              <Sparkles size={20} className="text-blue-400 flex-shrink-0 mt-0.5" />
+              <p className="leading-relaxed">
+                <span className="text-white font-medium">UI Architect / Principal Frontend Engineer</span> roles 
+                where frontend architecture, scale, and system thinking are first-class concerns. 
+                I thrive in environments tackling complex problems that demand thoughtful architectural decisions.
               </p>
             </div>
+          </div>
 
-            <nav aria-label="Primary call-to-action" className="flex flex-wrap gap-4">
-              <Button href="/projects" variant="primary">
-                View Projects <ArrowRight size={20} className="inline ml-2" />
-              </Button>
-              <Button href="https://www.linkedin.com/in/yatheeshkonduru/" variant="secondary">
-                <Linkedin size={20} className="inline mr-2" /> Connect on LinkedIn
-              </Button>
-            </nav>
-          </header>
         </motion.div>
-      </article>
+      </motion.div>
     </section>
   )
 }

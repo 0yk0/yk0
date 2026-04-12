@@ -1,8 +1,8 @@
 import { useParams, Link } from 'react-router-dom'
-import { motion } from 'framer-motion'
-import { ArrowLeft, Calendar, Clock } from 'lucide-react'
-import { getPostBySlug, getPostContent, formatDate, generateRandomColor } from '../lib/blog'
+import { ArrowLeft } from 'lucide-react'
+import { getPostBySlug, getPostContent } from '../lib/blog'
 import { SEO } from '../components/seo/SEO'
+import { TextEditor } from '../components/blog/TextEditor'
 import { useEffect, useState } from 'react'
 import { MDXProvider } from '@mdx-js/react'
 import { useMDXComponents } from '../components/MDXComponents'
@@ -43,16 +43,16 @@ export function BlogPostPage() {
   if (!post) {
     return (
       <main className="container mx-auto px-4 py-20 text-center">
-        <h1 className="text-4xl font-bold text-[var(--text-primary)] mb-4">
+        <h1 className="text-4xl font-bold text-white mb-4">
           Post Not Found
         </h1>
-        <p className="text-[var(--text-secondary)] mb-8">
+        <p className="text-gray-400 mb-8">
           The blog post you're looking for doesn't exist.
         </p>
         <nav aria-label="Return navigation">
           <Link 
             to="/blog"
-            className="text-[var(--accent)] hover:opacity-80 transition-opacity inline-flex items-center gap-2"
+            className="text-blue-400 hover:text-blue-300 transition-colors inline-flex items-center gap-2"
           >
             <ArrowLeft size={20} aria-hidden="true" />
             Back to Blog
@@ -62,7 +62,7 @@ export function BlogPostPage() {
     )
   }
 
-  const bgColor = post.image ? undefined : generateRandomColor(post.slug)
+  const fileName = `${post.slug}.md`
 
   return (
     <>
@@ -76,109 +76,66 @@ export function BlogPostPage() {
         publishedTime={post.date}
         keywords={`${post.tags.join(', ')}, Frontend Development, Web Development, React, TypeScript`}
       />
-      <article className="min-h-screen">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-        >
-          {/* Back navigation */}
-          <nav aria-label="Return to blog" className="container mx-auto px-4 pt-8 max-w-5xl">
-            <Link 
-              to="/blog"
-              className="text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors inline-flex items-center gap-2 mb-8 font-medium"
-            >
-              <ArrowLeft size={20} aria-hidden="true" />
-              Back to Blog
-            </Link>
-          </nav>
-
-          {/* Hero image */}
-          {post.image ? (
-            <figure>
-              <img 
-                src={post.image} 
-                alt={post.title}
-                className="w-full h-[500px] object-cover"
-              />
-            </figure>
-          ) : (
-            <div 
-              className="w-full h-[400px] flex items-center justify-center relative overflow-hidden"
-              style={{ backgroundColor: bgColor }}
-              aria-hidden="true"
-            >
-              <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black/20" />
-              <span className="text-9xl font-bold text-white opacity-30 relative z-10">
-                {post.title.charAt(0)}
-              </span>
-            </div>
-          )}
-
-          {/* Article content container */}
-          <div className="container mx-auto px-4 max-w-4xl">
-            <header>
-              {/* Metadata */}
-              <div className="flex items-center gap-4 text-sm text-[var(--text-secondary)] mt-12 mb-6">
-                <span className="flex items-center gap-2">
-                  <Calendar size={18} aria-hidden="true" />
-                  <time dateTime={post.date}>{formatDate(post.date)}</time>
-                </span>
-                {post.readingTime && (
-                  <>
-                    <span className="text-[var(--border)]" aria-hidden="true">•</span>
-                    <span className="flex items-center gap-2">
-                      <Clock size={18} aria-hidden="true" />
-                      {post.readingTime} min read
-                    </span>
-                  </>
-                )}
-              </div>
-
-              <h1 className="text-5xl md:text-6xl font-bold text-[var(--text-primary)] mb-6 leading-tight">
-                {post.title}
-              </h1>
-
-              <p className="text-xl md:text-2xl text-[var(--text-secondary)] mb-8 leading-relaxed font-light">
-                {post.description}
-              </p>
-
-              <ul role="list" className="flex flex-wrap gap-2 mb-16 pb-8 border-b border-[var(--border)]">
-                {post.tags.map((tag) => (
-                  <li key={tag}>
+      <TextEditor fileName={fileName} fileType="markdown">
+        {isLoading ? (
+          <div className="py-12">
+            <p className="text-gray-400 animate-pulse">
+              Loading content...
+            </p>
+          </div>
+        ) : Content ? (
+          <MDXProvider components={components}>
+            <div className="blog-content-editor prose prose-invert max-w-none px-1 sm:px-2 md:px-0">
+              {/* Post Header */}
+              <div className="mb-8 border-b border-gray-700 pb-8">
+                <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.28em] text-sky-300/80 font-sans">
+                  Notes / {post.tags[0] ?? 'Writing'}
+                </p>
+                <h1 className="mb-3 font-sans text-3xl font-bold text-white md:text-4xl">
+                  {post.title}
+                </h1>
+                <p className="mb-4 max-w-3xl font-sans text-base text-gray-400">
+                  {post.description}
+                </p>
+                <div className="flex flex-wrap items-center gap-4 text-sm text-gray-500">
+                  <time dateTime={post.date}>
+                    {new Date(post.date).toLocaleDateString('en-US', { 
+                      year: 'numeric', 
+                      month: 'long', 
+                      day: 'numeric' 
+                    })}
+                  </time>
+                  {post.readingTime && (
+                    <>
+                      <span>•</span>
+                      <span>{post.readingTime} min read</span>
+                    </>
+                  )}
+                </div>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {post.tags.map((tag) => (
                     <span
-                      className="px-4 py-2 bg-[var(--accent)] bg-opacity-10 text-[var(--text-primary)] rounded-full text-sm font-medium hover:bg-opacity-20 transition-all"
+                      key={tag}
+                      className="rounded-full border border-sky-400/20 bg-sky-400/10 px-3 py-1 text-xs text-sky-200"
                     >
                       {tag}
                     </span>
-                  </li>
-                ))}
-              </ul>
-            </header>
-
-            {/* Content */}
-            {isLoading ? (
-              <div className="py-12">
-                <p className="text-[var(--text-secondary)] animate-pulse text-lg">
-                  Loading content...
-                </p>
-              </div>
-            ) : Content ? (
-              <MDXProvider components={components}>
-                <div className="blog-content pb-20">
-                  <Content />
+                  ))}
                 </div>
-              </MDXProvider>
-            ) : (
-              <div className="py-12">
-                <p className="text-[var(--text-secondary)] text-lg">
-                  Failed to load blog post content. Please try again later.
-                </p>
               </div>
-            )}
+              
+              {/* MDX Content */}
+              <Content />
+            </div>
+          </MDXProvider>
+        ) : (
+          <div className="py-12">
+            <p className="text-gray-400">
+              Failed to load blog post content. Please try again later.
+            </p>
           </div>
-        </motion.div>
-      </article>
+        )}
+      </TextEditor>
     </>
   )
 }

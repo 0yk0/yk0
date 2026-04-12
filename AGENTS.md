@@ -3,17 +3,20 @@
 ## Project Overview
 
 This is a **portfolio website and blog** built with:
-- **React 19.2.4** with TypeScript
+- **React 19.2.4** with TypeScript (functional components, no React.FC)
 - **Vite 8.0.0** as build tool and dev server
-- **Tailwind CSS 4.2.1** for styling
-- **ESLint** with TypeScript support
+- **Tailwind CSS 4.2.1** for styling (v4 syntax with `@import "tailwindcss"`)
+- **React Router DOM 7.13.1** for routing
+- **Framer Motion 12.36.0** for animations
+- **MDX 3.1.1** for blog content (with rehype-prism-plus, remark-gfm)
+- **ESLint** with TypeScript support (flat config format)
 - **Target**: ES2023, modern browsers
 
 ## Build, Lint & Test Commands
 
 ### Development
 ```bash
-npm run dev          # Start dev server (default: http://localhost:5173)
+npm run dev          # Start dev server (http://localhost:5173)
 npm run preview      # Preview production build locally
 ```
 
@@ -33,7 +36,7 @@ npm run lint -- --fix # Auto-fix linting issues
 ### Testing
 ```bash
 # No test framework currently configured
-# To add tests, consider: Vitest, React Testing Library, Playwright
+# To add tests, consider: Vitest + React Testing Library, Playwright
 ```
 
 ## Project Structure
@@ -41,20 +44,30 @@ npm run lint -- --fix # Auto-fix linting issues
 ```
 yk0/
 ├── src/
-│   ├── main.tsx          # App entry point
-│   ├── App.tsx           # Root component
-│   ├── index.css         # Global styles (Tailwind imports)
-│   └── assets/           # Images, icons, static files
-├── public/               # Static assets (served as-is)
-├── dist/                 # Production build output (gitignored)
-├── node_modules/         # Dependencies (gitignored)
-├── index.html            # HTML template
-├── vite.config.ts        # Vite configuration
-├── eslint.config.js      # ESLint flat config
-├── tsconfig.json         # Root TypeScript config
-├── tsconfig.app.json     # App-specific TS config
-├── tsconfig.node.json    # Node/build scripts TS config
-└── package.json          # Dependencies and scripts
+│   ├── main.tsx              # App entry point (React root with ThemeProvider)
+│   ├── App.tsx               # Root component (Router + HelmetProvider)
+│   ├── index.css             # Global styles (Tailwind v4 + custom CSS)
+│   ├── components/           # Reusable components
+│   │   ├── layout/           # Layout components (Header, Footer, Layout)
+│   │   ├── sections/         # Page sections (Hero, Projects, etc.)
+│   │   ├── blog/             # Blog-specific components (BlogCard, etc.)
+│   │   ├── ui/               # UI primitives (Button, Card, ThemeToggle)
+│   │   ├── seo/              # SEO components (SEO, metadata)
+│   │   └── MDXComponents.tsx # Custom MDX component overrides
+│   ├── pages/                # Page-level components (Home, BlogPage, etc.)
+│   ├── hooks/                # Custom hooks (useTheme.tsx)
+│   ├── lib/                  # Utility functions (blog.ts)
+│   ├── types/                # TypeScript type definitions
+│   ├── content/              # MDX blog posts and content
+│   └── assets/               # Images, icons, static files
+├── public/                   # Static assets (served as-is)
+├── dist/                     # Production build output (gitignored)
+├── vite.config.ts            # Vite + MDX + Tailwind config
+├── eslint.config.js          # ESLint flat config
+├── tsconfig.json             # Root TypeScript config (references)
+├── tsconfig.app.json         # App-specific TS config (strict mode)
+├── tsconfig.node.json        # Node/build scripts TS config
+└── package.json              # Dependencies and scripts
 ```
 
 ## Code Style Guidelines
@@ -242,7 +255,19 @@ Access in code:
 const apiUrl = import.meta.env.VITE_API_URL
 ```
 
+### Adding blog posts
+1. Create MDX file in `src/content/blog/` with slug as filename (e.g., `my-post.mdx`)
+2. Add metadata to `src/lib/blog.ts` in the `blogPosts` array
+3. Use custom MDX components from `src/components/MDXComponents.tsx`
+4. Syntax highlighting automatically applied via rehype-prism-plus
+
+### Working with themes
+- Dark/light theme managed by `useTheme` hook from `src/hooks/useTheme.tsx`
+- Theme stored in localStorage and applied via CSS classes
+- Use CSS custom properties: `var(--bg-primary)`, `var(--text-primary)`, etc.
+- Tailwind `dark:` prefix works, but prefer CSS custom properties for consistency
+
 ---
 
-**Last Updated**: 2026-03-15  
+**Last Updated**: 2026-04-02  
 **For**: AI coding agents working in this repository

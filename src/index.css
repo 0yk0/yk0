@@ -1,32 +1,9 @@
 @import "tailwindcss";
 
+/* macOS Dark Theme - Hardcoded colors for consistency */
 :root {
-  --color-1: #EBE5E5;
-  --color-2: #101010;
-  --color-3: #656464;
-  --color-4: #848483;
-  --color-5: #7D7C7C;
-  --color-6: #8C8484;
-}
-
-/* Dark mode colors */
-.dark {
-  --bg-primary: var(--color-2);
-  --bg-secondary: #1a1a1a;
-  --text-primary: var(--color-1);
-  --text-secondary: var(--color-4);
-  --accent: var(--color-3);
-  --border: var(--color-5);
-}
-
-/* Light mode colors */
-.light {
-  --bg-primary: var(--color-1);
-  --bg-secondary: #f5f5f5;
-  --text-primary: var(--color-2);
-  --text-secondary: var(--color-3);
-  --accent: var(--color-6);
-  --border: var(--color-4);
+  --accent: #60a5fa;
+  --border: #2c2c2e;
 }
 
 body {
@@ -36,8 +13,12 @@ body {
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background-color: var(--bg-primary);
-  color: var(--text-primary);
+  background-color: #0d0d0d;
+  background-image: 
+    linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+  background-size: 20px 20px;
+  color: white;
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
@@ -48,6 +29,16 @@ code {
 /* Smooth scrolling */
 html {
   scroll-behavior: smooth;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  overflow-x: hidden;
 }
 
 /* Modern utility classes */
@@ -535,6 +526,131 @@ article h4:hover {
 /* Add numbering to major sections (optional - can be toggled) */
 .blog-content {
   counter-reset: section subsection;
+}
+
+/* Text Editor Blog Content Styling */
+.blog-content-editor {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  line-height: 1.6;
+}
+
+.blog-content-editor h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #fff;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+  line-height: 1.2;
+}
+
+.blog-content-editor h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #e0e0e0;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #3a3a3a;
+}
+
+.blog-content-editor h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #d0d0d0;
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.blog-content-editor p {
+  margin-bottom: 1rem;
+  color: #c0c0c0;
+  font-size: 0.95rem;
+}
+
+.blog-content-editor a {
+  color: #569cd6;
+  text-decoration: none;
+}
+
+.blog-content-editor a:hover {
+  text-decoration: underline;
+}
+
+.blog-content-editor code {
+  background-color: #2d2d2d;
+  padding: 0.2em 0.4em;
+  border-radius: 3px;
+  font-size: 0.9em;
+  color: #ce9178;
+  font-family: 'Fira Code', 'Courier New', monospace;
+}
+
+.blog-content-editor pre {
+  background-color: #1e1e1e;
+  border: 1px solid #3a3a3a;
+  border-radius: 6px;
+  padding: 1rem;
+  overflow-x: auto;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.blog-content-editor pre code {
+  background-color: transparent;
+  padding: 0;
+  color: #d4d4d4;
+  font-size: inherit;
+}
+
+.blog-content-editor ul,
+.blog-content-editor ol {
+  margin-bottom: 1rem;
+  padding-left: 1.5rem;
+  color: #c0c0c0;
+}
+
+.blog-content-editor li {
+  margin-bottom: 0.5rem;
+}
+
+.blog-content-editor blockquote {
+  border-left: 4px solid #569cd6;
+  padding-left: 1rem;
+  margin: 1.5rem 0;
+  color: #9cdcfe;
+  font-style: italic;
+}
+
+.blog-content-editor img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+  margin: 1.5rem 0;
+}
+
+.blog-content-editor table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+}
+
+.blog-content-editor th,
+.blog-content-editor td {
+  border: 1px solid #3a3a3a;
+  padding: 0.5rem;
+  text-align: left;
+}
+
+.blog-content-editor th {
+  background-color: #2d2d2d;
+  font-weight: 600;
+  color: #fff;
+}
+
+.blog-content-editor td {
+  color: #c0c0c0;
 }
 
 article h2::after {

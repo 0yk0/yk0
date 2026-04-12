@@ -88,29 +88,6 @@ export async function getPostContent(slug: string): Promise<React.ComponentType 
   }
 }
 
-export function searchPosts(query: string): BlogPost[] {
-  const lowerQuery = query.toLowerCase()
-  return blogPosts.filter(post => 
-    post.title.toLowerCase().includes(lowerQuery) ||
-    post.description.toLowerCase().includes(lowerQuery) ||
-    post.tags.some(tag => tag.toLowerCase().includes(lowerQuery))
-  )
-}
-
-export function getPostsByTag(tag: string): BlogPost[] {
-  return blogPosts.filter(post => 
-    post.tags.some(t => t.toLowerCase() === tag.toLowerCase())
-  )
-}
-
-export function getAllTags(): string[] {
-  const tags = new Set<string>()
-  blogPosts.forEach(post => {
-    post.tags.forEach(tag => tags.add(tag))
-  })
-  return Array.from(tags).sort()
-}
-
 export function formatDate(dateString: string): string {
   const date = new Date(dateString)
   return date.toLocaleDateString('en-US', {
@@ -118,23 +95,4 @@ export function formatDate(dateString: string): string {
     month: 'long',
     day: 'numeric'
   })
-}
-
-// Generate a random color for blog posts without images
-export function generateRandomColor(seed: string): string {
-  const colors = [
-    '#656464',
-    '#848483',
-    '#7D7C7C',
-    '#8C8484',
-    '#5a5a5a',
-    '#707070'
-  ]
-  
-  let hash = 0
-  for (let i = 0; i < seed.length; i++) {
-    hash = seed.charCodeAt(i) + ((hash << 5) - hash)
-  }
-  
-  return colors[Math.abs(hash) % colors.length]
 }

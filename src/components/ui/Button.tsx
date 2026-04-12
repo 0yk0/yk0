@@ -23,9 +23,9 @@ export function Button({
   const baseClasses = 'px-6 py-3 rounded-lg font-medium transition-all duration-200 inline-block text-center'
   
   const variantClasses = {
-    primary: 'bg-[var(--accent)] text-[var(--text-primary)] hover:opacity-80',
-    secondary: 'border-2 border-[var(--border)] text-[var(--text-primary)] hover:bg-[var(--bg-secondary)]',
-    ghost: 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+    primary: 'bg-blue-500 text-white hover:bg-blue-600',
+    secondary: 'border-2 border-[#2c2c2e] text-white hover:bg-[#1a1a1a]',
+    ghost: 'text-gray-400 hover:text-white'
   }
 
   const classes = `${baseClasses} ${variantClasses[variant]} ${className}`

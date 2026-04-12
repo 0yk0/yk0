@@ -20,8 +20,12 @@ export interface BlogFrontmatter {
 export interface Project {
   id: string
   name: string
-  description: string
-  tech?: string[]
+  summary: string
+  role: string
+  context: string
+  challenge: string
+  architecture: string
+  impact: string[]
+  tech: string[]
   link?: string
-  github?: string
 }

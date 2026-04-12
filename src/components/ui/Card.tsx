@@ -8,7 +8,7 @@ interface CardProps {
 }
 
 export function Card({ children, className = '', hover = true }: CardProps) {
-  const baseClasses = 'bg-[var(--bg-secondary)] border border-[var(--border)] rounded-lg p-6'
+  const baseClasses = 'bg-[#1a1a1a] border border-[#2c2c2e] rounded-lg p-6'
   const classes = `${baseClasses} ${className}`
 
   if (hover) {
