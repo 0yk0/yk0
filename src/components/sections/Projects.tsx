@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import { ExternalLink } from 'lucide-react'
 import type { Project } from '../../types/blog'
+import { PageBreadcrumb } from '../ui/PageBreadcrumb.tsx'
 
 const projects: Project[] = [
   {
@@ -14,7 +15,7 @@ const projects: Project[] = [
     impact: [
       'Turns semantic and accessibility audits into a one-click workflow',
       'Makes AI-readiness easier to explain to non-specialist stakeholders',
-      'Combines inspection, explanation, and visual feedback in one surface'
+      'Combines inspection, explanation, and visual feedback in one surface',
     ],
     tech: ['Browser Extension', 'JavaScript', 'OpenAI API', 'Ollama', 'Accessibility'],
     link: 'https://aieye.yk0.in/',
@@ -30,7 +31,7 @@ const projects: Project[] = [
     impact: [
       'Supported 10K+ active users in real operating conditions',
       'Improved resilience for offline and long-running field sessions',
-      'Reduced failure risk through explicit sync and recovery patterns'
+      'Reduced failure risk through explicit sync and recovery patterns',
     ],
     tech: ['React', 'Electron', 'TypeScript', 'IndexedDB', 'Redux'],
   },
@@ -45,7 +46,7 @@ const projects: Project[] = [
     impact: [
       'Reduced build times by 60%',
       'Improved team autonomy with clearer domain ownership',
-      'Created a more scalable release model for multi-team development'
+      'Created a more scalable release model for multi-team development',
     ],
     tech: ['Module Federation', 'React', 'Webpack', 'Nx', 'TypeScript'],
   },
@@ -60,7 +61,7 @@ const projects: Project[] = [
     impact: [
       'Standardized 100+ reusable components',
       'Raised accessibility expectations to WCAG 2.1 AA targets',
-      'Improved consistency and reduced repeated UI implementation work'
+      'Improved consistency and reduced repeated UI implementation work',
     ],
     tech: ['React', 'Storybook', 'TypeScript', 'Tailwind CSS', 'Chromatic'],
   },
@@ -75,7 +76,7 @@ const projects: Project[] = [
     impact: [
       'Handled 100K+ data points with sub-second rendering targets',
       'Kept analytical workflows usable during live data updates',
-      'Separated compute-heavy work from the main UI thread'
+      'Separated compute-heavy work from the main UI thread',
     ],
     tech: ['React', 'D3.js', 'Canvas API', 'Web Workers', 'WebSocket'],
   },
@@ -90,7 +91,7 @@ const projects: Project[] = [
     impact: [
       'Reduced component development time by 40%',
       'Improved consistency between design intent and implementation output',
-      'Created a practical path for GenAI inside normal frontend workflows'
+      'Created a practical path for GenAI inside normal frontend workflows',
     ],
     tech: ['React', 'OpenAI API', 'TypeScript', 'AST Parsing', 'Figma API'],
   },
@@ -105,97 +106,120 @@ const projects: Project[] = [
     impact: [
       'Reduced initial load time by 45%',
       'Made regressions easier to catch before release',
-      'Embedded performance thinking into the delivery workflow'
+      'Embedded performance thinking into the delivery workflow',
     ],
     tech: ['React', 'Lighthouse', 'Web Vitals', 'Bundle Analyzer', 'CI/CD'],
-  }
+  },
 ]
 
 export function Projects() {
   return (
-    <section className="px-5 py-8 md:px-10 md:py-12" aria-labelledby="projects-heading">
-      <motion.div
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6 }}
-        className="max-w-6xl mx-auto"
-      >
-        <div className="mb-6 rounded-2xl border border-white/10 bg-white/[0.04] p-5 md:mb-8 md:p-8">
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.28em] text-sky-300/80">
-            Selected Case Studies
-          </p>
-          <h2 id="projects-heading" className="text-3xl font-semibold tracking-tight text-white md:text-5xl">
-            Frontend systems built for scale, resilience, and long-term ownership
-          </h2>
-          <p className="mt-4 max-w-3xl text-sm leading-7 text-gray-300 md:text-base">
-            These projects are framed around the problems being solved, the architectural decisions that mattered,
-            and the measurable outcomes that made the work valuable.
-          </p>
-        </div>
+    <section aria-labelledby="projects-heading">
+      {/* Page header breadcrumb band */}
+      <PageBreadcrumb crumbs={[{ label: 'Projects' }]} />
 
-        <ul className="space-y-4 md:space-y-5" role="list">
+      <div className="gr-container py-12 md:py-16">
+        <h1
+          id="projects-heading"
+          className="mb-2 text-3xl md:text-4xl font-bold"
+          style={{ fontFamily: 'Georgia, serif', color: 'var(--gr-brown)' }}
+        >
+          Projects
+        </h1>
+        <p className="mb-10 text-sm leading-relaxed" style={{ color: 'var(--gr-brown-mid)', maxWidth: '60ch' }}>
+          Framed around the problems being solved, the architectural decisions that mattered, and the measurable
+          outcomes that made the work valuable.
+        </p>
+
+        <ul className="space-y-8" role="list">
           {projects.map((project, index) => (
             <motion.li
               key={project.id}
-              initial={{ opacity: 0, y: 24 }}
+              initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-60px' }}
-              transition={{ duration: 0.45, delay: index * 0.04 }}
+              viewport={{ once: true, margin: '-40px' }}
+              transition={{ duration: 0.4, delay: index * 0.03 }}
             >
-              <article className="overflow-hidden rounded-2xl border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.06),rgba(255,255,255,0.03))] shadow-[0_18px_60px_rgba(0,0,0,0.24)] backdrop-blur-sm">
-                <div className="border-b border-white/10 bg-white/[0.03] px-4 py-4 md:px-6">
-                  <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
-                    <div>
-                      <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.24em] text-gray-500">
-                        {project.role}
-                      </p>
-                      <h3 className="text-lg font-semibold text-white sm:text-xl md:text-2xl">
-                        {project.name}
-                      </h3>
-                      <p className="mt-2 max-w-3xl text-sm leading-7 text-gray-300 md:text-base">
-                        {project.summary}
-                      </p>
-                    </div>
-
-                    {project.link && (
-                      <a
-                        href={project.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 rounded-full border border-sky-400/30 bg-sky-400/10 px-4 py-2 text-sm font-medium text-sky-200 transition-colors hover:border-sky-300/50 hover:bg-sky-400/15 hover:text-white md:self-start"
-                        aria-label={`View ${project.name} project`}
-                      >
-                        Live Project <ExternalLink size={14} aria-hidden="true" />
-                      </a>
-                    )}
+              <article
+                className="rounded overflow-hidden"
+                style={{ backgroundColor: 'var(--gr-cream-dark)', border: '1px solid var(--gr-tan)' }}
+              >
+                {/* Card header */}
+                <div
+                  className="px-6 py-5 flex flex-col gap-2 md:flex-row md:items-start md:justify-between"
+                  style={{ backgroundColor: 'var(--gr-cream-dark)', borderBottom: '1px solid var(--gr-tan)' }}
+                >
+                  <div>
+                    <p
+                      className="mb-1 text-xs font-semibold uppercase tracking-wider"
+                      style={{ color: 'var(--gr-mocha)' }}
+                    >
+                      {project.role}
+                    </p>
+                    <h2
+                      className="text-xl font-bold"
+                      style={{ fontFamily: 'Georgia, serif', color: 'var(--gr-brown)' }}
+                    >
+                      {project.name}
+                    </h2>
+                    <p className="mt-1 text-sm leading-relaxed" style={{ color: 'var(--gr-brown-mid)' }}>
+                      {project.summary}
+                    </p>
                   </div>
+                  {project.link && (
+                    <a
+                      href={project.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-xs font-medium self-start"
+                      style={{ color: 'var(--gr-link)', textDecoration: 'none', whiteSpace: 'nowrap' }}
+                    >
+                      Live Project <ExternalLink size={12} />
+                    </a>
+                  )}
                 </div>
 
-                <div className="grid gap-5 px-4 py-4 md:grid-cols-[minmax(0,1.25fr)_minmax(280px,0.85fr)] md:px-6 md:py-6">
+                {/* Card body */}
+                <div className="px-6 py-6 grid gap-6 md:grid-cols-[1fr_220px]">
                   <div className="space-y-4">
-                    <div>
-                      <p className="mb-1 text-xs font-semibold uppercase tracking-[0.22em] text-gray-500">Context</p>
-                      <p className="text-sm leading-7 text-gray-300">{project.context}</p>
-                    </div>
-
-                    <div>
-                      <p className="mb-1 text-xs font-semibold uppercase tracking-[0.22em] text-gray-500">Challenge</p>
-                      <p className="text-sm leading-7 text-gray-300">{project.challenge}</p>
-                    </div>
-
-                    <div>
-                      <p className="mb-1 text-xs font-semibold uppercase tracking-[0.22em] text-gray-500">Architecture Decisions</p>
-                      <p className="text-sm leading-7 text-gray-300">{project.architecture}</p>
-                    </div>
+                    {[
+                      { label: 'Context', text: project.context },
+                      { label: 'Challenge', text: project.challenge },
+                      { label: 'Architecture', text: project.architecture },
+                    ].map(({ label, text }) => (
+                      <div key={label}>
+                        <p
+                          className="mb-1 text-xs font-semibold uppercase tracking-wider"
+                          style={{ color: 'var(--gr-mocha)' }}
+                        >
+                          {label}
+                        </p>
+                        <p className="text-sm leading-relaxed" style={{ color: 'var(--gr-brown-mid)' }}>
+                          {text}
+                        </p>
+                      </div>
+                    ))}
                   </div>
 
-                  <div className="space-y-4 rounded-2xl border border-white/10 bg-black/15 p-4 md:p-5">
-                    <div>
-                      <p className="mb-2 text-xs font-semibold uppercase tracking-[0.22em] text-gray-500">Impact</p>
-                      <ul className="space-y-2">
+                  <div>
+                    <div
+                      className="p-5 rounded mb-5"
+                      style={{ backgroundColor: 'var(--gr-cream-dark)', border: '1px solid var(--gr-tan)' }}
+                    >
+                      <p
+                        className="mb-2 text-xs font-semibold uppercase tracking-wider"
+                        style={{ color: 'var(--gr-mocha)' }}
+                      >
+                        Impact
+                      </p>
+                      <ul className="space-y-1.5">
                         {project.impact.map((item) => (
-                          <li key={item} className="rounded-xl border border-white/8 bg-white/[0.03] px-3 py-2 text-sm leading-6 text-gray-200">
+                          <li
+                            key={item}
+                            className="text-xs leading-relaxed flex gap-1.5"
+                            style={{ color: 'var(--gr-brown-mid)' }}
+                          >
+                            <span style={{ color: 'var(--gr-green)', flexShrink: 0 }}>✓</span>
                             {item}
                           </li>
                         ))}
@@ -203,12 +227,15 @@ export function Projects() {
                     </div>
 
                     <div>
-                      <p className="mb-2 text-xs font-semibold uppercase tracking-[0.22em] text-gray-500">Stack</p>
-                      <div className="flex flex-wrap gap-2">
+                      <p
+                        className="mb-2 text-xs font-semibold uppercase tracking-wider"
+                        style={{ color: 'var(--gr-mocha)' }}
+                      >
+                        Stack
+                      </p>
+                      <div className="flex flex-wrap gap-1.5">
                         {project.tech.map((tech) => (
-                          <span key={tech} className="rounded-full border border-white/10 bg-white/[0.05] px-3 py-1 text-xs font-medium text-gray-300">
-                            {tech}
-                          </span>
+                          <span key={tech} className="gr-tag">{tech}</span>
                         ))}
                       </div>
                     </div>
@@ -218,7 +245,7 @@ export function Projects() {
             </motion.li>
           ))}
         </ul>
-      </motion.div>
+      </div>
     </section>
   )
 }

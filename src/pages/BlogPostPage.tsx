@@ -1,11 +1,12 @@
-import { useParams, Link } from 'react-router-dom'
+import { useParams } from 'react-router-dom'
 import { ArrowLeft } from 'lucide-react'
-import { getPostBySlug, getPostContent } from '../lib/blog'
-import { SEO } from '../components/seo/SEO'
-import { TextEditor } from '../components/blog/TextEditor'
+import { getPostBySlug, getPostContent, formatDate } from '../lib/blog.ts'
+import { SEO } from '../components/seo/SEO.tsx'
 import { useEffect, useState } from 'react'
 import { MDXProvider } from '@mdx-js/react'
-import { useMDXComponents } from '../components/MDXComponents'
+import { useMDXComponents } from '../components/MDXComponents.tsx'
+import { PageBreadcrumb } from '../components/ui/PageBreadcrumb.tsx'
+import { useRippleNavigate } from '../hooks/useRippleNavigate.ts'
 
 export function BlogPostPage() {
   const { slug } = useParams<{ slug: string }>()
@@ -15,12 +16,19 @@ export function BlogPostPage() {
     isLoading: boolean
   }>({ content: null, isLoading: true })
   const components = useMDXComponents({})
+  const rippleNavigate = useRippleNavigate()
+
+  function handleRippleClick(e: React.MouseEvent<HTMLAnchorElement>, to: string) {
+    e.preventDefault()
+    const rect = e.currentTarget.getBoundingClientRect()
+    rippleNavigate(to, { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 })
+  }
 
   useEffect(() => {
     if (!slug) return
-    
+
     let cancelled = false
-    
+
     getPostContent(slug)
       .then((component) => {
         if (!cancelled) {
@@ -32,7 +40,7 @@ export function BlogPostPage() {
           setState({ content: null, isLoading: false })
         }
       })
-    
+
     return () => {
       cancelled = true
     }
@@ -42,31 +50,32 @@ export function BlogPostPage() {
 
   if (!post) {
     return (
-      <main className="container mx-auto px-4 py-20 text-center">
-        <h1 className="text-4xl font-bold text-white mb-4">
+      <div className="gr-container py-20 text-center">
+        <h1
+          className="mb-4 text-3xl font-bold"
+          style={{ fontFamily: 'Georgia, serif', color: 'var(--gr-brown)' }}
+        >
           Post Not Found
         </h1>
-        <p className="text-gray-400 mb-8">
+        <p className="mb-8 text-sm" style={{ color: 'var(--gr-mocha)' }}>
           The blog post you're looking for doesn't exist.
         </p>
-        <nav aria-label="Return navigation">
-          <Link 
-            to="/blog"
-            className="text-blue-400 hover:text-blue-300 transition-colors inline-flex items-center gap-2"
-          >
-            <ArrowLeft size={20} aria-hidden="true" />
-            Back to Blog
-          </Link>
-        </nav>
-      </main>
+        <a
+          href="/blog"
+          onClick={(e) => handleRippleClick(e, '/blog')}
+          className="gr-btn gr-btn-primary text-xs"
+          style={{ textDecoration: 'none' }}
+        >
+          <ArrowLeft size={13} />
+          Back to Blog
+        </a>
+      </div>
     )
   }
 
-  const fileName = `${post.slug}.md`
-
   return (
     <>
-      <SEO 
+      <SEO
         title={post.title}
         description={post.description}
         image={post.image}
@@ -76,66 +85,100 @@ export function BlogPostPage() {
         publishedTime={post.date}
         keywords={`${post.tags.join(', ')}, Frontend Development, Web Development, React, TypeScript`}
       />
-      <TextEditor fileName={fileName} fileType="markdown">
-        {isLoading ? (
-          <div className="py-12">
-            <p className="text-gray-400 animate-pulse">
-              Loading content...
-            </p>
-          </div>
-        ) : Content ? (
-          <MDXProvider components={components}>
-            <div className="blog-content-editor prose prose-invert max-w-none px-1 sm:px-2 md:px-0">
-              {/* Post Header */}
-              <div className="mb-8 border-b border-gray-700 pb-8">
-                <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.28em] text-sky-300/80 font-sans">
-                  Notes / {post.tags[0] ?? 'Writing'}
-                </p>
-                <h1 className="mb-3 font-sans text-3xl font-bold text-white md:text-4xl">
-                  {post.title}
-                </h1>
-                <p className="mb-4 max-w-3xl font-sans text-base text-gray-400">
-                  {post.description}
-                </p>
-                <div className="flex flex-wrap items-center gap-4 text-sm text-gray-500">
-                  <time dateTime={post.date}>
-                    {new Date(post.date).toLocaleDateString('en-US', { 
-                      year: 'numeric', 
-                      month: 'long', 
-                      day: 'numeric' 
-                    })}
-                  </time>
-                  {post.readingTime && (
-                    <>
-                      <span>•</span>
-                      <span>{post.readingTime} min read</span>
-                    </>
-                  )}
-                </div>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {post.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-full border border-sky-400/20 bg-sky-400/10 px-3 py-1 text-xs text-sky-200"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
+
+      {/* Breadcrumb band */}
+      <PageBreadcrumb crumbs={[{ label: 'Blog', to: '/blog' }, { label: post.title }]} />
+
+      <div className="gr-container py-12 md:py-16">
+        <div className="flex flex-col md:flex-row md:gap-12">
+          {/* Article */}
+          <article className="flex-1 min-w-0">
+            {/* Back link */}
+            <a
+              href="/blog"
+              onClick={(e) => handleRippleClick(e, '/blog')}
+              className="inline-flex items-center gap-1 mb-6 text-xs font-medium"
+              style={{ color: 'var(--gr-link)', textDecoration: 'none' }}
+            >
+              <ArrowLeft size={13} />
+              Back to Blog
+            </a>
+
+            {/* Article header */}
+            <header className="mb-8" style={{ borderBottom: '1px solid var(--gr-tan)', paddingBottom: '1.5rem' }}>
+              <div className="flex flex-wrap gap-1.5 mb-3">
+                {post.tags.map((tag) => (
+                  <span key={tag} className="gr-tag">{tag}</span>
+                ))}
               </div>
-              
-              {/* MDX Content */}
-              <Content />
+              <h1
+                className="mb-3 text-2xl md:text-3xl font-bold leading-snug"
+                style={{ fontFamily: 'Georgia, serif', color: 'var(--gr-brown)' }}
+              >
+                {post.title}
+              </h1>
+              <p className="mb-4 text-base" style={{ color: 'var(--gr-brown-mid)' }}>
+                {post.description}
+              </p>
+              <div className="flex items-center gap-3 text-xs" style={{ color: 'var(--gr-mocha)' }}>
+                <span>By Yatheesh Konduru</span>
+                <span>·</span>
+                <time dateTime={post.date}>{formatDate(post.date)}</time>
+                {post.readingTime && (
+                  <>
+                    <span>·</span>
+                    <span>{post.readingTime} min read</span>
+                  </>
+                )}
+              </div>
+            </header>
+
+            {/* MDX content */}
+            {isLoading ? (
+              <p className="text-sm animate-pulse" style={{ color: 'var(--gr-mocha)' }}>
+                Loading…
+              </p>
+            ) : Content ? (
+              <MDXProvider components={components}>
+                <div className="gr-prose">
+                  <Content />
+                </div>
+              </MDXProvider>
+            ) : (
+              <p className="text-sm" style={{ color: 'var(--gr-mocha)' }}>
+                Failed to load post content. Please try again later.
+              </p>
+            )}
+          </article>
+
+          {/* Sidebar */}
+          <aside className="mt-10 md:mt-0 md:w-52 flex-shrink-0">
+            <div
+              className="p-5 rounded sticky top-20"
+              style={{ backgroundColor: 'var(--gr-cream-dark)', border: '1px solid var(--gr-tan)' }}
+            >
+              <h3
+                className="mb-2 text-xs font-semibold uppercase tracking-wider"
+                style={{ color: 'var(--gr-mocha)' }}
+              >
+                About the author
+              </h3>
+              <p className="text-xs leading-relaxed mb-4" style={{ color: 'var(--gr-brown-mid)' }}>
+                Yatheesh Konduru is a UI Architect &amp; Principal Frontend Engineer with 10+ years
+                building enterprise React systems.
+              </p>
+              <a
+                href="/"
+                onClick={(e) => handleRippleClick(e, '/')}
+                className="gr-btn gr-btn-secondary text-xs w-full text-center block"
+                style={{ textDecoration: 'none' }}
+              >
+                View Profile
+              </a>
             </div>
-          </MDXProvider>
-        ) : (
-          <div className="py-12">
-            <p className="text-gray-400">
-              Failed to load blog post content. Please try again later.
-            </p>
-          </div>
-        )}
-      </TextEditor>
+          </aside>
+        </div>
+      </div>
     </>
   )
 }

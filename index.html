@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -39,14 +39,20 @@
     <meta name="geo.placename" content="India" />
     
     <!-- Theme Color -->
-    <meta name="theme-color" content="#101010" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#EBE5E5" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#408558" />
     
     <!-- Preconnect for Performance -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
   </head>
   <body>
+    <!-- Apply saved theme before React mounts to avoid flash -->
+    <script>
+      try {
+        var t = localStorage.getItem('yk0-theme');
+        document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'goodreads');
+      } catch(e) {}
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

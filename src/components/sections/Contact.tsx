@@ -1,31 +1,33 @@
 import { motion } from 'framer-motion'
-import { ContactForm } from '../ui/ContactForm'
+import { ContactForm } from '../ui/ContactForm.tsx'
+import { PageBreadcrumb } from '../ui/PageBreadcrumb.tsx'
 
 export function Contact() {
   return (
-    <section className="px-5 py-8 md:px-10 md:py-12" aria-labelledby="contact-heading">
-      <motion.div
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6 }}
-        className="mx-auto max-w-4xl"
-      >
-        <header className="mb-8 rounded-2xl border border-white/10 bg-white/[0.04] p-6 text-left md:mb-10 md:p-8">
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.28em] text-sky-300/80">
-            Contact
-          </p>
-          <h2 id="contact-heading" className="mb-3 text-3xl font-semibold tracking-tight text-white md:text-5xl">
-            Get in Touch
-          </h2>
-          <p className="max-w-2xl text-sm leading-7 text-gray-300 md:text-base">
-            Interested in a <span className="font-semibold text-white">UI Architect / Principal Frontend Engineer</span>
-            {' '}conversation? Share the role, team, or product context and I will reply with the most relevant experience.
-          </p>
-        </header>
+    <section aria-labelledby="contact-heading">
+      {/* Page header breadcrumb band */}
+      <PageBreadcrumb crumbs={[{ label: 'Contact' }]} />
 
-        <ContactForm />
-      </motion.div>
+      <div className="gr-container py-12 md:py-16" style={{ maxWidth: '720px' }}>
+        <h1
+          id="contact-heading"
+          className="mb-2 text-3xl md:text-4xl font-bold"
+          style={{ fontFamily: 'Georgia, serif', color: 'var(--gr-brown)' }}
+        >
+          Get in Touch
+        </h1>
+        <p className="mb-8 text-sm leading-relaxed" style={{ color: 'var(--gr-brown-mid)', maxWidth: '60ch' }}>
+          Interested in a <strong style={{ color: 'var(--gr-brown)' }}>UI Architect / Principal Frontend Engineer</strong> conversation?
+          Share the role, team, or product context and I will reply with the most relevant experience.
+        </p>
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.4 }}
+        >
+          <ContactForm />
+        </motion.div>
+      </div>
     </section>
   )
 }

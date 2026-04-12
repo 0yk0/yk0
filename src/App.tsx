@@ -1,36 +1,86 @@
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom'
 import { HelmetProvider } from 'react-helmet-async'
-import { DesktopLayout } from './components/layout/DesktopLayout'
-import { EditorLayout } from './components/layout/EditorLayout'
-import { Desktop } from './components/desktop/Desktop'
-import { AboutPage } from './pages/AboutPage'
-import { ExpertisePage } from './pages/ExpertisePage'
-import { ProjectsPage } from './pages/ProjectsPage'
-import { ContactPage } from './pages/ContactPage'
-import { BlogPage } from './pages/BlogPage'
-import { BlogPostPage } from './pages/BlogPostPage'
-import { ResumePage } from './pages/ResumePage'
-import { NotFound } from './pages/NotFound'
+import { PageLayout } from './components/layout/PageLayout.tsx'
+import { AboutPage } from './pages/AboutPage.tsx'
+import { ExpertisePage } from './pages/ExpertisePage.tsx'
+import { ProjectsPage } from './pages/ProjectsPage.tsx'
+import { ContactPage } from './pages/ContactPage.tsx'
+import { BlogPage } from './pages/BlogPage.tsx'
+import { BlogPostPage } from './pages/BlogPostPage.tsx'
+import { ResumePage } from './pages/ResumePage.tsx'
+import { NotFound } from './pages/NotFound.tsx'
+import { useTheme } from './hooks/useTheme.ts'
+import { useClickParticles } from './hooks/useClickParticles.ts'
 
 function App() {
+  // Apply theme to <html> on load and whenever it changes
+  useTheme()
+  // Subtle click particle burst across the entire viewport
+  useClickParticles()
+
   return (
     <HelmetProvider>
       <Router>
         <Routes>
-          {/* Desktop landing page */}
-          <Route path="/" element={<Desktop />} />
-          
-          {/* Content routes with desktop background + Finder window */}
-          <Route path="/about" element={<DesktopLayout><AboutPage /></DesktopLayout>} />
-          <Route path="/expertise" element={<DesktopLayout><ExpertisePage /></DesktopLayout>} />
-          <Route path="/projects" element={<DesktopLayout><ProjectsPage /></DesktopLayout>} />
-          <Route path="/contact" element={<DesktopLayout><ContactPage /></DesktopLayout>} />
-          <Route path="/blog" element={<DesktopLayout><BlogPage /></DesktopLayout>} />
-          
-          {/* Blog post opens as text editor on desktop */}
-          <Route path="/blog/:slug" element={<EditorLayout><BlogPostPage /></EditorLayout>} />
-          <Route path="/resume" element={<EditorLayout><ResumePage /></EditorLayout>} />
-          
+          {/* Home = About */}
+          <Route
+            path="/"
+            element={
+              <PageLayout>
+                <AboutPage />
+              </PageLayout>
+            }
+          />
+          {/* Keep /about working for any old links */}
+          <Route path="/about" element={<Navigate to="/" replace />} />
+          <Route
+            path="/expertise"
+            element={
+              <PageLayout>
+                <ExpertisePage />
+              </PageLayout>
+            }
+          />
+          <Route
+            path="/projects"
+            element={
+              <PageLayout>
+                <ProjectsPage />
+              </PageLayout>
+            }
+          />
+          <Route
+            path="/contact"
+            element={
+              <PageLayout>
+                <ContactPage />
+              </PageLayout>
+            }
+          />
+          <Route
+            path="/blog"
+            element={
+              <PageLayout>
+                <BlogPage />
+              </PageLayout>
+            }
+          />
+          <Route
+            path="/blog/:slug"
+            element={
+              <PageLayout>
+                <BlogPostPage />
+              </PageLayout>
+            }
+          />
+          <Route
+            path="/resume"
+            element={
+              <PageLayout>
+                <ResumePage />
+              </PageLayout>
+            }
+          />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Router>

@@ -1,111 +1,174 @@
 import { motion } from 'framer-motion'
-import { Sparkles } from 'lucide-react'
+import { Linkedin, Mail, MapPin, CheckCircle } from 'lucide-react'
 import profilePhoto from '../../assets/yatheesh_profile_photo.jpeg'
+import { PageBreadcrumb } from '../ui/PageBreadcrumb.tsx'
+import { useRippleNavigate } from '../../hooks/useRippleNavigate.ts'
+
+const highlights = [
+  '10+ years architecting enterprise-grade frontend systems',
+  'React + Electron hybrid desktop applications for field engineers',
+  'Micro-frontend architecture, design systems, offline-first patterns',
+  'Performance engineering, data visualization, GenAI-assisted tooling',
+]
 
 export function Hero() {
+  const rippleNavigate = useRippleNavigate()
+
+  function handleRippleClick(e: React.MouseEvent<HTMLAnchorElement>, to: string) {
+    e.preventDefault()
+    const rect = e.currentTarget.getBoundingClientRect()
+    rippleNavigate(to, { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 })
+  }
+
   return (
-    <section className="px-5 py-8 md:px-16 md:py-20" aria-label="Hero introduction">
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-        className="max-w-5xl mx-auto"
-      >
-        {/* Availability Badge - Refined */}
+    <section aria-label="About Yatheesh Konduru">
+      {/* Page header breadcrumb band */}
+      <PageBreadcrumb crumbs={[{ label: 'About' }]} />
+
+      <div className="gr-container py-12 md:py-16">
         <motion.div
-          initial={{ opacity: 0, y: -10 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.1 }}
-          className="mb-10 md:mb-16"
+          transition={{ duration: 0.5 }}
         >
-          <div className="inline-flex items-center gap-2 rounded-full border border-green-500/20 bg-green-500/5 px-3 py-2 sm:gap-2.5 sm:px-4 sm:py-2.5">
-            <div className="relative flex items-center justify-center">
-              <div className="w-2 h-2 bg-green-500 rounded-full" />
-              <div className="absolute w-2 h-2 bg-green-500 rounded-full animate-ping opacity-75" />
+          {/* Two-column layout: photo + info */}
+          <div className="flex flex-col gap-8 md:flex-row md:gap-12 md:items-start p-2">
+            {/* Left column — photo + quick links */}
+            <div className="flex-shrink-0 flex flex-col items-center md:items-start gap-4 md:w-52">
+              <img
+                src={profilePhoto}
+                alt="Yatheesh Konduru"
+                className="w-40 h-40 md:w-48 md:h-48 object-cover"
+                style={{ border: '3px solid var(--gr-tan)', borderRadius: 6 }}
+              />
+
+              {/* Availability badge */}
+              <div
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-medium w-full justify-center"
+                style={{
+                  backgroundColor: 'var(--gr-cream-dark)',
+                  border: '1px solid var(--gr-tan)',
+                  color: 'var(--gr-green-dark)',
+                }}
+              >
+                <CheckCircle size={13} />
+                Available for new roles
+              </div>
+
+              {/* Social links */}
+              <div className="flex flex-col gap-2 w-full">
+                <a
+                  href="https://www.linkedin.com/in/yatheeshkonduru/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="gr-btn gr-btn-primary text-xs w-full"
+                  style={{ textDecoration: 'none' }}
+                >
+                  <Linkedin size={13} />
+                  LinkedIn
+                </a>
+                <a
+                  href="mailto:yatheesh.konduru@outlook.com"
+                  className="gr-btn gr-btn-secondary text-xs w-full"
+                  style={{ textDecoration: 'none' }}
+                >
+                  <Mail size={13} />
+                  Email
+                </a>
+              </div>
             </div>
-            <span className="text-xs font-medium text-green-400 sm:text-sm">Available for new opportunities</span>
-          </div>
-        </motion.div>
 
-        {/* Main Content - Improved Apple-style layout */}
-        <div className="mb-10 grid gap-8 md:mb-16 md:grid-cols-[180px_1fr] md:gap-16 items-start">
-          {/* Profile Picture - Refined minimal style */}
-          <motion.figure
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="mx-auto md:mx-0"
+            {/* Right column — bio */}
+            <div className="flex-1 min-w-0">
+              <h1
+                className="mb-1 text-3xl md:text-4xl font-bold"
+                style={{ color: 'var(--gr-brown)', fontFamily: 'Georgia, serif' }}
+              >
+                Yatheesh Konduru
+              </h1>
+              <p
+                className="mb-1 text-base font-medium"
+                style={{ color: 'var(--gr-green)' }}
+              >
+                UI Architect / Principal Frontend Engineer
+              </p>
+              <p
+                className="mb-5 text-sm flex items-center gap-1"
+                style={{ color: 'var(--gr-mocha)' }}
+              >
+                <MapPin size={13} />
+                Remote / Global
+              </p>
+
+              <div
+                className="mb-6 p-5 rounded"
+                style={{ backgroundColor: 'var(--gr-cream-dark)', border: '1px solid var(--gr-tan)' }}
+              >
+                <p className="text-sm leading-relaxed" style={{ color: 'var(--gr-brown-mid)' }}>
+                  I design and architect{' '}
+                  <strong style={{ color: 'var(--gr-brown)' }}>enterprise-grade frontend systems</strong>{' '}
+                  that operate under real-world constraints — offline environments, large data
+                  volumes, long-running sessions, and strict security requirements.
+                </p>
+                <p className="mt-3 text-sm leading-relaxed" style={{ color: 'var(--gr-brown-mid)' }}>
+                  Over <strong style={{ color: 'var(--gr-brown)' }}>10+ years</strong>, I've built complex
+                  React-based platforms including{' '}
+                  <strong style={{ color: 'var(--gr-brown)' }}>hybrid desktop applications</strong> (React +
+                  Electron) used by field engineers and enterprise teams worldwide.
+                </p>
+              </div>
+
+              {/* Highlights list */}
+              <h2
+                className="mb-3 text-sm font-semibold uppercase tracking-wider"
+                style={{ color: 'var(--gr-mocha)' }}
+              >
+                What I bring
+              </h2>
+              <ul className="space-y-2 mb-7">
+                {highlights.map((item) => (
+                  <li key={item} className="flex items-start gap-2 text-sm" style={{ color: 'var(--gr-brown-mid)' }}>
+                    <span style={{ color: 'var(--gr-green)', marginTop: 2, flexShrink: 0 }}>▸</span>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+
+              {/* CTA strip */}
+              <div className="flex flex-wrap gap-3">
+                <a href="/projects" onClick={(e) => handleRippleClick(e, '/projects')} className="gr-btn gr-btn-primary text-xs" style={{ textDecoration: 'none' }}>
+                  View Projects
+                </a>
+                <a href="/expertise" onClick={(e) => handleRippleClick(e, '/expertise')} className="gr-btn gr-btn-secondary text-xs" style={{ textDecoration: 'none' }}>
+                  My Expertise
+                </a>
+                <a href="/blog" onClick={(e) => handleRippleClick(e, '/blog')} className="gr-btn gr-btn-secondary text-xs" style={{ textDecoration: 'none' }}>
+                  Read the Blog
+                </a>
+              </div>
+            </div>
+          </div>
+
+          {/* What I'm looking for */}
+          <div
+            className="mt-12 p-6 rounded"
+            style={{ backgroundColor: 'var(--gr-cream-dark)', border: '1px solid var(--gr-tan)' }}
           >
-            <img
-              src={profilePhoto}
-              alt="Yatheesh Konduru"
-              className="h-28 w-28 rounded-2xl object-cover ring-1 ring-white/10 shadow-xl sm:h-32 sm:w-32 md:h-44 md:w-44"
-            />
-          </motion.figure>
-
-          {/* Content - Typography focused */}
-          <div className="text-center md:text-left">
-            <motion.h1
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.3 }}
-              className="mb-2 text-3xl font-semibold tracking-tight text-white sm:text-4xl md:text-6xl"
+            <h2
+              className="mb-2 text-base font-bold"
+              style={{ color: 'var(--gr-brown)', fontFamily: 'Georgia, serif' }}
             >
-              Yatheesh Konduru
-            </motion.h1>
-            
-            <motion.p
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.4 }}
-              className="mb-6 text-base font-normal text-gray-400 sm:text-lg md:mb-12 md:text-2xl"
-            >
-              UI Architect / Principal Frontend Engineer
-            </motion.p>
-
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.5 }}
-              className="max-w-2xl space-y-4 text-sm leading-7 text-gray-400 sm:text-base md:space-y-6 md:text-lg"
-            >
-              <p>
-                I design and architect <span className="text-white font-medium">enterprise-grade frontend systems</span> that 
-                operate under real-world constraints — offline environments, large data volumes, 
-                long-running sessions, and strict security requirements.
-              </p>
-              <p>
-                Over <span className="text-white font-medium">10+ years</span>, I've built complex React-based platforms, 
-                including <span className="text-white font-medium">hybrid desktop applications</span> (React + Electron) used 
-                by field engineers and enterprise teams.
-              </p>
-            </motion.div>
-          </div>
-        </div>
-
-        {/* Call to Actions - Separated section */}
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.6 }}
-          className="flex flex-col gap-6 border-t border-white/10 pt-6 md:gap-8 md:pt-8"
-        >
-          <div>
-            <h2 className="mb-3 text-xs font-medium uppercase tracking-wider text-gray-500 sm:mb-4 sm:text-sm">
               What I'm Looking For
             </h2>
-            <div className="flex items-start gap-3 max-w-3xl text-sm text-gray-400 sm:text-base">
-              <Sparkles size={20} className="text-blue-400 flex-shrink-0 mt-0.5" />
-              <p className="leading-relaxed">
-                <span className="text-white font-medium">UI Architect / Principal Frontend Engineer</span> roles 
-                where frontend architecture, scale, and system thinking are first-class concerns. 
-                I thrive in environments tackling complex problems that demand thoughtful architectural decisions.
-              </p>
-            </div>
+            <p className="text-sm leading-relaxed" style={{ color: 'var(--gr-brown-mid)' }}>
+              <strong style={{ color: 'var(--gr-brown)' }}>UI Architect / Principal Frontend Engineer</strong> roles
+              where frontend architecture, scale, and system thinking are first-class concerns. I thrive in
+              environments tackling complex problems that demand thoughtful architectural decisions — hybrid,
+              remote, or on-site.
+            </p>
           </div>
-
         </motion.div>
-      </motion.div>
+      </div>
     </section>
   )
 }
