@@ -14,7 +14,6 @@ export function BlogPage() {
         description="Articles about UI architecture, React, Electron, micro-frontends, design systems, and enterprise frontend engineering"
       />
 
-      {/* Page header breadcrumb band */}
       <PageBreadcrumb crumbs={[{ label: 'Blog' }]} />
 
       <div className="gr-container py-12 md:py-16">
@@ -32,10 +31,7 @@ export function BlogPage() {
               >
                 Blog
               </h1>
-              <p
-                className="mb-8 text-sm"
-                style={{ color: 'var(--gr-mocha)' }}
-              >
+              <p className="mb-8 text-sm" style={{ color: 'var(--gr-mocha)' }}>
                 {allPosts.length} articles on UI architecture, frontend systems, and engineering craft
               </p>
 
@@ -43,8 +39,15 @@ export function BlogPage() {
                 <p style={{ color: 'var(--gr-mocha)' }}>No posts yet. Check back soon.</p>
               ) : (
                 <main aria-label="Blog posts">
-                  {allPosts.map((post) => (
-                    <BlogCard key={post.slug} post={post} />
+                  {allPosts.map((post, i) => (
+                    <motion.div
+                      key={post.slug}
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.3, delay: 0.05 * i }}
+                    >
+                      <BlogCard post={post} />
+                    </motion.div>
                   ))}
                 </main>
               )}
@@ -52,27 +55,7 @@ export function BlogPage() {
 
             {/* Sidebar */}
             <aside className="mt-10 md:mt-0 md:w-56 flex-shrink-0">
-              <div
-                className="p-5 rounded mb-6"
-                style={{ backgroundColor: 'var(--gr-cream-dark)', border: '1px solid var(--gr-tan)' }}
-              >
-                <h3
-                  className="mb-3 text-xs font-semibold uppercase tracking-wider"
-                  style={{ color: 'var(--gr-mocha)' }}
-                >
-                  Topics
-                </h3>
-                <ul className="space-y-1.5">
-                  {['React', 'Architecture', 'Performance', 'Design Systems', 'Electron', 'GenAI'].map(
-                    (topic) => (
-                      <li key={topic} className="text-sm" style={{ color: 'var(--gr-link)' }}>
-                        {topic}
-                      </li>
-                    )
-                  )}
-                </ul>
-              </div>
-
+              {/* About the author */}
               <div
                 className="p-5 rounded"
                 style={{ backgroundColor: 'var(--gr-cream-dark)', border: '1px solid var(--gr-tan)' }}

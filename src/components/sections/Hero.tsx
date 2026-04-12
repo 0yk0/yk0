@@ -97,7 +97,7 @@ export function Hero() {
                 style={{ color: 'var(--gr-mocha)' }}
               >
                 <MapPin size={13} />
-                Remote / Global
+                Bangalore, India
               </p>
 
               <div

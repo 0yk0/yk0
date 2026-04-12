@@ -60,7 +60,7 @@ export function SEO({
       "name": "UI Architect",
       "occupationLocation": {
         "@type": "Place",
-        "name": "Remote / Global"
+        "name": "Bangalore, India"
       },
       "estimatedSalary": {
         "@type": "MonetaryAmount",

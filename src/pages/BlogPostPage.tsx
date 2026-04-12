@@ -1,12 +1,73 @@
 import { useParams } from 'react-router-dom'
-import { ArrowLeft } from 'lucide-react'
-import { getPostBySlug, getPostContent, formatDate } from '../lib/blog.ts'
+import { ArrowLeft, ArrowRight, Clock } from 'lucide-react'
+import { getPostBySlug, getPostContent, formatDate, getAllPosts } from '../lib/blog.ts'
 import { SEO } from '../components/seo/SEO.tsx'
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useRef } from 'react'
 import { MDXProvider } from '@mdx-js/react'
 import { useMDXComponents } from '../components/MDXComponents.tsx'
 import { PageBreadcrumb } from '../components/ui/PageBreadcrumb.tsx'
 import { useRippleNavigate } from '../hooks/useRippleNavigate.ts'
+
+// ── Reading progress bar ─────────────────────────────────────────
+function ReadingProgressBar() {
+  const [progress, setProgress] = useState(0)
+
+  useEffect(() => {
+    function onScroll() {
+      const el = document.documentElement
+      const scrolled = el.scrollTop
+      const total = el.scrollHeight - el.clientHeight
+      setProgress(total > 0 ? Math.min(100, (scrolled / total) * 100) : 0)
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  return (
+    <div
+      aria-hidden="true"
+      style={{
+        position: 'fixed',
+        top: 0,
+        left: 0,
+        width: `${progress}%`,
+        height: '3px',
+        background: 'var(--gr-green)',
+        zIndex: 9999,
+        transition: 'width 0.1s linear',
+        pointerEvents: 'none',
+      }}
+    />
+  )
+}
+
+// ── Content skeleton ─────────────────────────────────────────────
+function ArticleSkeleton() {
+  return (
+    <div aria-busy="true" aria-label="Loading article">
+      {[100, 90, 95, 80, 100, 85, 70, 92].map((w, i) => (
+        <div
+          key={i}
+          className="mb-3 rounded animate-pulse"
+          style={{
+            height: i === 0 ? '1.5rem' : '0.9rem',
+            width: `${w}%`,
+            background: 'var(--gr-tan)',
+            marginTop: i === 0 ? '0' : undefined,
+          }}
+        />
+      ))}
+      <div className="mt-6 mb-3 rounded animate-pulse" style={{ height: '1.25rem', width: '55%', background: 'var(--gr-tan)' }} />
+      {[100, 88, 75, 95, 60].map((w, i) => (
+        <div
+          key={`b${i}`}
+          className="mb-3 rounded animate-pulse"
+          style={{ height: '0.9rem', width: `${w}%`, background: 'var(--gr-tan)' }}
+        />
+      ))}
+    </div>
+  )
+}
 
 export function BlogPostPage() {
   const { slug } = useParams<{ slug: string }>()
@@ -17,6 +78,13 @@ export function BlogPostPage() {
   }>({ content: null, isLoading: true })
   const components = useMDXComponents({})
   const rippleNavigate = useRippleNavigate()
+  const articleRef = useRef<HTMLElement>(null)
+
+  // Prev / next posts
+  const allPosts = getAllPosts()
+  const currentIndex = allPosts.findIndex((p) => p.slug === slug)
+  const prevPost = currentIndex < allPosts.length - 1 ? allPosts[currentIndex + 1] : null
+  const nextPost = currentIndex > 0 ? allPosts[currentIndex - 1] : null
 
   function handleRippleClick(e: React.MouseEvent<HTMLAnchorElement>, to: string) {
     e.preventDefault()
@@ -27,6 +95,7 @@ export function BlogPostPage() {
   useEffect(() => {
     if (!slug) return
 
+    setState({ content: null, isLoading: true })
     let cancelled = false
 
     getPostContent(slug)
@@ -58,7 +127,7 @@ export function BlogPostPage() {
           Post Not Found
         </h1>
         <p className="mb-8 text-sm" style={{ color: 'var(--gr-mocha)' }}>
-          The blog post you're looking for doesn't exist.
+          The blog post you&apos;re looking for doesn&apos;t exist.
         </p>
         <a
           href="/blog"
@@ -75,6 +144,8 @@ export function BlogPostPage() {
 
   return (
     <>
+      <ReadingProgressBar />
+
       <SEO
         title={post.title}
         description={post.description}
@@ -86,13 +157,12 @@ export function BlogPostPage() {
         keywords={`${post.tags.join(', ')}, Frontend Development, Web Development, React, TypeScript`}
       />
 
-      {/* Breadcrumb band */}
       <PageBreadcrumb crumbs={[{ label: 'Blog', to: '/blog' }, { label: post.title }]} />
 
       <div className="gr-container py-12 md:py-16">
         <div className="flex flex-col md:flex-row md:gap-12">
           {/* Article */}
-          <article className="flex-1 min-w-0">
+          <article ref={articleRef} className="flex-1 min-w-0">
             {/* Back link */}
             <a
               href="/blog"
@@ -127,7 +197,10 @@ export function BlogPostPage() {
                 {post.readingTime && (
                   <>
                     <span>·</span>
-                    <span>{post.readingTime} min read</span>
+                    <span className="inline-flex items-center gap-1">
+                      <Clock size={11} />
+                      {post.readingTime} min read
+                    </span>
                   </>
                 )}
               </div>
@@ -135,9 +208,7 @@ export function BlogPostPage() {
 
             {/* MDX content */}
             {isLoading ? (
-              <p className="text-sm animate-pulse" style={{ color: 'var(--gr-mocha)' }}>
-                Loading…
-              </p>
+              <ArticleSkeleton />
             ) : Content ? (
               <MDXProvider components={components}>
                 <div className="gr-prose">
@@ -148,6 +219,61 @@ export function BlogPostPage() {
               <p className="text-sm" style={{ color: 'var(--gr-mocha)' }}>
                 Failed to load post content. Please try again later.
               </p>
+            )}
+
+            {/* Prev / Next navigation */}
+            {(prevPost || nextPost) && !isLoading && (
+              <nav
+                aria-label="Post navigation"
+                className="mt-12 pt-8 flex flex-col sm:flex-row gap-4"
+                style={{ borderTop: '1px solid var(--gr-tan)' }}
+              >
+                {prevPost ? (
+                  <a
+                    href={`/blog/${prevPost.slug}`}
+                    onClick={(e) => handleRippleClick(e, `/blog/${prevPost.slug}`)}
+                    className="flex-1 group block rounded-sm p-4"
+                    style={{
+                      textDecoration: 'none',
+                      border: '1px solid var(--gr-tan)',
+                      background: 'var(--gr-cream-dark)',
+                    }}
+                  >
+                    <span className="flex items-center gap-1 text-xs mb-1" style={{ color: 'var(--gr-mocha)' }}>
+                      <ArrowLeft size={11} /> Previous
+                    </span>
+                    <span
+                      className="text-sm font-semibold leading-snug group-hover:underline"
+                      style={{ fontFamily: 'Georgia, serif', color: 'var(--gr-link)' }}
+                    >
+                      {prevPost.title}
+                    </span>
+                  </a>
+                ) : <div className="flex-1" />}
+
+                {nextPost ? (
+                  <a
+                    href={`/blog/${nextPost.slug}`}
+                    onClick={(e) => handleRippleClick(e, `/blog/${nextPost.slug}`)}
+                    className="flex-1 group block rounded-sm p-4 text-right"
+                    style={{
+                      textDecoration: 'none',
+                      border: '1px solid var(--gr-tan)',
+                      background: 'var(--gr-cream-dark)',
+                    }}
+                  >
+                    <span className="flex items-center justify-end gap-1 text-xs mb-1" style={{ color: 'var(--gr-mocha)' }}>
+                      Next <ArrowRight size={11} />
+                    </span>
+                    <span
+                      className="text-sm font-semibold leading-snug group-hover:underline"
+                      style={{ fontFamily: 'Georgia, serif', color: 'var(--gr-link)' }}
+                    >
+                      {nextPost.title}
+                    </span>
+                  </a>
+                ) : <div className="flex-1" />}
+              </nav>
             )}
           </article>
 
