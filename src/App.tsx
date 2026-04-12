@@ -17,9 +17,20 @@ import { useClickParticles } from './hooks/useClickParticles.ts'
 
 function ScrollToTop() {
   const { pathname } = useLocation()
+
+  // On every hard load / refresh — ripple reveal from center
+  useEffect(() => {
+    if (!('startViewTransition' in document)) return
+    document.documentElement.style.setProperty('--ripple-x', '50%')
+    document.documentElement.style.setProperty('--ripple-y', '50%')
+    document.startViewTransition(() => {})
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps
+
+  // On client-side navigation — scroll to top
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [pathname])
+
   return null
 }
 
