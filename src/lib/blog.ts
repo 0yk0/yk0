@@ -4,6 +4,14 @@ import type { BlogPost } from '../types/blog'
 // In production, you could use a build-time script to auto-generate this
 const blogPosts: BlogPost[] = [
   {
+    slug: 'ui-architecture-bridge-designers-and-devs',
+    title: 'UI Architecture as a Bridge Between Designers and Developers',
+    description: 'Exploring how UI architecture aligns design vision with engineering execution, with real-world examples and insights from a Principal Front-End Engineer',
+    date: '2026-04-14',
+    tags: ['UI Architecture', 'Design Systems', 'Scalability', 'Enterprise'],
+    readingTime: 13
+  },
+  {
     slug: 'offline-first-react-electron-apps',
     title: 'Building Offline-First React + Electron Applications',
     description: 'Deep dive into architecting hybrid desktop applications that work seamlessly offline. Learn about IndexedDB, data sync strategies, and conflict resolution in enterprise environments.',
