@@ -1,0 +1,85 @@
+---
+title: "The Existential Crisis of a Button"
+date: "2026-04-15"
+excerpt: "A comedic yet insightful journey into the life of a button, as told by a Principal Front-End Engineer who has seen too many states, props, and accessibility audits."
+tags: ["Frontend Engineering", "UI Architecture", "React", "Accessibility", "Humor"]
+author: "Yatheesh Konduru"
+---
+
+On my way back home from work today, stuck in Bengaluru’s evening traffic, I found myself staring out the window and thinking about a button. Not just any button, *the* button. The one that, in a moment of sheer irony, managed to stop an entire release.
+
+It wasn’t a bug in the backend, nor a misconfigured pipeline. No, it was a humble UI button that refused to cooperate. 
+
+And as I sat there, inching forward in traffic, I couldn’t help but laugh. Because in our world as front-end engineers, sometimes the smallest UI element carries the biggest responsibility. That one button became the gatekeeper of production, holding back features and deadlines.
+
+
+As a Front-End Engineer, I’ve spent years building dashboards, modular systems, and scalable UI frameworks. But today, I want to tell you the story of a single button. Yes, *that* button. The one you clicked without thinking, the one QA broke three times, and the one Product insisted must be “more clickable.”
+
+## Act I: The Innocent `<button>`
+
+Once upon a sprint, a developer wrote:
+
+```jsx
+<button>Click Me</button>
+```
+
+Simple. Pure. Unaware of the chaos ahead. This button thought life was about being pressed and maybe changing color. Oh, sweet summer child.
+
+## Act II: Props, States, and the Burden of Responsibility
+
+Soon, the button was dragged into React land:
+
+```jsx
+<Button variant="primary" disabled={isLoading} onClick={handleSave}>
+  {isLoading ? "Saving..." : "Save"}
+</Button>
+```
+
+Suddenly, it had props. It had states. It had an existential crisis:
+
+“Am I a button, or am I a spinner? Am I saving lives or just saving forms?”
+
+## Act III: Accessibility Audit
+
+Then came the accessibility audit.
+The button was told:
+
+- "You must have aria-label."
+- "You must support keyboard navigation."
+- "You must be colorblind-friendly."
+
+The button sighed. It wasn’t just a button anymore. It was a responsibility. A guardian of inclusivity. A tiny WCAG warrior.
+
+## Act IV: The Designer’s Vision
+
+Design handed over a Figma file:
+
+- Rounded corners (but only 4px, not 6px).
+- Gradient background (but subtle, not tacky).
+- Hover states with micro-interactions.
+
+The button whispered: “I just wanted to be clicked…”
+
+## Act V: The Production Release
+
+Finally, the button shipped. It lived proudly on the dashboard. Field engineers clicked it. Managers clicked it. Sometimes, even interns clicked it twice by accident.
+
+And every time, the button thought:
+
+“I am not just a button. I am trust. I am workflow. I am the bridge between human intent and backend chaos.”
+
+## Epilogue: Lessons from a Button
+
+- State management matters: A button without proper state is just a div with impostor syndrome.
+- Caching matters: Don’t make your button fetch historical data every click. It deserves better.
+- Accessibility matters: Buttons are for everyone, not just the mouse-wielding elite.
+- Design matters: A button is the handshake between user and system. Make it firm, not limp.
+
+So next time you architect a UI, remember: behind every enterprise workflow, there’s a button silently carrying the weight of your system’s dignity.
+
+## Let's Connect
+
+Have you ever shipped a button that went through its own existential crisis?
+Share your stories—I promise, the button support group meets every Thursday. 
+
+Connect with me on [LinkedIn](https://www.linkedin.com/in/yatheeshkonduru/).

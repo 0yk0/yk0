@@ -23,69 +23,157 @@
   /* Semantic aliases */
   --accent:        var(--gr-green);
   --border:        var(--gr-tan);
+
+  /* Code block styling */
+  --gr-code-bg:          #1e1e1e;   /* dark code background */
+  --gr-code-bg-header:   #2d2d2d;   /* code header background */
+  --gr-code-bg-hover:    #3d3d3d;   /* code hover background */
+  --gr-code-text:        #e2e8f0;   /* light code text */
+  --gr-code-text-muted:  #9d9a96;   /* muted code text */
+  --gr-code-border:      #3d3d3d;   /* code border color */
+  --gr-code-inline-bg:   #ebe5da;
+  --gr-code-inline-text: #382110;
+  --gr-code-shadow:      0 14px 32px rgba(31, 24, 18, 0.18);
+  --gr-code-scroll-track:#1e1714;
+  --gr-code-scroll-thumb:#5a4035;
+  --gr-code-scroll-thumb-hover: #7a5548;
+  --gr-code-token-comment: #a09080;
+  --gr-code-token-string: #c8a84b;
+  --gr-code-token-punctuation: #c8bfb5;
+  --gr-code-token-number: #91c7a8;
+  --gr-code-token-keyword: #8ab4e0;
+  --gr-code-token-function: #d9a87c;
+  --gr-code-token-tag: #8ab4e0;
+  --gr-code-token-class: #7ec8bc;
+  --gr-code-token-builtin: #c8a84b;
 }
 
 /* ============================================================
-   Light theme overrides — applied via [data-theme="light"] on <html>
+   Kindle e-reader theme overrides — applied via [data-theme="kindle"] on <html>
    ============================================================ */
 
-[data-theme="light"] {
-  --gr-cream:       #ffffff;
-  --gr-cream-dark:  #f3f4f6;
-  --gr-tan:         #e5e7eb;
-  --gr-brown:       #111827;
-  --gr-brown-mid:   #374151;
-  --gr-brown-light: #6b7280;
-  --gr-mocha:       #9ca3af;
-  --gr-green:       #2563eb;
-  --gr-green-dark:  #1d4ed8;
-  --gr-amber:       #f59e0b;
-  --gr-red:         #dc2626;
-  --gr-link:        #2563eb;
-  --gr-link-hover:  #1d4ed8;
+[data-theme="kindle"] {
+  --gr-cream:       #f5ede9;   /* e-ink warm cream */
+  --gr-cream-dark:  #e0d8ce;   /* darker cream for cards */
+  --gr-tan:         #d9d3cc;   /* soft border */
+  --gr-brown:       #1a1a1a;   /* ink black */
+  --gr-brown-mid:   #2a2a2a;   /* dark gray-black */
+  --gr-brown-light: #4a4a4a;   /* medium gray */
+  --gr-mocha:       #6b6b6b;   /* muted gray */
+  --gr-green:       #1a1a1a;   /* monochrome: use black */
+  --gr-green-dark:  #0d0d0d;   /* darker black */
+  --gr-amber:       #3a3a3a;   /* muted dark gray */
+  --gr-red:         #1a1a1a;   /* monochrome: use black */
+  --gr-link:        #1a1a1a;   /* underlined text, no color */
+  --gr-link-hover:  #0d0d0d;   /* darker on hover */
+  --gr-code-bg:     #ece3d8;   /* distinct panel from page background */
+  --gr-code-bg-header: #e2d8cc; /* slightly darker header */
+  --gr-code-bg-hover: #d6cabc;  /* clear hover state */
+  --gr-code-text:   #181310;   /* deeper warm ink */
+  --gr-code-text-muted: #7d7167; /* darker muted taupe */
+  --gr-code-border: #cdbfaf;   /* stronger border for panel separation */
+  --gr-code-inline-bg: #e6dbcf;
+  --gr-code-inline-text: #241b15;
+  --gr-code-shadow: 0 10px 24px rgba(78, 60, 44, 0.10);
+  --gr-code-scroll-track: #ddd1c4;
+  --gr-code-scroll-thumb: #b39f8b;
+  --gr-code-scroll-thumb-hover: #9f8a76;
+  --gr-code-token-comment: #7f746b;    /* muted note */
+  --gr-code-token-punctuation: #625850; /* mid gray-brown */
+  --gr-code-token-string: #654730;     /* warmer brown */
+  --gr-code-token-number: #654730;     /* warmer brown */
+  --gr-code-token-builtin: #654730;    /* warmer brown */
+  --gr-code-token-tag: #43372f;        /* dark secondary ink */
+  --gr-code-token-class: #43372f;      /* dark secondary ink */
+  --gr-code-token-keyword: #241b15;    /* strongest ink emphasis */
+  --gr-code-token-function: #241b15;   /* strongest ink emphasis */
 }
 
-[data-theme="light"] body {
-  background-color: #ffffff;
-  color: #374151;
+[data-theme="kindle"] body {
+  background-color: #f5ede9;
+  color: #2a2a2a;
 }
 
-[data-theme="light"] h1,
-[data-theme="light"] h2,
-[data-theme="light"] h3,
-[data-theme="light"] h4,
-[data-theme="light"] h5,
-[data-theme="light"] h6 {
-  color: #111827;
+[data-theme="kindle"] h1,
+[data-theme="kindle"] h2,
+[data-theme="kindle"] h3,
+[data-theme="kindle"] h4,
+[data-theme="kindle"] h5,
+[data-theme="kindle"] h6 {
+  color: #1a1a1a;
 }
 
-[data-theme="light"] p,
-[data-theme="light"] li,
-[data-theme="light"] td,
-[data-theme="light"] th,
-[data-theme="light"] label {
-  color: #374151;
+[data-theme="kindle"] p,
+[data-theme="kindle"] li,
+[data-theme="kindle"] td,
+[data-theme="kindle"] th,
+[data-theme="kindle"] label {
+  color: #2a2a2a;
 }
 
-[data-theme="light"] .gr-page {
-  background-color: #ffffff;
+[data-theme="kindle"] .gr-page {
+  background-color: #f5ede9;
 }
 
-[data-theme="light"] .gr-card {
-  background: #ffffff;
-  border-color: #e5e7eb;
+[data-theme="kindle"] .gr-card {
+  background: #f5ede9;
+  border-color: #d9d3cc;
 }
 
-[data-theme="light"] .gr-prose pre,
-[data-theme="light"] pre[class*="language-"] {
-  background: #1e293b;
+[data-theme="kindle"] .gr-prose pre,
+[data-theme="kindle"] pre[class*="language-"] {
+  background: #f5ede9;
+  border: 1px solid #d9d3cc;
+  color: #1a1a1a;
 }
 
-[data-theme="light"] .gr-prose pre code {
-  color: #e2e8f0;
+[data-theme="kindle"] .gr-prose pre code {
+  color: #1a1a1a;
 }
 
-/* Navbar + footer surface colours for light theme */
+[data-theme="kindle"] a {
+  text-decoration: underline;
+  color: #1a1a1a;
+}
+
+[data-theme="kindle"] a:hover {
+  color: #0d0d0d;
+}
+
+/* Kindle button styling for better visibility */
+[data-theme="kindle"] .gr-btn-primary {
+  background: #3a3a3a;  /* Muted dark gray */
+  color: #ffffff;
+  border: 1px solid #2a2a2a;
+}
+
+[data-theme="kindle"] .gr-btn-primary:hover {
+  background: #1a1a1a;
+  color: #ffffff;
+}
+
+[data-theme="kindle"] .gr-btn-secondary {
+  background: #f0ece4;  /* Light cream */
+  color: #1a1a1a;
+  border: 1px solid #d9d3cc;
+}
+
+[data-theme="kindle"] .gr-btn-secondary:hover {
+  background: #e8dfd5;
+  color: #1a1a1a;
+}
+
+[data-theme="kindle"] .gr-btn-ghost {
+  background: transparent;
+  color: #3a3a3a;  /* Muted gray text */
+  border: 1px solid #d9d3cc;
+}
+
+[data-theme="kindle"] .gr-btn-ghost:hover {
+  color: #1a1a1a;
+  border-color: #c7c1ba;
+  background: #f0ece4;
+}
 
 /* ============================================================
    Base reset */
@@ -286,6 +374,38 @@ code, pre {
 
 .gr-prose p { margin-bottom: 1.2rem; }
 
+.gr-prose > p:first-of-type {
+  line-height: 1.72;
+}
+
+/* Kindle-like drop cap for the first paragraph in blog posts */
+.gr-prose > p:first-of-type::first-letter {
+  float: left;
+  font-size: 3.4rem;
+  line-height: 0.84;
+  margin-right: 0.38rem;
+  margin-top: 0.06rem;
+  margin-bottom: -0.04rem;
+  transform: none;
+  vertical-align: top;
+  font-family: 'Georgia', 'Times New Roman', Times, serif;
+  font-weight: 500;
+  color: var(--gr-brown);
+}
+
+@media (max-width: 640px) {
+  .gr-prose > p:first-of-type {
+    line-height: 1.72;
+  }
+
+  .gr-prose > p:first-of-type::first-letter {
+    font-size: 2.6rem;
+    line-height: 0.85;
+    margin-right: 0.3rem;
+    margin-top: 0.05rem;
+  }
+}
+
 .gr-prose a {
   color: var(--gr-link);
   text-decoration: underline;
@@ -306,17 +426,19 @@ code, pre {
 .gr-prose li { margin-bottom: 0.4rem; }
 
 .gr-prose code {
-  background: var(--gr-cream-dark);
-  border: 1px solid var(--gr-tan);
+  background: var(--gr-code-inline-bg);
+  border: 1px solid var(--gr-code-border);
   padding: 2px 6px;
   border-radius: 3px;
   font-size: 0.875em;
-  color: var(--gr-brown);
+  color: var(--gr-code-inline-text);
   font-family: 'Fira Code', 'Courier New', monospace;
 }
 
 .gr-prose pre {
-  background: #2b2623;
+  background: var(--gr-code-bg);
+  border: 1px solid var(--gr-code-border);
+  box-shadow: var(--gr-code-shadow);
   border-radius: 4px;
   padding: 1.25rem 1.5rem;
   overflow-x: auto;
@@ -327,7 +449,7 @@ code, pre {
   background: transparent;
   border: none;
   padding: 0;
-  color: #e8dfd0;
+  color: var(--gr-code-text);
   font-size: 0.875rem;
 }
 
@@ -359,7 +481,7 @@ code, pre {
 
 code[class*="language-"],
 pre[class*="language-"] {
-  color: #e8dfd0;
+  color: var(--gr-code-text);
   font-size: 0.875rem;
   font-family: 'Fira Code', 'Courier New', monospace;
   direction: ltr;
@@ -372,18 +494,29 @@ pre[class*="language-"] {
   hyphens: none;
 }
 
-pre[class*="language-"] { padding: 1.25rem; margin: 0; overflow: auto; background: #2b2623; }
-:not(pre) > code[class*="language-"] { padding: 2px 6px; border-radius: 3px; color: #c8875a; background: #3d2e26; }
+pre[class*="language-"] {
+  padding: 1.25rem;
+  margin: 0;
+  overflow: auto;
+  background: var(--gr-code-bg);
+}
 
-.token.comment, .token.prolog, .token.doctype, .token.cdata { color: #a09080; font-style: italic; }
-.token.string, .token.attr-value { color: #c8a84b; }
-.token.punctuation, .token.operator { color: #c8bfb5; }
-.token.number, .token.boolean, .token.variable, .token.constant, .token.property { color: #91c7a8; }
-.token.atrule, .token.keyword, .token.attr-name { color: #8ab4e0; }
-.token.function, .token.deleted { color: #d9a87c; }
-.token.tag, .token.selector { color: #8ab4e0; }
-.token.class-name { color: #7ec8bc; }
-.token.builtin, .token.char { color: #c8a84b; }
+:not(pre) > code[class*="language-"] {
+  padding: 2px 6px;
+  border-radius: 3px;
+  color: var(--gr-code-inline-text);
+  background: var(--gr-code-inline-bg);
+}
+
+.token.comment, .token.prolog, .token.doctype, .token.cdata { color: var(--gr-code-token-comment); font-style: italic; }
+.token.string, .token.attr-value { color: var(--gr-code-token-string); }
+.token.punctuation, .token.operator { color: var(--gr-code-token-punctuation); }
+.token.number, .token.boolean, .token.variable, .token.constant, .token.property { color: var(--gr-code-token-number); }
+.token.atrule, .token.keyword, .token.attr-name { color: var(--gr-code-token-keyword); }
+.token.function, .token.deleted { color: var(--gr-code-token-function); }
+.token.tag, .token.selector { color: var(--gr-code-token-tag); }
+.token.class-name { color: var(--gr-code-token-class); }
+.token.builtin, .token.char { color: var(--gr-code-token-builtin); }
 .token.important, .token.bold { font-weight: bold; }
 .token.italic { font-style: italic; }
 
@@ -393,14 +526,15 @@ pre[class*="language-"] { padding: 1.25rem; margin: 0; overflow: auto; backgroun
   margin: 1.75rem 0;
   border-radius: 4px;
   overflow: hidden;
-  border: 1px solid #3d2e26;
+  border: 1px solid var(--gr-code-border);
+  box-shadow: var(--gr-code-shadow);
 }
 
 .code-block-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: #3d2e26;
+  background: var(--gr-code-bg-header);
   padding: 6px 14px;
   user-select: none;
 }
@@ -409,28 +543,28 @@ pre[class*="language-"] { padding: 1.25rem; margin: 0; overflow: auto; backgroun
   font-size: 0.7rem;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: #a09080;
+  color: var(--gr-code-text-muted);
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
 
 .code-block-header button {
   font-size: 0.75rem;
-  color: #a09080;
+  color: var(--gr-code-text-muted);
   background: transparent;
-  border: none;
+  border: 1px solid var(--gr-code-border);
   cursor: pointer;
   padding: 2px 8px;
   border-radius: 3px;
   transition: all 0.15s ease;
 }
 
-.code-block-header button:hover { background: rgba(255,255,255,0.08); color: #e8dfd0; }
+.code-block-header button:hover { background: var(--gr-code-bg-hover); color: var(--gr-code-text); }
 
 /* Scrollbar */
 pre[class*="language-"]::-webkit-scrollbar { height: 6px; width: 6px; }
-pre[class*="language-"]::-webkit-scrollbar-track { background: #1e1714; }
-pre[class*="language-"]::-webkit-scrollbar-thumb { background: #5a4035; border-radius: 3px; }
-pre[class*="language-"]::-webkit-scrollbar-thumb:hover { background: #7a5548; }
+pre[class*="language-"]::-webkit-scrollbar-track { background: var(--gr-code-scroll-track); }
+pre[class*="language-"]::-webkit-scrollbar-thumb { background: var(--gr-code-scroll-thumb); border-radius: 3px; }
+pre[class*="language-"]::-webkit-scrollbar-thumb:hover { background: var(--gr-code-scroll-thumb-hover); }
 
 /* ============================================================
    Custom utilities

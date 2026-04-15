@@ -3,7 +3,7 @@ import { useEffect } from 'react'
 const PARTICLE_COUNT = 8
 const COLORS: Record<string, string> = {
   goodreads: '#408558',
-  light:     '#2563eb',
+  kindle:    '#3a3a3a',
 }
 
 function getAccentColor(): string {

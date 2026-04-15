@@ -103,20 +103,21 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
         const button = e.currentTarget
         const pre = button.parentElement?.nextElementSibling
         const codeText = pre?.textContent || ''
+        const originalText = button.textContent
 
         try {
           await navigator.clipboard.writeText(codeText)
           button.textContent = '✓ Copied!'
-          button.classList.add('text-green-600')
+          button.style.opacity = '1'
           setTimeout(() => {
-            button.textContent = 'Copy'
-            button.classList.remove('text-green-600')
+            button.textContent = originalText ?? 'Copy'
           }, 2000)
         } catch (err) {
           console.error('Failed to copy:', err)
           button.textContent = 'Failed'
+          button.style.opacity = '1'
           setTimeout(() => {
-            button.textContent = 'Copy'
+            button.textContent = originalText ?? 'Copy'
           }, 2000)
         }
       }
@@ -124,21 +125,56 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
       return (
         <div className="code-block-wrapper my-8 group">
           {language && (
-            <div className="code-block-header bg-[#2d2d2d] border border-b-0 border-[#3d3d3d] rounded-t-lg px-4 py-2.5 flex items-center justify-between">
-              <span className="text-xs font-semibold text-[#808080] uppercase tracking-wider flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#656464]"></span>
+            <div
+              className="code-block-header border border-b-0 rounded-t-lg px-4 py-2.5 flex items-center justify-between"
+              style={{
+                backgroundColor: 'var(--gr-code-bg-header)',
+                borderColor: 'var(--gr-code-border)',
+              }}
+            >
+              <span
+                className="text-xs font-semibold uppercase tracking-wider flex items-center gap-2"
+                style={{
+                  color: 'var(--gr-code-text-muted)',
+                }}
+              >
+                <span
+                  className="w-2 h-2 rounded-full"
+                  style={{
+                    backgroundColor: 'var(--gr-code-text-muted)',
+                  }}
+                ></span>
                 {language}
               </span>
               <button
                 onClick={handleCopy}
-                className="text-xs text-[#808080] hover:text-[#d4d4d4] transition-all px-3 py-1 rounded hover:bg-[#3d3d3d] font-medium opacity-0 group-hover:opacity-100"
+                className="text-xs font-medium opacity-0 group-hover:opacity-100 transition-all px-3 py-1 rounded"
+                style={{
+                  color: 'var(--gr-code-text)',
+                  backgroundColor: 'transparent',
+                  border: '1px solid var(--gr-code-border)',
+                  cursor: 'pointer',
+                }}
+                onMouseEnter={(e) => {
+                  (e.currentTarget as HTMLElement).style.backgroundColor = 'rgba(0,0,0,0.1)'
+                }}
+                onMouseLeave={(e) => {
+                  (e.currentTarget as HTMLElement).style.backgroundColor = 'transparent'
+                }}
                 aria-label="Copy code to clipboard"
               >
                 Copy
               </button>
             </div>
           )}
-          <pre className={`bg-[#1e1e1e] border border-[#3d3d3d] ${language ? 'rounded-b-lg' : 'rounded-lg'} p-6 overflow-x-auto shadow-lg relative text-sm leading-relaxed`}>
+          <pre
+            className={`border ${language ? 'rounded-b-lg' : 'rounded-lg'} p-6 overflow-x-auto shadow-lg relative text-sm leading-relaxed`}
+            style={{
+              backgroundColor: 'var(--gr-code-bg)',
+              borderColor: 'var(--gr-code-border)',
+              color: 'var(--gr-code-text)',
+            }}
+          >
             {children}
           </pre>
         </div>

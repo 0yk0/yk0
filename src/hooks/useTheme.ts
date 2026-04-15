@@ -1,13 +1,13 @@
 import { useState, useEffect, useCallback } from 'react'
 
-export type Theme = 'goodreads' | 'light'
+export type Theme = 'goodreads' | 'kindle'
 
 const STORAGE_KEY = 'yk0-theme'
 const DEFAULT_THEME: Theme = 'goodreads'
 
 const FAVICON_COLOR: Record<Theme, string> = {
   goodreads: '#408558',
-  light:     '#2563eb',
+  kindle:    '#1a1a1a',
 }
 
 function buildFaviconHref(theme: Theme): string {
@@ -37,7 +37,7 @@ export function useTheme(): [Theme, (origin?: RippleOrigin) => void] {
   const [theme, setTheme] = useState<Theme>(() => {
     try {
       const stored = localStorage.getItem(STORAGE_KEY) as Theme | null
-      return stored === 'goodreads' || stored === 'light' ? stored : DEFAULT_THEME
+      return stored === 'goodreads' || stored === 'kindle' ? stored : DEFAULT_THEME
     } catch {
       return DEFAULT_THEME
     }
@@ -53,7 +53,7 @@ export function useTheme(): [Theme, (origin?: RippleOrigin) => void] {
   }, [theme])
 
   const toggle = useCallback((origin?: RippleOrigin) => {
-    const next: Theme = theme === 'goodreads' ? 'light' : 'goodreads'
+    const next: Theme = theme === 'goodreads' ? 'kindle' : 'goodreads'
 
     // Set CSS custom properties for the ripple origin
     const x = origin ? `${origin.x}px` : '50%'

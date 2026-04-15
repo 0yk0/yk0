@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Menu, X, Sun, BookOpen } from 'lucide-react'
+import { Menu, X, BookOpen, Monitor } from 'lucide-react'
 import { useTheme } from '../../hooks/useTheme.ts'
 import { useRippleNavigate } from '../../hooks/useRippleNavigate.ts'
 import { track } from '../../lib/analytics.ts'
@@ -28,16 +28,16 @@ const colors = {
     cta:          '#408558',
     ctaHover:     '#2d6041',
   },
-  light: {
-    headerBg:     '#ffffff',
-    headerBorder: '#e5e7eb',
-    text:         '#111827',
-    drawerBg:     '#f9fafb',
-    drawerBorder: '#e5e7eb',
-    activeBg:     '#f3f4f6',
-    logoFill:     '#2563eb',
-    cta:          '#2563eb',
-    ctaHover:     '#1d4ed8',
+  kindle: {
+    headerBg:     '#f5ede9',
+    headerBorder: '#d9d3cc',
+    text:         '#1a1a1a',
+    drawerBg:     '#ede9df',
+    drawerBorder: '#d9d3cc',
+    activeBg:     '#e8dfd5',
+    logoFill:     '#1a1a1a',
+    cta:          '#3a3a3a',   /* Muted dark gray button */
+    ctaHover:     '#1a1a1a',   /* Darker on hover */
   },
 }
 
@@ -118,15 +118,15 @@ export function Navbar() {
               type="button"
               onClick={(e) => {
                 const rect = e.currentTarget.getBoundingClientRect()
-                track('theme_toggle', { from: theme, to: theme === 'goodreads' ? 'light' : 'goodreads' })
+                track('theme_toggle', { from: theme, to: theme === 'goodreads' ? 'kindle' : 'goodreads' })
                 toggleTheme({ x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 })
               }}
               className="ml-2 p-2 rounded transition-colors"
               style={{ color: c.text, background: 'transparent', border: 'none', cursor: 'pointer' }}
-              aria-label={theme === 'goodreads' ? 'Switch to light theme' : 'Switch to GoodReads theme'}
-              title={theme === 'goodreads' ? 'Switch to light theme' : 'Switch to GoodReads theme'}
+              aria-label={theme === 'goodreads' ? 'Switch to Kindle theme' : 'Switch to GoodReads theme'}
+              title={theme === 'goodreads' ? 'Switch to Kindle theme' : 'Switch to GoodReads theme'}
             >
-              {theme === 'goodreads' ? <Sun size={16} /> : <BookOpen size={16} />}
+              {theme === 'goodreads' ? <BookOpen size={16} /> : <Monitor size={16} />}
             </button>
 
             {/* CTA */}
@@ -149,14 +149,14 @@ export function Navbar() {
               type="button"
               onClick={(e) => {
                 const rect = e.currentTarget.getBoundingClientRect()
-                track('theme_toggle', { from: theme, to: theme === 'goodreads' ? 'light' : 'goodreads' })
+                track('theme_toggle', { from: theme, to: theme === 'goodreads' ? 'kindle' : 'goodreads' })
                 toggleTheme({ x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 })
               }}
               className="p-1.5 rounded transition-colors"
               style={{ color: c.text, background: 'transparent', border: 'none', cursor: 'pointer' }}
-              aria-label={theme === 'goodreads' ? 'Switch to light theme' : 'Switch to GoodReads theme'}
+              aria-label={theme === 'goodreads' ? 'Switch to Kindle theme' : 'Switch to GoodReads theme'}
             >
-              {theme === 'goodreads' ? <Sun size={18} /> : <BookOpen size={18} />}
+              {theme === 'goodreads' ? <BookOpen size={18} /> : <Monitor size={18} />}
             </button>
             <button
               type="button"
