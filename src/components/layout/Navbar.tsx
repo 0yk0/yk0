@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Menu, X, BookOpen, Monitor } from 'lucide-react'
+import { Menu, X, Moon, Sun } from 'lucide-react'
 import { useTheme } from '../../hooks/useTheme.ts'
 import { useRippleNavigate } from '../../hooks/useRippleNavigate.ts'
 import { track } from '../../lib/analytics.ts'
@@ -17,17 +17,6 @@ const navLinks = [
 ]
 
 const colors = {
-  goodreads: {
-    headerBg:     '#FAF8F6',
-    headerBorder: '#D6D0C4',
-    text:         '#382110',
-    drawerBg:     '#F0EDE6',
-    drawerBorder: '#D6D0C4',
-    activeBg:     '#E8E0D0',
-    logoFill:     '#408558',
-    cta:          '#408558',
-    ctaHover:     '#2d6041',
-  },
   kindle: {
     headerBg:     '#f5ede9',
     headerBorder: '#d9d3cc',
@@ -36,8 +25,27 @@ const colors = {
     drawerBorder: '#d9d3cc',
     activeBg:     '#e8dfd5',
     logoFill:     '#1a1a1a',
+    logoText:     '#ffffff',
     cta:          '#3a3a3a',   /* Muted dark gray button */
     ctaHover:     '#1a1a1a',   /* Darker on hover */
+    ctaText:      '#ffffff',
+    iconBtnBg:    'transparent',
+    iconBtnBorder:'#d9d3cc',
+  },
+  'kindle-dark': {
+    headerBg:     '#151311',
+    headerBorder: '#2b2622',
+    text:         '#ece4da',
+    drawerBg:     '#1a1714',
+    drawerBorder: '#2b2622',
+    activeBg:     '#26211d',
+    logoFill:     '#e8dfd5',
+    logoText:     '#151311',
+    cta:          '#b8b0a6',
+    ctaHover:     '#d2cac0',
+    ctaText:      '#151311',
+    iconBtnBg:    '#1f1b18',
+    iconBtnBorder:'#3c342e',
   },
 }
 
@@ -86,10 +94,10 @@ export function Navbar() {
                 x="16"
                 y="22"
                 textAnchor="middle"
-                fontFamily="Georgia, 'Times New Roman', serif"
+                fontFamily="Lora, Roboto, serif"
                 fontSize="16"
                 fontWeight="700"
-                fill="#ffffff"
+                fill={c.logoText}
                 letterSpacing="-0.5"
               >YK</text>
             </svg>
@@ -118,15 +126,15 @@ export function Navbar() {
               type="button"
               onClick={(e) => {
                 const rect = e.currentTarget.getBoundingClientRect()
-                track('theme_toggle', { from: theme, to: theme === 'goodreads' ? 'kindle' : 'goodreads' })
+                track('theme_toggle', { from: theme, to: theme === 'kindle' ? 'kindle-dark' : 'kindle' })
                 toggleTheme({ x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 })
               }}
               className="ml-2 p-2 rounded transition-colors"
-              style={{ color: c.text, background: 'transparent', border: 'none', cursor: 'pointer' }}
-              aria-label={theme === 'goodreads' ? 'Switch to Kindle theme' : 'Switch to GoodReads theme'}
-              title={theme === 'goodreads' ? 'Switch to Kindle theme' : 'Switch to GoodReads theme'}
+              style={{ color: c.text, background: c.iconBtnBg, border: `1px solid ${c.iconBtnBorder}`, cursor: 'pointer' }}
+              aria-label={theme === 'kindle' ? 'Switch to Kindle Dark theme' : 'Switch to Kindle theme'}
+              title={theme === 'kindle' ? 'Switch to Kindle Dark theme' : 'Switch to Kindle theme'}
             >
-              {theme === 'goodreads' ? <BookOpen size={16} /> : <Monitor size={16} />}
+              {theme === 'kindle' ? <Moon size={16} /> : <Sun size={16} />}
             </button>
 
             {/* CTA */}
@@ -135,7 +143,7 @@ export function Navbar() {
               target="_blank"
               rel="noopener noreferrer"
               className="ml-1 text-xs font-semibold px-4 py-1.5 rounded transition-colors"
-              style={{ textDecoration: 'none', backgroundColor: c.cta, color: '#ffffff' }}
+              style={{ textDecoration: 'none', backgroundColor: c.cta, color: c.ctaText }}
               onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.backgroundColor = c.ctaHover }}
               onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.backgroundColor = c.cta }}
             >
@@ -149,19 +157,19 @@ export function Navbar() {
               type="button"
               onClick={(e) => {
                 const rect = e.currentTarget.getBoundingClientRect()
-                track('theme_toggle', { from: theme, to: theme === 'goodreads' ? 'kindle' : 'goodreads' })
+                track('theme_toggle', { from: theme, to: theme === 'kindle' ? 'kindle-dark' : 'kindle' })
                 toggleTheme({ x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 })
               }}
               className="p-1.5 rounded transition-colors"
-              style={{ color: c.text, background: 'transparent', border: 'none', cursor: 'pointer' }}
-              aria-label={theme === 'goodreads' ? 'Switch to Kindle theme' : 'Switch to GoodReads theme'}
+              style={{ color: c.text, background: c.iconBtnBg, border: `1px solid ${c.iconBtnBorder}`, cursor: 'pointer' }}
+              aria-label={theme === 'kindle' ? 'Switch to Kindle Dark theme' : 'Switch to Kindle theme'}
             >
-              {theme === 'goodreads' ? <BookOpen size={18} /> : <Monitor size={18} />}
+              {theme === 'kindle' ? <Moon size={18} /> : <Sun size={18} />}
             </button>
             <button
               type="button"
               className="p-1 transition-colors"
-              style={{ color: c.text, background: 'transparent', border: 'none', cursor: 'pointer' }}
+              style={{ color: c.text, background: c.iconBtnBg, border: `1px solid ${c.iconBtnBorder}`, cursor: 'pointer' }}
               onClick={() => setMobileOpen((o) => !o)}
               aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
             >
@@ -207,7 +215,7 @@ export function Navbar() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-2 text-center text-xs font-semibold px-4 py-2 rounded"
-                style={{ textDecoration: 'none', backgroundColor: c.cta, color: '#ffffff' }}
+                style={{ textDecoration: 'none', backgroundColor: c.cta, color: c.ctaText }}
                 onClick={() => setMobileOpen(false)}
               >
                 Connect on LinkedIn

@@ -11,7 +11,7 @@ interface PageBreadcrumbProps {
 }
 
 /**
- * Renders the GoodReads-style tan header band with a breadcrumb trail.
+ * Renders the Kindle-style tan header band with a breadcrumb trail.
  *
  * Usage:
  *   <PageBreadcrumb crumbs={[{ label: 'About' }]} />

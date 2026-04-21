@@ -1,24 +1,24 @@
 @import "tailwindcss";
 
 /* ============================================================
-   GoodReads-Inspired Theme — Warm Literary Palette
-   ============================================================ */
+  Kindle Light Theme — Warm E-reader Palette (default)
+  ============================================================ */
 
 :root {
   /* Core palette */
-  --gr-cream:      #f4f1ea;   /* page background */
-  --gr-cream-dark: #ede9df;   /* subtle surface */
-  --gr-tan:        #e8e0d0;   /* card borders / dividers */
-  --gr-brown:      #382110;   /* primary headings / nav bg */
-  --gr-brown-mid:  #5c3d1e;   /* body text */
-  --gr-brown-light:#7b5b3a;   /* secondary text */
-  --gr-mocha:      #9d7b5a;   /* muted / metadata */
-  --gr-green:      #408558;   /* GoodReads signature green */
-  --gr-green-dark: #2d6041;   /* green hover */
-  --gr-amber:      #c8a84b;   /* gold accent */
-  --gr-red:        #b33430;   /* destructive / alert */
-  --gr-link:       #00635d;   /* link teal */
-  --gr-link-hover: #004d49;
+  --gr-cream:      #f5ede9;   /* e-ink warm cream */
+  --gr-cream-dark: #e0d8ce;   /* subtle surface */
+  --gr-tan:        #d9d3cc;   /* card borders / dividers */
+  --gr-brown:      #1a1a1a;   /* primary headings / nav bg */
+  --gr-brown-mid:  #2a2a2a;   /* body text */
+  --gr-brown-light:#4a4a4a;   /* secondary text */
+  --gr-mocha:      #6b6b6b;   /* muted / metadata */
+  --gr-green:      #1a1a1a;   /* monochrome primary */
+  --gr-green-dark: #0d0d0d;   /* darker hover */
+  --gr-amber:      #3a3a3a;   /* accent */
+  --gr-red:        #1a1a1a;   /* monochrome destructive */
+  --gr-link:       #1a1a1a;   /* underlined links */
+  --gr-link-hover: #0d0d0d;
 
   /* Semantic aliases */
   --accent:        var(--gr-green);
@@ -49,145 +49,144 @@
 }
 
 /* ============================================================
-   Kindle e-reader theme overrides — applied via [data-theme="kindle"] on <html>
+   Kindle Dark theme overrides — applied via [data-theme="kindle-dark"] on <html>
    ============================================================ */
 
-[data-theme="kindle"] {
-  --gr-cream:       #f5ede9;   /* e-ink warm cream */
-  --gr-cream-dark:  #e0d8ce;   /* darker cream for cards */
-  --gr-tan:         #d9d3cc;   /* soft border */
-  --gr-brown:       #1a1a1a;   /* ink black */
-  --gr-brown-mid:   #2a2a2a;   /* dark gray-black */
-  --gr-brown-light: #4a4a4a;   /* medium gray */
-  --gr-mocha:       #6b6b6b;   /* muted gray */
-  --gr-green:       #1a1a1a;   /* monochrome: use black */
-  --gr-green-dark:  #0d0d0d;   /* darker black */
-  --gr-amber:       #3a3a3a;   /* muted dark gray */
-  --gr-red:         #1a1a1a;   /* monochrome: use black */
-  --gr-link:        #1a1a1a;   /* underlined text, no color */
-  --gr-link-hover:  #0d0d0d;   /* darker on hover */
-  --gr-code-bg:     #1e1e1e;   /* dark code background */
-  --gr-code-bg-header: #2d2d2d; /* dark code header background */
-  --gr-code-bg-hover: #3d3d3d;  /* dark code hover background */
-  --gr-code-text:   #e2e8f0;   /* light code text */
-  --gr-code-text-muted: #9d9a96; /* muted code text */
-  --gr-code-border: #3d3d3d;   /* dark code border color */
-  --gr-code-inline-bg: #ebe5da;
-  --gr-code-inline-text: #382110;
-  --gr-code-shadow: 0 14px 32px rgba(31, 24, 18, 0.18);
-  --gr-code-scroll-track: #1e1714;
-  --gr-code-scroll-thumb: #5a4035;
-  --gr-code-scroll-thumb-hover: #7a5548;
-  --gr-code-token-comment: #a09080;    /* muted note */
-  --gr-code-token-punctuation: #c8bfb5; /* punctuation */
-  --gr-code-token-string: #c8a84b;     /* string tokens */
-  --gr-code-token-number: #91c7a8;     /* number tokens */
-  --gr-code-token-builtin: #c8a84b;    /* builtin tokens */
-  --gr-code-token-tag: #8ab4e0;        /* tag tokens */
-  --gr-code-token-class: #7ec8bc;      /* class tokens */
-  --gr-code-token-keyword: #8ab4e0;    /* keyword emphasis */
-  --gr-code-token-function: #d9a87c;   /* function emphasis */
+[data-theme="kindle-dark"] {
+  --gr-cream:       #151311;
+  --gr-cream-dark:  #1a1714;
+  --gr-tan:         #2b2622;
+  --gr-brown:       #ece4da;
+  --gr-brown-mid:   #ded5ca;
+  --gr-brown-light: #b8b0a6;
+  --gr-mocha:       #988f85;
+  --gr-green:       #b8b0a6;
+  --gr-green-dark:  #d2cac0;
+  --gr-amber:       #c7ab7c;
+  --gr-red:         #d38b84;
+  --gr-link:        #d8cec1;
+  --gr-link-hover:  #f0e8de;
+  --gr-code-bg:     #0f0f11;
+  --gr-code-bg-header: #18181b;
+  --gr-code-bg-hover: #24242a;
+  --gr-code-text:   #e5e7eb;
+  --gr-code-text-muted: #a1a1aa;
+  --gr-code-border: #2b2b33;
+  --gr-code-inline-bg: #231f1a;
+  --gr-code-inline-text: #ece4da;
+  --gr-code-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+  --gr-code-scroll-track: #121216;
+  --gr-code-scroll-thumb: #4d433b;
+  --gr-code-scroll-thumb-hover: #64584f;
+  --gr-code-token-comment: #8f8b85;
+  --gr-code-token-punctuation: #c7c3bd;
+  --gr-code-token-string: #d6b980;
+  --gr-code-token-number: #9ec7b8;
+  --gr-code-token-builtin: #d6b980;
+  --gr-code-token-tag: #9ec2ea;
+  --gr-code-token-class: #8ed1c8;
+  --gr-code-token-keyword: #9ec2ea;
+  --gr-code-token-function: #e2b089;
 }
 
-[data-theme="kindle"] body {
-  background-color: #f5ede9;
-  color: #2a2a2a;
+[data-theme="kindle-dark"] body {
+  background-color: #151311;
+  color: #ded5ca;
 }
 
-[data-theme="kindle"] h1,
-[data-theme="kindle"] h2,
-[data-theme="kindle"] h3,
-[data-theme="kindle"] h4,
-[data-theme="kindle"] h5,
-[data-theme="kindle"] h6 {
-  color: #1a1a1a;
+[data-theme="kindle-dark"] h1,
+[data-theme="kindle-dark"] h2,
+[data-theme="kindle-dark"] h3,
+[data-theme="kindle-dark"] h4,
+[data-theme="kindle-dark"] h5,
+[data-theme="kindle-dark"] h6 {
+  color: #ece4da;
 }
 
-[data-theme="kindle"] p,
-[data-theme="kindle"] li,
-[data-theme="kindle"] td,
-[data-theme="kindle"] th,
-[data-theme="kindle"] label {
-  color: #2a2a2a;
+[data-theme="kindle-dark"] p,
+[data-theme="kindle-dark"] li,
+[data-theme="kindle-dark"] td,
+[data-theme="kindle-dark"] th,
+[data-theme="kindle-dark"] label {
+  color: #ded5ca;
 }
 
-[data-theme="kindle"] .gr-page {
-  background-color: #f5ede9;
+[data-theme="kindle-dark"] .gr-page {
+  background-color: #151311;
 }
 
-[data-theme="kindle"] .gr-card {
-  background: #f5ede9;
-  border-color: #d9d3cc;
+[data-theme="kindle-dark"] .gr-card {
+  background: #1a1714;
+  border-color: #2b2622;
 }
 
-[data-theme="kindle"] .gr-prose pre,
-[data-theme="kindle"] .code-block-wrapper pre,
-[data-theme="kindle"] pre[class*="language-"] {
-  background: #1e1e1e !important;
-  border: 1px solid #3d3d3d !important;
-  color: #e2e8f0 !important;
+[data-theme="kindle-dark"] .gr-prose pre,
+[data-theme="kindle-dark"] .code-block-wrapper pre,
+[data-theme="kindle-dark"] pre[class*="language-"] {
+  background: #0f0f11 !important;
+  border: 1px solid #2b2b33 !important;
+  color: #e5e7eb !important;
 }
 
-[data-theme="kindle"] .gr-prose pre code {
-  color: #e2e8f0 !important;
+[data-theme="kindle-dark"] .gr-prose pre code {
+  color: #e5e7eb !important;
 }
 
-[data-theme="kindle"] .code-block-header {
-  background: #2d2d2d !important;
-  border-color: #3d3d3d !important;
+[data-theme="kindle-dark"] .code-block-header {
+  background: #18181b !important;
+  border-color: #2b2b33 !important;
 }
 
-[data-theme="kindle"] .code-block-header span {
-  color: #9d9a96 !important;
+[data-theme="kindle-dark"] .code-block-header span {
+  color: #a1a1aa !important;
 }
 
-[data-theme="kindle"] .code-block-wrapper button {
-  color: #e2e8f0 !important;
-  border-color: #3d3d3d !important;
+[data-theme="kindle-dark"] .code-block-wrapper button {
+  color: #e5e7eb !important;
+  border-color: #2b2b33 !important;
 }
 
-[data-theme="kindle"] a {
+[data-theme="kindle-dark"] a {
   text-decoration: underline;
-  color: #1a1a1a;
+  color: #d8cec1;
 }
 
-[data-theme="kindle"] a:hover {
-  color: #0d0d0d;
+[data-theme="kindle-dark"] a:hover {
+  color: #f0e8de;
 }
 
-/* Kindle button styling for better visibility */
-[data-theme="kindle"] .gr-btn-primary {
-  background: #3a3a3a;  /* Muted dark gray */
-  color: #ffffff;
-  border: 1px solid #2a2a2a;
+[data-theme="kindle-dark"] .gr-btn-primary {
+  background: #b8b0a6;
+  color: #151311;
+  border: 1px solid #d2cac0;
 }
 
-[data-theme="kindle"] .gr-btn-primary:hover {
-  background: #1a1a1a;
-  color: #ffffff;
+[data-theme="kindle-dark"] .gr-btn-primary:hover {
+  background: #d2cac0;
+  color: #151311;
 }
 
-[data-theme="kindle"] .gr-btn-secondary {
-  background: #f0ece4;  /* Light cream */
-  color: #1a1a1a;
-  border: 1px solid #d9d3cc;
+[data-theme="kindle-dark"] .gr-btn-secondary {
+  background: #1f1b18;
+  color: #ece4da;
+  border: 1px solid #2b2622;
 }
 
-[data-theme="kindle"] .gr-btn-secondary:hover {
-  background: #e8dfd5;
-  color: #1a1a1a;
+[data-theme="kindle-dark"] .gr-btn-secondary:hover {
+  background: #26211d;
+  color: #ece4da;
 }
 
-[data-theme="kindle"] .gr-btn-ghost {
+[data-theme="kindle-dark"] .gr-btn-ghost {
   background: transparent;
-  color: #3a3a3a;  /* Muted gray text */
-  border: 1px solid #d9d3cc;
+  color: #b8b0a6;
+  border: 1px solid #2b2622;
 }
 
-[data-theme="kindle"] .gr-btn-ghost:hover {
-  color: #1a1a1a;
-  border-color: #c7c1ba;
-  background: #f0ece4;
+[data-theme="kindle-dark"] .gr-btn-ghost:hover {
+  color: #ece4da;
+  border-color: #3c342e;
+  background: #1f1b18;
 }
 
 /* ============================================================
@@ -208,7 +207,7 @@ body {
   margin: 0;
   background-color: var(--gr-cream);
   color: var(--gr-brown-mid);
-  font-family: 'Georgia', 'Times New Roman', Times, serif;
+  font-family: 'Lora', 'Roboto', serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
@@ -216,14 +215,14 @@ body {
 
 /* Headings — serif feel */
 h1, h2, h3, h4, h5, h6 {
-  font-family: 'Georgia', 'Times New Roman', Times, serif;
+  font-family: 'Lora', 'Roboto', serif;
   color: var(--gr-brown);
   line-height: 1.25;
 }
 
 /* Body copy — slightly looser */
 p, li, td, th, label {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  font-family: 'Lora', 'Roboto', serif;
   color: var(--gr-brown-mid);
   line-height: 1.65;
 }
@@ -305,7 +304,7 @@ code, pre {
   border: 1px solid var(--gr-tan);
   font-size: 0.75rem;
   color: var(--gr-brown-light);
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-family: 'Lora', 'Roboto', serif;
   font-weight: 500;
   letter-spacing: 0.02em;
 }
@@ -318,7 +317,7 @@ code, pre {
   gap: 6px;
   padding: 8px 18px;
   border-radius: 3px;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-family: 'Lora', 'Roboto', serif;
   font-size: 0.875rem;
   font-weight: 600;
   line-height: 1;
@@ -368,7 +367,7 @@ code, pre {
 
 .gr-prose {
   color: var(--gr-brown-mid);
-  font-family: 'Georgia', 'Times New Roman', Times, serif;
+  font-family: 'Lora', 'Roboto', serif;
   font-size: 1rem;
   line-height: 1.8;
 }
@@ -377,7 +376,7 @@ code, pre {
 .gr-prose h2,
 .gr-prose h3,
 .gr-prose h4 {
-  font-family: 'Georgia', 'Times New Roman', Times, serif;
+  font-family: 'Lora', 'Roboto', serif;
   color: var(--gr-brown);
   margin-top: 2.2rem;
   margin-bottom: 0.75rem;
@@ -403,7 +402,7 @@ code, pre {
   margin-bottom: -0.04rem;
   transform: none;
   vertical-align: top;
-  font-family: 'Georgia', 'Times New Roman', Times, serif;
+  font-family: 'Lora', 'Roboto', serif;
   font-weight: 500;
   color: var(--gr-brown);
 }
@@ -472,7 +471,7 @@ code, pre {
   width: 100%;
   border-collapse: collapse;
   margin: 1.5rem 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-family: 'Lora', 'Roboto', serif;
   font-size: 0.9rem;
 }
 .gr-prose th {
@@ -559,7 +558,7 @@ pre[class*="language-"] {
   text-transform: uppercase;
   letter-spacing: 0.1em;
   color: var(--gr-code-text-muted);
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-family: 'Lora', 'Roboto', serif;
 }
 
 .code-block-header button {

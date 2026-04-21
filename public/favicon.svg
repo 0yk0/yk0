@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
   <!-- Rounded square background: GoodReads green -->
   <rect width="32" height="32" rx="6" fill="#408558"/>
-  <!-- "YK" in Georgia-style serif, white, tightly fitted -->
+  <!-- "YK" in Lora serif with Roboto fallback, white, tightly fitted -->
   <text
     x="16"
     y="22"
     text-anchor="middle"
-    font-family="Georgia, 'Times New Roman', serif"
+    font-family="Lora, Roboto, serif"
     font-size="16"
     font-weight="700"
     fill="#ffffff"

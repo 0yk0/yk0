@@ -39,18 +39,22 @@
     <meta name="geo.placename" content="India" />
     
     <!-- Theme Color -->
-    <meta name="theme-color" content="#408558" />
+    <meta name="theme-color" content="#1a1a1a" />
     
     <!-- Preconnect for Performance -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" />
   </head>
   <body>
     <!-- Apply saved theme before React mounts to avoid flash -->
     <script>
       try {
         var t = localStorage.getItem('yk0-theme');
-        document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'goodreads');
+        var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var fallback = systemDark ? 'kindle-dark' : 'kindle';
+        document.documentElement.setAttribute('data-theme', t === 'kindle' || t === 'kindle-dark' ? t : fallback);
       } catch(e) {}
     </script>
     <div id="root"></div>

@@ -2,13 +2,13 @@ import { useEffect } from 'react'
 
 const PARTICLE_COUNT = 8
 const COLORS: Record<string, string> = {
-  goodreads: '#408558',
-  kindle:    '#3a3a3a',
+  kindle: '#3a3a3a',
+  'kindle-dark': '#b8b0a6',
 }
 
 function getAccentColor(): string {
-  const theme = document.documentElement.getAttribute('data-theme') ?? 'goodreads'
-  return COLORS[theme] ?? COLORS.goodreads
+  const theme = document.documentElement.getAttribute('data-theme') ?? 'kindle'
+  return COLORS[theme] ?? COLORS.kindle
 }
 
 function spawnParticles(x: number, y: number) {

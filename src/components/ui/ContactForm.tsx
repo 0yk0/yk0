@@ -51,7 +51,7 @@ export function ContactForm() {
   }
 
   const inputClass = [
-    'mt-2 w-full rounded border border-[var(--gr-tan)] bg-white',
+    'mt-2 w-full rounded border border-[var(--gr-tan)] bg-[var(--gr-cream-dark)]',
     'px-4 py-2.5 text-[var(--gr-brown-mid)] text-sm',
     'placeholder-[var(--gr-mocha)]',
     'focus:outline-none focus:ring-2 focus:ring-[var(--gr-green)] focus:border-[var(--gr-green)]',
@@ -164,10 +164,10 @@ export function ContactForm() {
             className={[
               'w-full px-6 py-3 rounded font-semibold text-sm transition-all duration-200 flex items-center justify-center gap-2',
               formState === 'success'
-                ? 'bg-[var(--gr-green)] text-white cursor-not-allowed'
+                ? 'bg-[var(--gr-green)] text-[var(--gr-cream)] cursor-not-allowed'
                 : formState === 'error'
                 ? 'bg-[var(--gr-red)] text-white'
-                : 'bg-[var(--gr-green)] text-white hover:bg-[var(--gr-green-dark)]',
+                : 'bg-[var(--gr-green)] text-[var(--gr-cream)] hover:bg-[var(--gr-green-dark)]',
             ].join(' ')}
             whileHover={formState === 'idle' ? { scale: 1.01 } : {}}
             whileTap={formState === 'idle' ? { scale: 0.99 } : {}}
@@ -175,7 +175,7 @@ export function ContactForm() {
             {formState === 'submitting' && (
               <>
                 <motion.div
-                  className="w-4 h-4 border-2 border-white border-t-transparent rounded-full"
+                  className="w-4 h-4 border-2 border-[var(--gr-cream)] border-t-transparent rounded-full"
                   animate={{ rotate: 360 }}
                   transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}
                 />

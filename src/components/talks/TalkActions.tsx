@@ -28,7 +28,7 @@ export function TalkActions({ slidesUrl, talkTitle, compact = false }: TalkActio
           className={btnBase}
           style={{
             backgroundColor: 'var(--gr-green)',
-            color: '#ffffff',
+            color: 'var(--gr-cream)',
             border: 'none',
             cursor: 'pointer',
           }}
