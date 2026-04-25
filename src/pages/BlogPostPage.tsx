@@ -296,7 +296,7 @@ export function BlogPostPage() {
                 About the author
               </h3>
               <p className="text-xs leading-relaxed mb-4" style={{ color: 'var(--gr-brown-mid)' }}>
-                Yatheesh Konduru is a UI Architect &amp; Principal Frontend Engineer with 10+ years
+                Yatheesh Konduru is a UI Architect &amp; Principal Frontend Engineer with 15 years
                 building enterprise React systems.
               </p>
               <a

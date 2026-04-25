@@ -6,7 +6,7 @@ export function AboutPage() {
     <>
       <SEO 
         title="About - Yatheesh Konduru | UI Architect & Principal Frontend Engineer"
-        description="UI Architect specializing in enterprise-grade frontend systems, React + Electron applications, micro-frontends, and design systems. 10+ years building scalable web applications."
+        description="UI Architect specializing in enterprise-grade frontend systems, React + Electron applications, micro-frontends, and design systems. 15 years building scalable web applications."
       />
       <Hero />
     </>

@@ -6,7 +6,7 @@ import { useRippleNavigate } from '../../hooks/useRippleNavigate.ts'
 import { track } from '../../lib/analytics.ts'
 
 const highlights = [
-  '10+ years architecting enterprise-grade frontend systems',
+  '15 years architecting enterprise-grade frontend systems',
   'React + Electron hybrid desktop applications for field engineers',
   'Micro-frontend architecture, design systems, offline-first patterns',
   'Performance engineering, data visualization, GenAI-assisted tooling',
@@ -113,7 +113,7 @@ export function Hero() {
                   volumes, long-running sessions, and strict security requirements.
                 </p>
                 <p className="mt-3 text-sm leading-relaxed" style={{ color: 'var(--gr-brown-mid)' }}>
-                  Over <strong style={{ color: 'var(--gr-brown)' }}>10+ years</strong>, I've built complex
+                  Over <strong style={{ color: 'var(--gr-brown)' }}>15 years</strong>, I've built complex
                   React-based platforms including{' '}
                   <strong style={{ color: 'var(--gr-brown)' }}>hybrid desktop applications</strong> (React +
                   Electron) used by field engineers and enterprise teams worldwide.

@@ -14,7 +14,7 @@ interface SEOProps {
 
 export function SEO({ 
   title = 'Yatheesh Konduru - UI Architect & Principal Frontend Engineer', 
-  description = 'Experienced UI Architect and Principal Frontend Engineer specializing in enterprise-grade frontend systems, offline-first React + Electron applications, micro-frontend architecture, design systems, and large-scale data visualization. 10+ years building scalable web applications for enterprise teams.',
+  description = 'Experienced UI Architect and Principal Frontend Engineer specializing in enterprise-grade frontend systems, offline-first React + Electron applications, micro-frontend architecture, design systems, and large-scale data visualization. 15 years building scalable web applications for enterprise teams.',
   image = '/og-image.png',
   url = 'https://yk0.in',
   type = 'website',
@@ -32,7 +32,7 @@ export function SEO({
     "@type": "Person",
     "name": "Yatheesh Konduru",
     "jobTitle": "UI Architect / Principal Frontend Engineer",
-    "description": "UI Architect specializing in enterprise-grade frontend systems, React + Electron applications, micro-frontends, and design systems with 10+ years of experience",
+    "description": "UI Architect specializing in enterprise-grade frontend systems, React + Electron applications, micro-frontends, and design systems with 15 years of experience",
     "url": "https://yk0.in",
     "sameAs": [
       "https://www.linkedin.com/in/yatheeshkonduru/"
@@ -74,7 +74,7 @@ export function SEO({
       },
       "experienceRequirements": {
         "@type": "OccupationalExperienceRequirements",
-        "monthsOfExperience": 120
+        "monthsOfExperience": 180
       }
     }
   }
