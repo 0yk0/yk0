@@ -1,0 +1,283 @@
+---
+title: "Are You Logged Out Yet?"
+excerpt: "Why deleting a JWT from the browser doesn't actually invalidate it, and what production systems do to handle logout securely."
+date: 2026-06-07
+tags: ['Authentication', 'OAuth', 'cybersecurity', 'jwt', 'Authorization']
+author: "Yatheesh Konduru"
+---
+
+# JWT Logout Is Not Really Logout: The Stateless Authentication Tradeoff
+
+JWTs have become the default authentication mechanism for modern web applications. Their biggest selling point is simple: they're stateless. Once a token is issued, any service can validate it without consulting a database or session store.
+
+That scalability comes with an important tradeoff that many engineers overlook:
+
+> Logout is a stateful operation.
+
+And that's where JWTs get interesting.
+
+## The Logout Problem
+
+Most applications implement logout by deleting the JWT from the browser.
+
+```javascript
+localStorage.removeItem("accessToken");
+```
+
+Or by clearing an authentication cookie.
+
+The user is redirected to the login page and everything appears to work correctly.
+
+But here's the catch:
+
+**The JWT itself is still valid.**
+
+If an attacker copied that token before logout, they can continue making authenticated requests until the token expires.
+
+The server has no built-in way of knowing the user logged out.
+
+That's not a bug in JWTs.
+
+That's exactly how they're designed to work.
+
+## Why This Happens
+
+Traditional session-based authentication works differently.
+
+### Session-Based Authentication
+
+```text
+Client -> Session ID -> Server Session Store
+```
+
+The server owns the session.
+
+When a user logs out:
+
+1. The session record is deleted.
+2. Future requests fail immediately.
+3. The session is effectively dead.
+
+### JWT Authentication
+
+```text
+Client -> JWT -> Server
+```
+
+The token contains all required information.
+
+On each request, the server typically:
+
+1. Verifies the signature.
+2. Checks expiration.
+3. Validates claims.
+4. Grants access.
+
+No session lookup is required.
+
+No server-side record exists to delete.
+
+As long as the token is valid and correctly signed, the server accepts it.
+
+## The Myth of Stateless Logout
+
+A common misconception is that deleting a JWT from the client equals logout.
+
+It doesn't.
+
+Deleting the token only removes the user's copy.
+
+Any other copy of that token remains valid until expiration.
+
+This means that "logout" and "token invalidation" are not the same thing.
+
+## The Standard Production Solution
+
+Most modern systems solve this problem with two-token authentication.
+
+### Access Tokens
+
+Access tokens are intentionally short-lived.
+
+Typical lifetime:
+
+```text
+5–15 minutes
+```
+
+These tokens are sent with API requests and are validated by backend services.
+
+### Refresh Tokens
+
+Refresh tokens are longer-lived and stored server-side.
+
+Typical lifetime:
+
+```text
+Days or weeks
+```
+
+When the access token expires, the client exchanges the refresh token for a new access token.
+
+### What Happens During Logout?
+
+When a user logs out:
+
+1. The refresh token is revoked or deleted.
+2. No new access tokens can be issued.
+3. Existing access tokens expire naturally.
+
+This limits the maximum damage window to the access token's remaining lifetime.
+
+## When You Need Immediate Revocation
+
+Sometimes waiting 15 minutes isn't acceptable.
+
+Examples include:
+
+* Security incidents
+* Account compromise
+* Forced logout
+* Password resets
+* Administrative account disabling
+
+In these cases, you need server-side state.
+
+### Token Blacklists
+
+A common approach is storing revoked token IDs (`jti`) in Redis.
+
+```text
+JWT -> jti -> Redis Blacklist
+```
+
+When a user logs out:
+
+1. Extract the token's `jti`.
+2. Store it in Redis.
+3. Set a TTL equal to the token's remaining lifetime.
+
+Every authenticated request checks Redis before trusting the token.
+
+This provides immediate revocation but introduces a lookup on every request.
+
+### Token Versioning
+
+Another approach is token versioning.
+
+Store a version number on the user record:
+
+```json
+{
+  "userId": 123,
+  "tokenVersion": 5
+}
+```
+
+Include the version inside the JWT.
+
+```json
+{
+  "sub": "123",
+  "tokenVersion": 5
+}
+```
+
+When the user logs out everywhere:
+
+1. Increment the version in the database.
+2. Existing tokens become invalid automatically.
+
+Any token with an outdated version is rejected.
+
+### Event-Driven Invalidation
+
+In distributed systems, logout events can be published through a message broker.
+
+```text
+Logout Event
+      ↓
+Kafka / RabbitMQ
+      ↓
+All Services
+```
+
+Each service updates its local revocation cache and immediately rejects affected tokens.
+
+### Gateway-Level Enforcement
+
+Some organizations centralize revocation at the API gateway.
+
+```text
+Client
+   ↓
+API Gateway
+   ↓
+Microservices
+```
+
+The gateway checks revocation status while backend services remain mostly stateless.
+
+## The Real Tradeoff
+
+Many discussions about JWTs focus on whether they're "good" or "bad."
+
+The reality is simpler.
+
+You cannot simultaneously have:
+
+* Fully stateless authentication
+* Instant token revocation
+
+You must choose a tradeoff.
+
+| Approach             | Stateless | Immediate Logout |
+| -------------------- | --------- | ---------------- |
+| Long-lived JWTs      | ✅         | ❌                |
+| Short-lived JWTs     | Mostly    | Partial          |
+| JWT + Refresh Tokens | Mostly    | Partial          |
+| JWT + Blacklist      | ❌         | ✅                |
+| JWT + Versioning     | ❌         | ✅                |
+
+The more control you need over active sessions, the more state you must introduce.
+
+## Security Considerations
+
+Logout isn't the only concern.
+
+In practice, token theft is often a bigger threat than logout behavior.
+
+Common attack vectors include:
+
+* Cross-site scripting (XSS)
+* Malware
+* Compromised devices
+* Browser extensions
+* Leaked logs
+
+Because of this:
+
+* Access tokens should be short-lived.
+* Refresh tokens should be carefully protected.
+* HttpOnly cookies are generally safer than localStorage.
+* Refresh token rotation should be considered for high-security applications.
+
+## Final Thoughts
+
+JWTs solve a real scalability problem by removing the need for centralized session storage.
+
+But logout exposes an important limitation of stateless authentication.
+
+A server can only reject a JWT immediately if it maintains some form of state about that token.
+
+That's why most production systems combine:
+
+* Short-lived access tokens
+* Server-managed refresh tokens
+* Optional revocation mechanisms for critical use cases
+
+The key lesson is simple:
+
+> JWTs provide stateless authentication, but logout is inherently a stateful action.
+
+Once you understand that tradeoff, designing secure authentication systems becomes much easier.

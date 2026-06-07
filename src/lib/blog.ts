@@ -4,6 +4,14 @@ import type { BlogPost } from '../types/blog'
 // In production, you could use a build-time script to auto-generate this
 const blogPosts: BlogPost[] = [
   {
+    slug: 'are-you-loggedout-yet',
+    title: 'Are You Logged Out Yet?',
+    description: 'JWTs are stateless by design, which means deleting a token on logout doesn\'t actually invalidate it. Learn why JWT logout is different from session-based logout, the security implications, and the patterns production systems use to achieve secure token revocation.',
+    date: '2026-06-07',
+    tags: ['Authentication', 'OAuth', 'cybersecurity', 'jwt', 'Authorization'],
+    readingTime: 10
+  },
+  {
     slug: 'a-story-of-a-button',
     title: 'The Existential Crisis of a Button',
     description: 'A comedic yet insightful journey into the life of a button, as told by a Principal Front-End Engineer who has seen too many states, props, and accessibility audits.',
