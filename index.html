@@ -52,9 +52,7 @@
     <script>
       try {
         var t = localStorage.getItem('yk0-theme');
-        var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        var fallback = systemDark ? 'dark' : 'light';
-        document.documentElement.setAttribute('data-theme', t === 'light' || t === 'dark' ? t : fallback);
+        document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
       } catch(e) {}
     </script>
     <div id="root"></div>
