@@ -2,7 +2,7 @@ import { motion } from 'framer-motion'
 import { BlogCard } from '../components/blog/BlogCard.tsx'
 import { SEO } from '../components/seo/SEO.tsx'
 import { getAllPosts } from '../lib/blog.ts'
-import { PageBreadcrumb } from '../components/ui/PageBreadcrumb.tsx'
+import { BookOpen } from 'lucide-react'
 
 export function BlogPage() {
   const allPosts = getAllPosts()
@@ -14,64 +14,46 @@ export function BlogPage() {
         description="Articles about UI architecture, React, Electron, micro-frontends, design systems, and enterprise frontend engineering"
       />
 
-      <PageBreadcrumb crumbs={[{ label: 'Blog' }]} />
-
-      <div className="gr-container py-12 md:py-16">
+      <div className="gr-container" style={{ paddingTop: '80px', paddingBottom: '80px' }}>
         <motion.div
-          initial={{ opacity: 0, y: 12 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4 }}
+          transition={{ duration: 0.5 }}
         >
-          <div className="flex flex-col md:flex-row md:gap-12">
-            {/* Main content */}
-            <div className="flex-1 min-w-0">
-              <h1
-                className="mb-1 text-3xl md:text-4xl font-bold"
-                style={{ fontFamily: 'Georgia, serif', color: 'var(--gr-brown)' }}
-              >
-                Blog
-              </h1>
-              <p className="mb-8 text-sm" style={{ color: 'var(--gr-mocha)' }}>
-                {allPosts.length} articles on UI architecture, frontend systems, and engineering craft
-              </p>
-
-              {allPosts.length === 0 ? (
-                <p style={{ color: 'var(--gr-mocha)' }}>No posts yet. Check back soon.</p>
-              ) : (
-                <main aria-label="Blog posts">
-                  {allPosts.map((post, i) => (
-                    <motion.div
-                      key={post.slug}
-                      initial={{ opacity: 0, y: 8 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.3, delay: 0.05 * i }}
-                    >
-                      <BlogCard post={post} />
-                    </motion.div>
-                  ))}
-                </main>
-              )}
-            </div>
-
-            {/* Sidebar */}
-            <aside className="mt-10 md:mt-0 md:w-56 flex-shrink-0">
-              {/* About the author */}
-              <div
-                className="p-5 rounded"
-                style={{ backgroundColor: 'var(--gr-cream-dark)', border: '1px solid var(--gr-tan)' }}
-              >
-                <h3
-                  className="mb-2 text-xs font-semibold uppercase tracking-wider"
-                  style={{ color: 'var(--gr-mocha)' }}
-                >
-                  About the author
-                </h3>
-                <p className="text-xs leading-relaxed" style={{ color: 'var(--gr-brown-mid)' }}>
-                  Yatheesh Konduru is a UI Architect with 15 years building enterprise React systems.
-                </p>
-              </div>
-            </aside>
+          <div
+            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-4"
+            style={{ backgroundColor: '#FCE7F3', color: '#9d174d', border: '1px solid #EC4899' }}
+          >
+            <BookOpen size={13} />
+            Blog
           </div>
+
+          <h1
+            className="mb-3 text-3xl md:text-4xl lg:text-5xl font-extrabold"
+            style={{ color: 'var(--text)' }}
+          >
+            Blog
+          </h1>
+          <p className="mb-12 text-base" style={{ color: 'var(--text-muted)' }}>
+            {allPosts.length} articles on UI architecture, frontend systems, and engineering craft
+          </p>
+
+          {allPosts.length === 0 ? (
+            <p style={{ color: 'var(--text-muted)' }}>No posts yet. Check back soon.</p>
+          ) : (
+            <div className="grid gap-5 md:grid-cols-2">
+              {allPosts.map((post, i) => (
+                <motion.div
+                  key={post.slug}
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.4, delay: 0.05 * i }}
+                >
+                  <BlogCard post={post} />
+                </motion.div>
+              ))}
+            </div>
+          )}
         </motion.div>
       </div>
     </>

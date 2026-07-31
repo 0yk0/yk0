@@ -1,7 +1,6 @@
 import { motion } from 'framer-motion'
-import { ExternalLink } from 'lucide-react'
+import { ExternalLink, CheckCircle } from 'lucide-react'
 import type { Project } from '../../types/blog'
-import { PageBreadcrumb } from '../ui/PageBreadcrumb.tsx'
 
 const projects: Project[] = [
   {
@@ -112,138 +111,170 @@ const projects: Project[] = [
   },
 ]
 
+const accentColors = [
+  { border: '#F5C542', badge: '#FEF3C7', badgeText: '#92400e' },
+  { border: '#2563EB', badge: '#DBEAFE', badgeText: '#1e40af' },
+  { border: '#10B981', badge: '#D1FAE5', badgeText: '#065f46' },
+  { border: '#EC4899', badge: '#FCE7F3', badgeText: '#9d174d' },
+  { border: '#8B5CF6', badge: '#EDE9FE', badgeText: '#5b21b6' },
+  { border: '#F97316', badge: '#FFEDD5', badgeText: '#9a3412' },
+  { border: '#EF4444', badge: '#FEE2E2', badgeText: '#991b1b' },
+]
+
+const tagColors = ['gr-tag-yellow', 'gr-tag-blue', 'gr-tag-green', 'gr-tag-pink', 'gr-tag-purple', 'gr-tag-orange', 'gr-tag-red']
+
 export function Projects() {
   return (
     <section aria-labelledby="projects-heading">
-      {/* Page header breadcrumb band */}
-      <PageBreadcrumb crumbs={[{ label: 'Projects' }]} />
-
-      <div className="gr-container py-12 md:py-16">
-        <h1
-          id="projects-heading"
-          className="mb-2 text-3xl md:text-4xl font-bold"
-          style={{ fontFamily: 'Georgia, serif', color: 'var(--gr-brown)' }}
+      <div className="gr-container" style={{ paddingTop: '80px', paddingBottom: '80px' }}>
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
         >
-          Projects
-        </h1>
-        <p className="mb-10 text-sm leading-relaxed" style={{ color: 'var(--gr-brown-mid)', maxWidth: '60ch' }}>
-          Framed around the problems being solved, the architectural decisions that mattered, and the measurable
-          outcomes that made the work valuable.
-        </p>
+          <div
+            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-4"
+            style={{ backgroundColor: '#DBEAFE', color: '#1e40af', border: '1px solid #2563EB' }}
+          >
+            Portfolio
+          </div>
 
-        <ul className="space-y-8" role="list">
-          {projects.map((project, index) => (
-            <motion.li
-              key={project.id}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-40px' }}
-              transition={{ duration: 0.4, delay: index * 0.03 }}
-            >
-              <article
-                className="rounded overflow-hidden"
-                style={{ backgroundColor: 'var(--gr-cream-dark)', border: '1px solid var(--gr-tan)' }}
+          <h1
+            id="projects-heading"
+            className="mb-3 text-3xl md:text-4xl lg:text-5xl font-extrabold"
+            style={{ color: 'var(--text)' }}
+          >
+            Projects
+          </h1>
+          <p className="mb-12 text-base leading-relaxed" style={{ color: 'var(--text-muted)', maxWidth: '60ch' }}>
+            Framed around the problems being solved, the architectural decisions that mattered, and the measurable
+            outcomes that made the work valuable.
+          </p>
+        </motion.div>
+
+        <ul className="space-y-6" role="list">
+          {projects.map((project, index) => {
+            const colors = accentColors[index % accentColors.length]
+            const techTagClass = tagColors[index % tagColors.length]
+            return (
+              <motion.li
+                key={project.id}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-40px' }}
+                transition={{ duration: 0.5, delay: index * 0.05 }}
               >
-                {/* Card header */}
-                <div
-                  className="px-6 py-5 flex flex-col gap-2 md:flex-row md:items-start md:justify-between"
-                  style={{ backgroundColor: 'var(--gr-cream-dark)', borderBottom: '1px solid var(--gr-tan)' }}
+                <article
+                  className="gr-card overflow-hidden hover:shadow-lg transition-all"
+                  style={{ borderTop: `3px solid ${colors.border}` }}
                 >
-                  <div>
-                    <p
-                      className="mb-1 text-xs font-semibold uppercase tracking-wider"
-                      style={{ color: 'var(--gr-mocha)' }}
-                    >
-                      {project.role}
-                    </p>
-                    <h2
-                      className="text-xl font-bold"
-                      style={{ fontFamily: 'Georgia, serif', color: 'var(--gr-brown)' }}
-                    >
-                      {project.name}
-                    </h2>
-                    <p className="mt-1 text-sm leading-relaxed" style={{ color: 'var(--gr-brown-mid)' }}>
-                      {project.summary}
-                    </p>
-                  </div>
-                  {project.link && (
-                    <a
-                      href={project.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs font-medium self-start"
-                      style={{ color: 'var(--gr-link)', textDecoration: 'none', whiteSpace: 'nowrap' }}
-                    >
-                      Live Project <ExternalLink size={12} />
-                    </a>
-                  )}
-                </div>
-
-                {/* Card body */}
-                <div className="px-6 py-6 grid gap-6 md:grid-cols-[1fr_220px]">
-                  <div className="space-y-4">
-                    {[
-                      { label: 'Context', text: project.context },
-                      { label: 'Challenge', text: project.challenge },
-                      { label: 'Architecture', text: project.architecture },
-                    ].map(({ label, text }) => (
-                      <div key={label}>
-                        <p
-                          className="mb-1 text-xs font-semibold uppercase tracking-wider"
-                          style={{ color: 'var(--gr-mocha)' }}
-                        >
-                          {label}
-                        </p>
-                        <p className="text-sm leading-relaxed" style={{ color: 'var(--gr-brown-mid)' }}>
-                          {text}
-                        </p>
-                      </div>
-                    ))}
-                  </div>
-
-                  <div>
-                    <div
-                      className="p-5 rounded mb-5"
-                      style={{ backgroundColor: 'var(--gr-cream-dark)', border: '1px solid var(--gr-tan)' }}
-                    >
-                      <p
-                        className="mb-2 text-xs font-semibold uppercase tracking-wider"
-                        style={{ color: 'var(--gr-mocha)' }}
+                  {/* Card header */}
+                  <div className="px-6 md:px-8 py-6 flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
+                    <div className="flex-1">
+                      {/* Role badge */}
+                      <span
+                        className="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-3"
+                        style={{ backgroundColor: colors.badge, color: colors.badgeText, border: `1px solid ${colors.border}` }}
                       >
-                        Impact
+                        {project.role}
+                      </span>
+
+                      <h2
+                        className="text-xl md:text-2xl font-extrabold mb-2"
+                        style={{ color: 'var(--text)' }}
+                      >
+                        {project.name}
+                      </h2>
+                      <p className="text-sm leading-relaxed" style={{ color: 'var(--text-muted)' }}>
+                        {project.summary}
                       </p>
-                      <ul className="space-y-1.5">
-                        {project.impact.map((item) => (
-                          <li
-                            key={item}
-                            className="text-xs leading-relaxed flex gap-1.5"
-                            style={{ color: 'var(--gr-brown-mid)' }}
+                    </div>
+                    {project.link && (
+                      <a
+                        href={project.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-sm font-semibold px-4 py-2 rounded-full self-start transition-all"
+                        style={{
+                          color: '#ffffff',
+                          backgroundColor: '#2563EB',
+                          textDecoration: 'none',
+                          whiteSpace: 'nowrap',
+                        }}
+                      >
+                        Live Project <ExternalLink size={14} />
+                      </a>
+                    )}
+                  </div>
+
+                  {/* Card body */}
+                  <div className="px-6 md:px-8 pb-6 md:pb-8 grid gap-6 md:grid-cols-[1fr_240px]">
+                    <div className="space-y-5">
+                      {[
+                        { label: 'Context', text: project.context },
+                        { label: 'Challenge', text: project.challenge },
+                        { label: 'Architecture', text: project.architecture },
+                      ].map(({ label, text }) => (
+                        <div key={label}>
+                          <p
+                            className="mb-1.5 text-xs font-bold uppercase tracking-wider"
+                            style={{ color: 'var(--text-subtle)' }}
                           >
-                            <span style={{ color: 'var(--gr-green)', flexShrink: 0 }}>✓</span>
-                            {item}
-                          </li>
-                        ))}
-                      </ul>
+                            {label}
+                          </p>
+                          <p className="text-sm leading-relaxed" style={{ color: 'var(--text-body)' }}>
+                            {text}
+                          </p>
+                        </div>
+                      ))}
                     </div>
 
-                    <div>
-                      <p
-                        className="mb-2 text-xs font-semibold uppercase tracking-wider"
-                        style={{ color: 'var(--gr-mocha)' }}
+                    <div className="space-y-5">
+                      {/* Impact */}
+                      <div
+                        className="p-5 rounded-2xl"
+                        style={{ backgroundColor: '#D1FAE5', border: '1px solid #10B981' }}
                       >
-                        Stack
-                      </p>
-                      <div className="flex flex-wrap gap-1.5">
-                        {project.tech.map((tech) => (
-                          <span key={tech} className="gr-tag">{tech}</span>
-                        ))}
+                        <p
+                          className="mb-3 text-xs font-bold uppercase tracking-wider"
+                          style={{ color: '#065f46' }}
+                        >
+                          Impact
+                        </p>
+                        <ul className="space-y-2">
+                          {project.impact.map((item) => (
+                            <li
+                              key={item}
+                              className="text-xs leading-relaxed flex gap-2"
+                              style={{ color: '#065f46' }}
+                            >
+                              <CheckCircle size={14} className="flex-shrink-0 mt-0.5" style={{ color: '#10B981' }} />
+                              {item}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      {/* Tech stack */}
+                      <div>
+                        <p
+                          className="mb-2 text-xs font-bold uppercase tracking-wider"
+                          style={{ color: 'var(--text-subtle)' }}
+                        >
+                          Stack
+                        </p>
+                        <div className="flex flex-wrap gap-1.5">
+                          {project.tech.map((tech) => (
+                            <span key={tech} className={`gr-tag ${techTagClass}`}>{tech}</span>
+                          ))}
+                        </div>
                       </div>
                     </div>
                   </div>
-                </div>
-              </article>
-            </motion.li>
-          ))}
+                </article>
+              </motion.li>
+            )
+          })}
         </ul>
       </div>
     </section>

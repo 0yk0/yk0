@@ -12,13 +12,22 @@ export function NotFound() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
       >
-        <div className="text-[9rem] font-bold text-[var(--gr-tan)] leading-none mb-4 select-none">
+        <div
+          className="text-[8rem] md:text-[10rem] font-extrabold leading-none mb-4 select-none"
+          style={{ color: '#F5C542', opacity: 0.3 }}
+        >
           404
         </div>
-        <h1 className="text-3xl font-bold text-[var(--gr-brown)] mb-3">
+        <h1
+          className="text-3xl md:text-4xl font-extrabold mb-3"
+          style={{ color: 'var(--text)' }}
+        >
           Page Not Found
         </h1>
-        <p className="text-lg text-[var(--gr-brown-light)] mb-10 max-w-md mx-auto">
+        <p
+          className="text-lg mb-10 max-w-md mx-auto"
+          style={{ color: 'var(--text-muted)' }}
+        >
           The page you're looking for doesn't exist or has been moved.
         </p>
         <a

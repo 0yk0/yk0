@@ -27,8 +27,8 @@ export function TalkPhotoGrid({ photos }: TalkPhotoGridProps) {
             style={{
               aspectRatio: '4/3',
               padding: 0,
-              background: 'var(--gr-tan)',
-              border: '1px solid var(--gr-tan)',
+              background: 'var(--surface-inset)',
+              border: '1px solid var(--border)',
               cursor: 'pointer',
             }}
             aria-label={`View photo: ${photo.alt}`}

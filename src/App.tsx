@@ -14,7 +14,6 @@ import { TalkDetailPage } from './pages/TalkDetailPage.tsx'
 import { NotFound } from './pages/NotFound.tsx'
 import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage.tsx'
 import { useTheme } from './hooks/useTheme.ts'
-import { useClickParticles } from './hooks/useClickParticles.ts'
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -38,8 +37,6 @@ function ScrollToTop() {
 function App() {
   // Apply theme to <html> on load and whenever it changes
   useTheme()
-  // Subtle click particle burst across the entire viewport
-  useClickParticles()
 
   return (
     <HelmetProvider>

@@ -22,13 +22,11 @@ export function TalkPreviewCard({ talk }: TalkPreviewCardProps) {
 
   return (
     <motion.article
-      initial={{ opacity: 0, y: 10 }}
+      initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.35 }}
-      className="rounded-lg overflow-hidden"
-      style={{ border: '1px solid var(--gr-tan)', backgroundColor: 'var(--gr-cream-dark)' }}
+      transition={{ duration: 0.4 }}
+      className="gr-card overflow-hidden hover:shadow-lg transition-all"
     >
-      {/* Cover photo */}
       {coverPhoto && (
         <a
           href={detailUrl}
@@ -50,23 +48,9 @@ export function TalkPreviewCard({ talk }: TalkPreviewCardProps) {
         </a>
       )}
 
-      {/* Card body */}
       <div className="p-5">
-        {/* Title */}
-        <h2 className="mb-2" style={{ fontFamily: 'Georgia, serif' }}>
-          <a
-            href={detailUrl}
-            onClick={handleClick}
-            className="text-xl font-bold leading-snug transition-colors hover:underline"
-            style={{ color: 'var(--gr-link)', textDecoration: 'none' }}
-          >
-            {talk.title}
-          </a>
-        </h2>
-
-        {/* Meta */}
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mb-3 text-xs" style={{ color: 'var(--gr-mocha)' }}>
-          <span className="font-medium" style={{ color: 'var(--gr-brown-mid)' }}>
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mb-2 text-xs" style={{ color: 'var(--text-subtle)' }}>
+          <span className="font-medium" style={{ color: 'var(--text-body)' }}>
             {talk.venue}
           </span>
           <span className="flex items-center gap-1">
@@ -79,11 +63,21 @@ export function TalkPreviewCard({ talk }: TalkPreviewCardProps) {
           </span>
         </div>
 
-        {/* Description excerpt */}
+        <h2 className="mb-2">
+          <a
+            href={detailUrl}
+            onClick={handleClick}
+            className="text-lg font-bold leading-snug transition-colors hover:underline"
+            style={{ color: 'var(--text)', textDecoration: 'none' }}
+          >
+            {talk.title}
+          </a>
+        </h2>
+
         <p
           className="mb-4 text-sm leading-relaxed"
           style={{
-            color: 'var(--gr-brown-mid)',
+            color: 'var(--text-muted)',
             display: '-webkit-box',
             WebkitLineClamp: 2,
             WebkitBoxOrient: 'vertical',
@@ -93,12 +87,11 @@ export function TalkPreviewCard({ talk }: TalkPreviewCardProps) {
           {talk.description}
         </p>
 
-        {/* CTA */}
         <a
           href={detailUrl}
           onClick={handleClick}
-          className="inline-flex items-center gap-1 text-sm font-medium transition-colors hover:underline"
-          style={{ color: 'var(--gr-link)', textDecoration: 'none' }}
+          className="inline-flex items-center gap-1 text-sm font-semibold transition-all hover:gap-2"
+          style={{ color: '#2563EB', textDecoration: 'none' }}
         >
           View Talk
           <ArrowRight size={14} strokeWidth={2} />

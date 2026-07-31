@@ -51,10 +51,10 @@ export function ContactForm() {
   }
 
   const inputClass = [
-    'mt-2 w-full rounded border border-[var(--gr-tan)] bg-[var(--gr-cream-dark)]',
-    'px-4 py-2.5 text-[var(--gr-brown-mid)] text-sm',
-    'placeholder-[var(--gr-mocha)]',
-    'focus:outline-none focus:ring-2 focus:ring-[var(--gr-green)] focus:border-[var(--gr-green)]',
+    'mt-2 w-full rounded-xl border-2',
+    'px-4 py-3 text-sm',
+    'placeholder-[var(--text-subtle)]',
+    'focus:outline-none focus:ring-2 focus:ring-[#F5C542] focus:border-[#F5C542]',
     'transition-all disabled:opacity-60',
   ].join(' ')
 
@@ -65,31 +65,16 @@ export function ContactForm() {
       transition={{ duration: 0.5 }}
       className="gr-card p-6 md:p-8"
     >
-      {/* Header row */}
-      <div className="mb-6 flex flex-col gap-4 border-b border-[var(--gr-tan)] pb-6 md:flex-row md:items-start md:justify-between">
-        <div>
-          <h3 className="text-xl font-bold text-[var(--gr-brown)]">Open a conversation</h3>
-          <p className="mt-1 text-sm leading-relaxed text-[var(--gr-brown-light)] max-w-md">
-            Best for roles, architecture discussions, leadership opportunities, or complex frontend engagements.
-          </p>
-        </div>
-        <div className="rounded border border-[var(--gr-tan)] bg-[var(--gr-cream-dark)] px-4 py-3 text-sm md:max-w-[15rem] shrink-0">
-          <p className="font-semibold text-[var(--gr-brown)] mb-1">Direct email</p>
-          <a
-            href="mailto:yatheesh.konduru@outlook.com"
-            className="text-[var(--gr-link)] hover:text-[var(--gr-link-hover)] text-xs break-all"
-          >
-            yatheesh.konduru@outlook.com
-          </a>
-        </div>
-      </div>
+      <h3 className="text-xl font-bold mb-5" style={{ color: 'var(--text)' }}>
+        Send a Message
+      </h3>
 
       <form onSubmit={handleSubmit} className="space-y-5">
         {/* Name + Email row */}
         <div className="grid gap-5 md:grid-cols-2">
           <div>
-            <label htmlFor="name" className="block text-sm font-medium text-[var(--gr-brown)]">
-              Name <span className="text-[var(--gr-red)]">*</span>
+            <label htmlFor="name" className="block text-sm font-semibold" style={{ color: 'var(--text)' }}>
+              Name <span style={{ color: '#EF4444' }}>*</span>
             </label>
             <input
               type="text"
@@ -99,13 +84,18 @@ export function ContactForm() {
               value={formData.name}
               onChange={handleChange}
               className={inputClass}
+              style={{
+                backgroundColor: 'var(--surface-inset)',
+                color: 'var(--text)',
+                borderColor: 'var(--border)',
+              }}
               placeholder="Your full name"
               disabled={formState === 'submitting'}
             />
           </div>
           <div>
-            <label htmlFor="email" className="block text-sm font-medium text-[var(--gr-brown)]">
-              Email <span className="text-[var(--gr-red)]">*</span>
+            <label htmlFor="email" className="block text-sm font-semibold" style={{ color: 'var(--text)' }}>
+              Email <span style={{ color: '#EF4444' }}>*</span>
             </label>
             <input
               type="email"
@@ -115,6 +105,11 @@ export function ContactForm() {
               value={formData.email}
               onChange={handleChange}
               className={inputClass}
+              style={{
+                backgroundColor: 'var(--surface-inset)',
+                color: 'var(--text)',
+                borderColor: 'var(--border)',
+              }}
               placeholder="your.email@company.com"
               disabled={formState === 'submitting'}
             />
@@ -123,7 +118,7 @@ export function ContactForm() {
 
         {/* Company */}
         <div>
-          <label htmlFor="company" className="block text-sm font-medium text-[var(--gr-brown)]">
+          <label htmlFor="company" className="block text-sm font-semibold" style={{ color: 'var(--text)' }}>
             Company
           </label>
           <input
@@ -133,6 +128,11 @@ export function ContactForm() {
             value={formData.company}
             onChange={handleChange}
             className={inputClass}
+            style={{
+              backgroundColor: 'var(--surface-inset)',
+              color: 'var(--text)',
+              borderColor: 'var(--border)',
+            }}
             placeholder="Your company name (optional)"
             disabled={formState === 'submitting'}
           />
@@ -140,8 +140,8 @@ export function ContactForm() {
 
         {/* Message */}
         <div>
-          <label htmlFor="message" className="block text-sm font-medium text-[var(--gr-brown)]">
-            Message <span className="text-[var(--gr-red)]">*</span>
+          <label htmlFor="message" className="block text-sm font-semibold" style={{ color: 'var(--text)' }}>
+            Message <span style={{ color: '#EF4444' }}>*</span>
           </label>
           <textarea
             id="message"
@@ -151,6 +151,11 @@ export function ContactForm() {
             onChange={handleChange}
             rows={6}
             className={`${inputClass} resize-vertical`}
+            style={{
+              backgroundColor: 'var(--surface-inset)',
+              color: 'var(--text)',
+              borderColor: 'var(--border)',
+            }}
             placeholder="Tell me about the role, architecture challenge, or opportunity you'd like to discuss..."
             disabled={formState === 'submitting'}
           />
@@ -162,20 +167,35 @@ export function ContactForm() {
             type="submit"
             disabled={formState === 'submitting' || formState === 'success'}
             className={[
-              'w-full px-6 py-3 rounded font-semibold text-sm transition-all duration-200 flex items-center justify-center gap-2',
+              'w-full px-6 py-3.5 rounded-full font-bold text-sm transition-all duration-200 flex items-center justify-center gap-2',
               formState === 'success'
-                ? 'bg-[var(--gr-green)] text-[var(--gr-cream)] cursor-not-allowed'
+                ? 'bg-[#10B981] text-white cursor-not-allowed'
                 : formState === 'error'
-                ? 'bg-[var(--gr-red)] text-white'
-                : 'bg-[var(--gr-green)] text-[var(--gr-cream)] hover:bg-[var(--gr-green-dark)]',
+                ? 'bg-[#EF4444] text-white'
+                : '',
             ].join(' ')}
-            whileHover={formState === 'idle' ? { scale: 1.01 } : {}}
-            whileTap={formState === 'idle' ? { scale: 0.99 } : {}}
+            style={
+              formState === 'idle'
+                ? {
+                    backgroundColor: '#F5C542',
+                    color: '#111827',
+                    boxShadow: '0 4px 12px rgba(245, 197, 66, 0.4)',
+                  }
+                : formState === 'submitting'
+                ? {
+                    backgroundColor: '#F5C542',
+                    color: '#111827',
+                    opacity: 0.7,
+                  }
+                : {}
+            }
+            whileHover={formState === 'idle' ? { scale: 1.02 } : {}}
+            whileTap={formState === 'idle' ? { scale: 0.98 } : {}}
           >
             {formState === 'submitting' && (
               <>
                 <motion.div
-                  className="w-4 h-4 border-2 border-[var(--gr-cream)] border-t-transparent rounded-full"
+                  className="w-4 h-4 border-2 border-[#111827] border-t-transparent rounded-full"
                   animate={{ rotate: 360 }}
                   transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}
                 />
@@ -208,7 +228,8 @@ export function ContactForm() {
           <motion.p
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-sm text-[var(--gr-green)] text-center"
+            className="text-sm text-center font-medium"
+            style={{ color: '#10B981' }}
           >
             Thanks for reaching out! I'll get back to you soon.
           </motion.p>
@@ -217,14 +238,15 @@ export function ContactForm() {
           <motion.p
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-sm text-[var(--gr-red)] text-center"
+            className="text-sm text-center font-medium"
+            style={{ color: '#EF4444' }}
           >
             Something went wrong. Please try emailing me directly or use LinkedIn.
           </motion.p>
         )}
       </form>
 
-      <p className="mt-6 text-xs text-center text-[var(--gr-mocha)]">
+      <p className="mt-6 text-xs text-center" style={{ color: 'var(--text-subtle)' }}>
         Your information will only be used to respond to your inquiry. No spam, ever.
       </p>
     </motion.div>

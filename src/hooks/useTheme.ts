@@ -1,17 +1,18 @@
 import { useState, useEffect, useCallback } from 'react'
 
-export type Theme = 'kindle' | 'kindle-dark'
+export type Theme = 'light' | 'dark'
 
 const STORAGE_KEY = 'yk0-theme'
 
 const FAVICON_COLOR: Record<Theme, string> = {
-  kindle: '#1a1a1a',
-  'kindle-dark': '#111111',
+  light: '#F5C542',
+  dark: '#0f172a',
 }
 
 function buildFaviconHref(theme: Theme): string {
   const fill = FAVICON_COLOR[theme]
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="${fill}"/><text x="16" y="22" text-anchor="middle" font-family="Lora,Roboto,serif" font-size="16" font-weight="700" fill="#ffffff" letter-spacing="-0.5">YK</text></svg>`
+  const textColor = theme === 'dark' ? '#F5C542' : '#111827'
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="10" fill="${fill}"/><text x="16" y="22" text-anchor="middle" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="${textColor}" letter-spacing="-0.5">YK</text></svg>`
   return `data:image/svg+xml,${encodeURIComponent(svg)}`
 }
 
@@ -29,9 +30,9 @@ function applyTheme(theme: Theme) {
 
 function getSystemTheme(): Theme {
   if (typeof window !== 'undefined' && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-    return 'kindle-dark'
+    return 'dark'
   }
-  return 'kindle'
+  return 'light'
 }
 
 export interface RippleOrigin {
@@ -43,7 +44,7 @@ export function useTheme(): [Theme, (origin?: RippleOrigin) => void] {
   const [theme, setTheme] = useState<Theme>(() => {
     try {
       const stored = localStorage.getItem(STORAGE_KEY) as Theme | null
-      return stored === 'kindle' || stored === 'kindle-dark' ? stored : getSystemTheme()
+      return stored === 'light' || stored === 'dark' ? stored : getSystemTheme()
     } catch {
       return getSystemTheme()
     }
@@ -59,7 +60,7 @@ export function useTheme(): [Theme, (origin?: RippleOrigin) => void] {
   }, [theme])
 
   const toggle = useCallback((origin?: RippleOrigin) => {
-    const next: Theme = theme === 'kindle' ? 'kindle-dark' : 'kindle'
+    const next: Theme = theme === 'light' ? 'dark' : 'light'
 
     // Set CSS custom properties for the ripple origin
     const x = origin ? `${origin.x}px` : '50%'

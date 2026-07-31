@@ -7,66 +7,94 @@ import {
   Shield,
   Sparkles
 } from 'lucide-react'
-import { PageBreadcrumb } from '../ui/PageBreadcrumb.tsx'
 
 const expertise = [
   {
     icon: Layers,
     title: 'UI Architecture & System Design',
-    description: 'React, Electron, Micro-frontends, and modular UI architectures that scale with your organization'
+    description: 'React, Electron, Micro-frontends, and modular UI architectures that scale with your organization',
+    color: '#F5C542',
+    bgColor: '#FEF3C7',
+    borderColor: '#F5C542',
   },
   {
     icon: Cloud,
     title: 'Offline-first & Hybrid Applications',
-    description: 'Building resilient desktop and web applications that work seamlessly offline and in disconnected environments'
+    description: 'Building resilient desktop and web applications that work seamlessly offline and in disconnected environments',
+    color: '#2563EB',
+    bgColor: '#DBEAFE',
+    borderColor: '#2563EB',
   },
   {
     icon: Palette,
     title: 'Design Systems & Component Governance',
-    description: 'Establishing scalable design systems with strong governance models and reusable component libraries'
+    description: 'Establishing scalable design systems with strong governance models and reusable component libraries',
+    color: '#EC4899',
+    bgColor: '#FCE7F3',
+    borderColor: '#EC4899',
   },
   {
     icon: TrendingUp,
     title: 'Frontend Performance at Scale',
-    description: 'Optimizing large-scale data visualization, handling high data volumes, and maintaining performance budgets'
+    description: 'Optimizing large-scale data visualization, handling high data volumes, and maintaining performance budgets',
+    color: '#10B981',
+    bgColor: '#D1FAE5',
+    borderColor: '#10B981',
   },
   {
     icon: Shield,
     title: 'Enterprise UX & Accessibility',
-    description: 'Long-running app stability, strict security requirements, and enterprise-grade user experiences'
+    description: 'Long-running app stability, strict security requirements, and enterprise-grade user experiences',
+    color: '#8B5CF6',
+    bgColor: '#EDE9FE',
+    borderColor: '#8B5CF6',
   },
   {
     icon: Sparkles,
     title: 'GenAI-assisted Engineering',
-    description: 'Exploring AI-powered tools for design-to-code workflows and developer productivity improvements'
+    description: 'Exploring AI-powered tools for design-to-code workflows and developer productivity improvements',
+    color: '#F97316',
+    bgColor: '#FFEDD5',
+    borderColor: '#F97316',
   }
 ]
 
 export function Expertise() {
   return (
     <section aria-labelledby="expertise-heading">
-      {/* Page header breadcrumb band */}
-      <PageBreadcrumb crumbs={[{ label: 'Expertise' }]} />
-
-      <div className="gr-container py-12 md:py-16">
-        <h1
-          id="expertise-heading"
-          className="mb-2 text-3xl md:text-4xl font-bold"
-          style={{ fontFamily: 'Georgia, serif', color: 'var(--gr-brown)' }}
+      <div className="gr-container" style={{ paddingTop: '80px', paddingBottom: '80px' }}>
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
         >
-          Core Expertise
-        </h1>
-        <p className="mb-10 text-sm leading-relaxed" style={{ color: 'var(--gr-brown-mid)', maxWidth: '60ch' }}>
-          Focused on frontend architecture where reliability, scale, usability, and long-term
-          maintainability matter just as much as shipping speed.
-        </p>
+          <div
+            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-4"
+            style={{ backgroundColor: '#FEF3C7', color: '#92400e', border: '1px solid #F5C542' }}
+          >
+            <Sparkles size={13} />
+            Expertise
+          </div>
+
+          <h1
+            id="expertise-heading"
+            className="mb-3 text-3xl md:text-4xl lg:text-5xl font-extrabold"
+            style={{ color: 'var(--text)' }}
+          >
+            Core Expertise
+          </h1>
+          <p className="mb-12 text-base leading-relaxed" style={{ color: 'var(--text-muted)', maxWidth: '60ch' }}>
+            Focused on frontend architecture where reliability, scale, usability, and long-term
+            maintainability matter just as much as shipping speed.
+          </p>
+        </motion.div>
 
         {/* Capability cards */}
         <motion.ul
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.4 }}
-          className="grid gap-5 md:grid-cols-2 xl:grid-cols-3 mb-10"
+          className="grid gap-5 md:grid-cols-2 xl:grid-cols-3 mb-12"
           role="list"
         >
           {expertise.map((item, index) => {
@@ -74,18 +102,22 @@ export function Expertise() {
             return (
               <motion.li
                 key={item.title}
-                initial={{ opacity: 0, y: 16 }}
+                initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.35, delay: index * 0.06 }}
-                className="gr-card p-6 flex flex-col gap-3 hover:shadow-md transition-shadow"
+                transition={{ duration: 0.4, delay: index * 0.08 }}
+                className="gr-card p-6 flex flex-col gap-4 hover:shadow-lg transition-all"
+                style={{ borderTop: `3px solid ${item.borderColor}` }}
               >
-                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[var(--gr-green)] text-white">
-                  <Icon size={20} aria-hidden="true" />
+                <div
+                  className="flex h-12 w-12 items-center justify-center rounded-xl"
+                  style={{ backgroundColor: item.bgColor }}
+                >
+                  <Icon size={22} style={{ color: item.color }} aria-hidden="true" />
                 </div>
-                <h3 className="text-base font-semibold text-[var(--gr-brown)] leading-snug">
+                <h3 className="text-base font-bold" style={{ color: 'var(--text)' }}>
                   {item.title}
                 </h3>
-                <p className="text-sm leading-relaxed text-[var(--gr-brown-light)]">
+                <p className="text-sm leading-relaxed" style={{ color: 'var(--text-muted)' }}>
                   {item.description}
                 </p>
               </motion.li>
@@ -95,29 +127,33 @@ export function Expertise() {
 
         {/* Approach section */}
         <motion.div
-          initial={{ opacity: 0, y: 12 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.35 }}
-          className="gr-card p-8 border-l-4 border-[var(--gr-amber)]"
+          transition={{ duration: 0.5, delay: 0.4 }}
+          className="gr-card p-8 md:p-10"
+          style={{ borderLeft: '4px solid #F5C542' }}
         >
-          <p className="text-xs font-semibold uppercase tracking-widest text-[var(--gr-mocha)] mb-2">
+          <div
+            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-3"
+            style={{ backgroundColor: '#FEF3C7', color: '#92400e', border: '1px solid #F5C542' }}
+          >
             Operating Style
-          </p>
-          <h2 className="text-2xl font-bold text-[var(--gr-brown)] mb-5">
+          </div>
+          <h2 className="text-2xl md:text-3xl font-extrabold mb-6" style={{ color: 'var(--text)' }}>
             My Approach
           </h2>
-          <div className="space-y-4 text-sm md:text-base leading-relaxed text-[var(--gr-brown-light)]">
+          <div className="space-y-4 text-base leading-relaxed" style={{ color: 'var(--text-body)' }}>
             <p>
-              I lead frontend architecture decisions <strong className="text-[var(--gr-brown)]">end-to-end</strong>:
+              I lead frontend architecture decisions <strong style={{ color: 'var(--text)' }}>end-to-end</strong>:
               from requirements discovery with stakeholders and users, to high-level architectural design,
               to hands-on implementation, testing, and CI/CD automation.
             </p>
             <p>
               I regularly collaborate with product, UX, backend, and platform teams to ensure frontend
-              systems are <strong className="text-[var(--gr-brown)]">robust, maintainable, and future-ready</strong>.
+              systems are <strong style={{ color: 'var(--text)' }}>robust, maintainable, and future-ready</strong>.
             </p>
             <p>
-              Beyond technical execution, I enjoy <strong className="text-[var(--gr-brown)]">mentoring teams</strong> and
+              Beyond technical execution, I enjoy <strong style={{ color: 'var(--text)' }}>mentoring teams</strong> and
               fostering a culture where frontend architecture and system thinking are first-class concerns.
             </p>
           </div>

@@ -11,13 +11,7 @@ interface PageBreadcrumbProps {
 }
 
 /**
- * Renders the Kindle-style tan header band with a breadcrumb trail.
- *
- * Usage:
- *   <PageBreadcrumb crumbs={[{ label: 'About' }]} />
- *   <PageBreadcrumb crumbs={[{ label: 'Blog', to: '/blog' }, { label: 'Post Title' }]} />
- *
- * The Home link is always prepended automatically.
+ * Clean breadcrumb navigation with modern styling.
  */
 export function PageBreadcrumb({ crumbs }: PageBreadcrumbProps) {
   const rippleNavigate = useRippleNavigate()
@@ -31,20 +25,20 @@ export function PageBreadcrumb({ crumbs }: PageBreadcrumbProps) {
   return (
     <nav
       aria-label="Breadcrumb"
-      style={{ backgroundColor: 'var(--gr-cream-dark)', borderBottom: '1px solid var(--gr-tan)' }}
+      style={{ borderBottom: '1px solid var(--border)' }}
     >
-      <div className="gr-container py-2.5">
+      <div className="gr-container py-3">
         <ol className="flex items-center gap-1.5 flex-wrap" style={{ listStyle: 'none', margin: 0, padding: 0 }}>
           {/* Home */}
           <li className="flex items-center gap-1">
             <a
               href="/"
               onClick={(e) => handleClick(e, '/')}
-              className="flex items-center gap-1 text-xs transition-colors hover:underline"
-              style={{ color: 'var(--gr-link)', textDecoration: 'none', cursor: 'pointer' }}
+              className="flex items-center gap-1 text-xs font-medium transition-colors hover:underline rounded-lg px-2 py-1"
+              style={{ color: 'var(--link)', textDecoration: 'none', cursor: 'pointer' }}
               aria-label="Home"
             >
-              <Home size={11} strokeWidth={2} />
+              <Home size={12} strokeWidth={2} />
               <span>Home</span>
             </a>
           </li>
@@ -54,15 +48,15 @@ export function PageBreadcrumb({ crumbs }: PageBreadcrumbProps) {
             return (
               <li key={crumb.label} className="flex items-center gap-1">
                 <ChevronRight
-                  size={11}
+                  size={12}
                   strokeWidth={2}
-                  style={{ color: 'var(--gr-mocha)', flexShrink: 0 }}
+                  style={{ color: 'var(--text-subtle)', flexShrink: 0 }}
                   aria-hidden="true"
                 />
                 {isLast || !crumb.to ? (
                   <span
-                    className="text-xs font-medium truncate"
-                    style={{ color: 'var(--gr-brown-mid)', maxWidth: '40ch' }}
+                    className="text-xs font-medium truncate px-2 py-1 rounded-lg"
+                    style={{ color: 'var(--text-muted)', maxWidth: '40ch' }}
                     aria-current={isLast ? 'page' : undefined}
                   >
                     {crumb.label}
@@ -71,8 +65,8 @@ export function PageBreadcrumb({ crumbs }: PageBreadcrumbProps) {
                   <a
                     href={crumb.to}
                     onClick={(e) => handleClick(e, crumb.to!)}
-                    className="text-xs transition-colors hover:underline"
-                    style={{ color: 'var(--gr-link)', textDecoration: 'none', cursor: 'pointer' }}
+                    className="text-xs font-medium transition-colors hover:underline rounded-lg px-2 py-1"
+                    style={{ color: 'var(--link)', textDecoration: 'none', cursor: 'pointer' }}
                   >
                     {crumb.label}
                   </a>

@@ -11,13 +11,13 @@ export function TalkCard({ talk }: TalkCardProps) {
   return (
     <article
       className="mb-12 pb-12"
-      style={{ borderBottom: '1px solid var(--gr-tan)' }}
+      style={{ borderBottom: '2px solid var(--border)' }}
     >
       <TalkHeader talk={talk} />
 
       <p
-        className="mb-6 text-sm leading-relaxed max-w-2xl"
-        style={{ color: 'var(--gr-brown-mid)' }}
+        className="mb-6 text-base leading-relaxed max-w-2xl"
+        style={{ color: 'var(--text-body)' }}
       >
         {talk.description}
       </p>

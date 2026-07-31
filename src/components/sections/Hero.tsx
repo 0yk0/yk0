@@ -1,15 +1,14 @@
 import { motion } from 'framer-motion'
-import { Linkedin, Mail, MapPin, CheckCircle } from 'lucide-react'
+import { Linkedin, Mail, Github, MapPin, CheckCircle, ArrowRight } from 'lucide-react'
 import profilePhoto from '../../assets/yatheesh_profile_photo.jpeg'
-import { PageBreadcrumb } from '../ui/PageBreadcrumb.tsx'
 import { useRippleNavigate } from '../../hooks/useRippleNavigate.ts'
 import { track } from '../../lib/analytics.ts'
 
 const highlights = [
-  '15 years architecting enterprise-grade frontend systems',
-  'React + Electron hybrid desktop applications for field engineers',
-  'Micro-frontend architecture, design systems, offline-first patterns',
-  'Performance engineering, data visualization, GenAI-assisted tooling',
+  { text: 'Scaled React platforms to 10K+ concurrent users in enterprise environments', color: '#F5C542' },
+  { text: 'Built React + Electron hybrid apps field engineers rely on daily — offline-first, always-on', color: '#2563EB' },
+  { text: 'Cut build times 60% with micro-frontend migration across 6 teams', color: '#10B981' },
+  { text: 'Shipped design systems with 100+ components and WCAG 2.1 AA compliance', color: '#EC4899' },
 ]
 
 export function Hero() {
@@ -24,153 +23,209 @@ export function Hero() {
 
   return (
     <section aria-label="About Yatheesh Konduru">
-      {/* Page header breadcrumb band */}
-      <PageBreadcrumb crumbs={[{ label: 'About' }]} />
-
-      <div className="gr-container py-12 md:py-16">
+      <div className="gr-container" style={{ paddingTop: '80px', paddingBottom: '80px' }}>
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
+          transition={{ duration: 0.6 }}
         >
-          {/* Two-column layout: photo + info */}
-          <div className="flex flex-col gap-8 md:flex-row md:gap-12 md:items-start p-2">
+          {/* Hero layout */}
+          <div className="flex flex-col gap-10 md:flex-row md:gap-16 md:items-start">
             {/* Left column — photo + quick links */}
-            <div className="flex-shrink-0 flex flex-col items-center md:items-start gap-4 md:w-52">
-              <img
-                src={profilePhoto}
-                alt="Yatheesh Konduru"
-                className="w-40 h-40 md:w-48 md:h-48 object-cover"
-                style={{ border: '3px solid var(--gr-tan)', borderRadius: 6 }}
-              />
-
-              {/* Availability badge */}
-              <div
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-medium w-full justify-center"
-                style={{
-                  backgroundColor: 'var(--gr-cream-dark)',
-                  border: '1px solid var(--gr-tan)',
-                  color: 'var(--gr-green-dark)',
-                }}
-              >
-                <CheckCircle size={13} />
-                Available for new roles
+            <div className="flex-shrink-0 flex flex-col items-center gap-5">
+              {/* Profile photo with gradient ring */}
+              <div className="relative">
+                <div
+                  className="absolute -inset-3 rounded-full"
+                  style={{ backgroundColor: '#F5C542' }}
+                />
+                {/* Inner white border for clean separation */}
+                <div
+                  className="absolute -inset-1 rounded-full"
+                  style={{ backgroundColor: 'var(--bg)' }}
+                />
+                <img
+                  src={profilePhoto}
+                  alt="Yatheesh Konduru"
+                  className="relative w-44 h-44 md:w-56 md:h-56 object-cover rounded-full"
+                  style={{ border: '4px solid var(--bg)' }}
+                />
               </div>
 
+
               {/* Social links */}
-              <div className="flex flex-col gap-2 w-full">
+              <div className="flex flex-col gap-3 w-full max-w-[220px]">
                 <a
                   href="https://www.linkedin.com/in/yatheeshkonduru/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="gr-btn gr-btn-primary text-xs w-full"
+                  className="gr-btn gr-btn-blue text-sm w-full justify-center"
                   style={{ textDecoration: 'none' }}
                 >
-                  <Linkedin size={13} />
+                  <Linkedin size={16} />
                   LinkedIn
                 </a>
                 <a
                   href="mailto:yatheesh.konduru@outlook.com"
-                  className="gr-btn gr-btn-secondary text-xs w-full"
+                  className="gr-btn gr-btn-secondary text-sm w-full justify-center"
                   style={{ textDecoration: 'none' }}
                 >
-                  <Mail size={13} />
+                  <Mail size={16} />
                   Email
+                </a>
+                <a
+                  href="https://github.com/0yk0"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="gr-btn gr-btn-secondary text-sm w-full justify-center"
+                  style={{ textDecoration: 'none' }}
+                >
+                  <Github size={16} />
+                  GitHub
                 </a>
               </div>
             </div>
 
             {/* Right column — bio */}
             <div className="flex-1 min-w-0">
+              {/* Badge */}
+              <div
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-4"
+                style={{ backgroundColor: '#FEF3C7', color: '#92400e', border: '1px solid #F5C542' }}
+              >
+                <CheckCircle size={13} />
+                Open to Opportunities / Work
+              </div>
+
               <h1
-                className="mb-1 text-3xl md:text-4xl font-bold"
-                style={{ color: 'var(--gr-brown)', fontFamily: 'Georgia, serif' }}
+                className="mb-2 text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight"
+                style={{ color: 'var(--text)' }}
               >
                 Yatheesh Konduru
               </h1>
+
               <p
-                className="mb-1 text-base font-medium"
-                style={{ color: 'var(--gr-green)' }}
+                className="mb-2 text-lg md:text-xl font-semibold"
+                style={{ color: 'var(--text-muted)' }}
               >
                 UI Architect / Principal Frontend Engineer
               </p>
+
               <p
-                className="mb-5 text-sm flex items-center gap-1"
-                style={{ color: 'var(--gr-mocha)' }}
+                className="mb-6 text-sm flex items-center gap-1.5"
+                style={{ color: 'var(--text-subtle)' }}
               >
-                <MapPin size={13} />
+                <MapPin size={14} />
                 Bangalore, India
               </p>
 
+              {/* Bio card */}
               <div
-                className="mb-6 p-5 rounded"
-                style={{ backgroundColor: 'var(--gr-cream-dark)', border: '1px solid var(--gr-tan)' }}
+                className="mb-8 p-6 rounded-2xl"
+                style={{
+                  backgroundColor: 'var(--surface)',
+                  border: '2px solid var(--border)',
+                  boxShadow: 'var(--shadow-sm)',
+                }}
               >
-                <p className="text-sm leading-relaxed" style={{ color: 'var(--gr-brown-mid)' }}>
-                  I design and architect{' '}
-                  <strong style={{ color: 'var(--gr-brown)' }}>enterprise-grade frontend systems</strong>{' '}
-                  that operate under real-world constraints — offline environments, large data
-                  volumes, long-running sessions, and strict security requirements.
+                <p className="text-base leading-relaxed" style={{ color: 'var(--text-body)' }}>
+                  I architect <strong style={{ color: 'var(--text)' }}>frontend systems that don't break</strong> —
+                  apps that run offline for weeks, handle massive datasets, and serve thousands of
+                  concurrent users without a hiccup.
                 </p>
-                <p className="mt-3 text-sm leading-relaxed" style={{ color: 'var(--gr-brown-mid)' }}>
-                  Over <strong style={{ color: 'var(--gr-brown)' }}>15 years</strong>, I've built complex
-                  React-based platforms including{' '}
-                  <strong style={{ color: 'var(--gr-brown)' }}>hybrid desktop applications</strong> (React +
-                  Electron) used by field engineers and enterprise teams worldwide.
+                <p className="mt-3 text-base leading-relaxed" style={{ color: 'var(--text-body)' }}>
+                  <strong style={{ color: 'var(--text)' }}>15 years</strong> building React platforms for
+                  enterprises that can't afford downtime: field operations, real-time dashboards, and
+                  hybrid desktop apps used by teams worldwide.
                 </p>
               </div>
 
               {/* Highlights list */}
               <h2
-                className="mb-3 text-sm font-semibold uppercase tracking-wider"
-                style={{ color: 'var(--gr-mocha)' }}
+                className="mb-4 text-xs font-bold uppercase tracking-widest"
+                style={{ color: 'var(--text-subtle)' }}
               >
                 What I bring
               </h2>
-              <ul className="space-y-2 mb-7">
+              <ul className="space-y-3 mb-8">
                 {highlights.map((item) => (
-                  <li key={item} className="flex items-start gap-2 text-sm" style={{ color: 'var(--gr-brown-mid)' }}>
-                    <span style={{ color: 'var(--gr-green)', marginTop: 2, flexShrink: 0 }}>▸</span>
-                    {item}
+                  <li key={item.text} className="flex items-start gap-3 text-sm" style={{ color: 'var(--text-body)' }}>
+                    <span
+                      className="mt-1.5 h-2.5 w-2.5 rounded-full flex-shrink-0"
+                      style={{ backgroundColor: item.color }}
+                    />
+                    {item.text}
                   </li>
                 ))}
               </ul>
 
               {/* CTA strip */}
               <div className="flex flex-wrap gap-3">
-                <a href="/projects" onClick={(e) => handleRippleClick(e, '/projects')} className="gr-btn gr-btn-primary text-xs" style={{ textDecoration: 'none' }}>
+                <a href="/projects" onClick={(e) => handleRippleClick(e, '/projects')} className="gr-btn gr-btn-primary text-sm" style={{ textDecoration: 'none' }}>
                   View Projects
+                  <ArrowRight size={16} />
                 </a>
-                <a href="/expertise" onClick={(e) => handleRippleClick(e, '/expertise')} className="gr-btn gr-btn-secondary text-xs" style={{ textDecoration: 'none' }}>
+                <a href="/expertise" onClick={(e) => handleRippleClick(e, '/expertise')} className="gr-btn gr-btn-secondary text-sm" style={{ textDecoration: 'none' }}>
                   My Expertise
                 </a>
-                <a href="/blog" onClick={(e) => handleRippleClick(e, '/blog')} className="gr-btn gr-btn-secondary text-xs" style={{ textDecoration: 'none' }}>
+                <a href="/blog" onClick={(e) => handleRippleClick(e, '/blog')} className="gr-btn gr-btn-ghost text-sm" style={{ textDecoration: 'none' }}>
                   Read the Blog
                 </a>
               </div>
             </div>
           </div>
 
-          {/* What I'm looking for */}
+          {/* What I'm Looking For */}
           <div
-            className="mt-12 p-6 rounded"
-            style={{ backgroundColor: 'var(--gr-cream-dark)', border: '1px solid var(--gr-tan)' }}
+            className="mt-14 p-8 rounded-2xl"
+            style={{
+              background: 'linear-gradient(135deg, #FEF3C7 0%, #ffffff 100%)',
+              border: '2px solid #F5C542',
+            }}
           >
-            <h2
-              className="mb-2 text-base font-bold"
-              style={{ color: 'var(--gr-brown)', fontFamily: 'Georgia, serif' }}
-            >
-              What I'm Looking For
-            </h2>
-            <p className="text-sm leading-relaxed" style={{ color: 'var(--gr-brown-mid)' }}>
-              <strong style={{ color: 'var(--gr-brown)' }}>UI Architect / Principal Frontend Engineer</strong> roles
-              where frontend architecture, scale, and system thinking are first-class concerns. I thrive in
-              environments tackling complex problems that demand thoughtful architectural decisions — hybrid,
-              remote, or on-site.
-            </p>
+            <div className="flex flex-col md:flex-row md:items-start md:gap-8">
+              <div className="flex-1">
+                <h2
+                  className="mb-3 text-xl font-bold"
+                  style={{ color: '#92400e' }}
+                >
+                  What I'm Looking For
+                </h2>
+                <p className="text-base leading-relaxed" style={{ color: '#78350f' }}>
+                  <strong>UI Architect / Principal Frontend Engineer</strong> roles
+                  where frontend architecture directly impacts product quality — not just styling pixels.
+                  I want teams that care about offline resilience, performance budgets, and building
+                  systems that scale with the organization.
+                </p>
+              </div>
+              <div className="mt-4 md:mt-0 flex-shrink-0">
+                <a
+                  href="/resume"
+                  onClick={(e) => handleRippleClick(e, '/resume')}
+                  className="gr-btn text-sm font-bold"
+                  style={{
+                    textDecoration: 'none',
+                    backgroundColor: '#111827',
+                    color: '#ffffff',
+                    border: '2px solid #111827',
+                  }}
+                >
+                  View Resume
+                  <ArrowRight size={16} />
+                </a>
+              </div>
+            </div>
           </div>
         </motion.div>
       </div>
+
+      {/* Pulse animation */}
+      <style>{`
+        @keyframes pulse {
+          0%, 100% { opacity: 1; }
+          50% { opacity: 0.5; }
+        }
+      `}</style>
     </section>
   )
 }

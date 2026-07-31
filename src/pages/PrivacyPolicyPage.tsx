@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion'
 import { SEO } from '../components/seo/SEO.tsx'
-import { PageBreadcrumb } from '../components/ui/PageBreadcrumb.tsx'
+import { Shield } from 'lucide-react'
 
 export function PrivacyPolicyPage() {
   const lastUpdated = 'April 12, 2026'
@@ -13,22 +13,28 @@ export function PrivacyPolicyPage() {
         url="/privacy"
       />
 
-      <PageBreadcrumb crumbs={[{ label: 'Privacy Policy' }]} />
-
-      <div className="gr-container py-10 md:py-14">
+      <div className="gr-container" style={{ paddingTop: '80px', paddingBottom: '80px' }}>
         <motion.article
           className="max-w-2xl"
-          initial={{ opacity: 0, y: 12 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.35, ease: 'easeOut' }}
+          transition={{ duration: 0.5 }}
         >
+          <div
+            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-4"
+            style={{ backgroundColor: '#EDE9FE', color: '#5b21b6', border: '1px solid #8B5CF6' }}
+          >
+            <Shield size={13} />
+            Legal
+          </div>
+
           <h1
-            className="mb-2 text-3xl font-bold leading-tight"
-            style={{ fontFamily: 'Georgia, serif', color: 'var(--gr-brown)' }}
+            className="mb-2 text-3xl md:text-4xl font-extrabold leading-tight"
+            style={{ color: 'var(--text)' }}
           >
             Privacy Policy
           </h1>
-          <p className="mb-10 text-xs" style={{ color: 'var(--gr-mocha)' }}>
+          <p className="mb-10 text-sm" style={{ color: 'var(--text-subtle)' }}>
             Last updated: {lastUpdated}
           </p>
 
@@ -52,13 +58,13 @@ export function PrivacyPolicyPage() {
                 href="https://clarity.microsoft.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                style={{ color: 'var(--gr-link)' }}
+                style={{ color: 'var(--link)' }}
               >
                 Microsoft Clarity
               </a>
               , a behavioural analytics tool provided by Microsoft Corporation. Clarity captures:
             </p>
-            <ul className="mt-3 ml-4 space-y-1.5 list-disc" style={{ color: 'var(--gr-brown-mid)' }}>
+            <ul className="mt-3 ml-4 space-y-1.5 list-disc" style={{ color: 'var(--text-body)' }}>
               <li>Anonymised session replays (mouse movement, clicks, scrolls)</li>
               <li>Heatmaps aggregated across all visitors</li>
               <li>Page views, referrer information, and general device/browser type</li>
@@ -76,7 +82,7 @@ export function PrivacyPolicyPage() {
                 href="https://privacy.microsoft.com/privacystatement"
                 target="_blank"
                 rel="noopener noreferrer"
-                style={{ color: 'var(--gr-link)' }}
+                style={{ color: 'var(--link)' }}
               >
                 privacy.microsoft.com
               </a>
@@ -104,7 +110,7 @@ export function PrivacyPolicyPage() {
                 href="https://formspree.io"
                 target="_blank"
                 rel="noopener noreferrer"
-                style={{ color: 'var(--gr-link)' }}
+                style={{ color: 'var(--link)' }}
               >
                 Formspree
               </a>
@@ -114,7 +120,7 @@ export function PrivacyPolicyPage() {
                 href="https://formspree.io/legal/privacy-policy/"
                 target="_blank"
                 rel="noopener noreferrer"
-                style={{ color: 'var(--gr-link)' }}
+                style={{ color: 'var(--link)' }}
               >
                 privacy policy
               </a>
@@ -132,7 +138,7 @@ export function PrivacyPolicyPage() {
               directly or reach me at{' '}
               <a
                 href="mailto:yatheesh.konduru@outlook.com"
-                style={{ color: 'var(--gr-link)' }}
+                style={{ color: 'var(--link)' }}
               >
                 yatheesh.konduru@outlook.com
               </a>
@@ -161,17 +167,17 @@ function Section({ title, children }: SectionProps) {
   return (
     <section className="mb-10">
       <h2
-        className="mb-3 text-xs font-semibold uppercase tracking-widest"
-        style={{ color: 'var(--gr-mocha)' }}
+        className="mb-3 text-xs font-bold uppercase tracking-widest"
+        style={{ color: 'var(--text-subtle)' }}
       >
         {title}
       </h2>
       <div
         className="text-sm leading-relaxed"
         style={{
-          borderTop: '1px solid var(--gr-tan)',
+          borderTop: '2px solid var(--border)',
           paddingTop: '1rem',
-          color: 'var(--gr-brown-mid)',
+          color: 'var(--text-body)',
         }}
       >
         {children}

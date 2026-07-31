@@ -223,10 +223,8 @@ MIT License - feel free to use this as a template for your own portfolio!
 ## 🤝 Contact
 
 - LinkedIn: [yatheeshkonduru](https://www.linkedin.com/in/yatheeshkonduru/)
-- GitHub: [yatheeshkonduru](https://github.com/yatheeshkonduru)
+- GitHub: [0yk0](https://github.com/0yk0)
 - Portfolio: [yk0.in](https://yk0.in)
 
 ---
-
-Built with ❤️ using React + TypeScript + Vite
 

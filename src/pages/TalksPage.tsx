@@ -2,7 +2,6 @@ import { motion } from 'framer-motion'
 import { useEffect } from 'react'
 import { Mic } from 'lucide-react'
 import { SEO } from '../components/seo/SEO.tsx'
-import { PageBreadcrumb } from '../components/ui/PageBreadcrumb.tsx'
 import { TalkPreviewCard } from '../components/talks/TalkPreviewCard.tsx'
 import { getAllTalks } from '../lib/talksData.ts'
 import { track } from '../lib/analytics.ts'
@@ -21,31 +20,32 @@ export function TalksPage() {
         description="Conference talks and meetup presentations by Yatheesh Konduru on React, AI-ready web apps, frontend architecture, and engineering craft."
       />
 
-      <PageBreadcrumb crumbs={[{ label: 'Talks' }]} />
-
-      <div className="gr-container py-12 md:py-16">
+      <div className="gr-container" style={{ paddingTop: '80px', paddingBottom: '80px' }}>
         <motion.div
-          initial={{ opacity: 0, y: 12 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4 }}
+          transition={{ duration: 0.5 }}
         >
-          {/* Page heading */}
-          <div className="flex items-center gap-3 mb-2">
-            <Mic size={28} strokeWidth={1.5} style={{ color: 'var(--gr-green)' }} />
-            <h1
-              className="text-3xl md:text-4xl font-bold"
-              style={{ fontFamily: 'Georgia, serif', color: 'var(--gr-brown)' }}
-            >
-              Talks &amp; Presentations
-            </h1>
+          <div
+            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-4"
+            style={{ backgroundColor: '#EDE9FE', color: '#5b21b6', border: '1px solid #8B5CF6' }}
+          >
+            <Mic size={13} />
+            Talks
           </div>
-          <p className="mb-10 text-sm" style={{ color: 'var(--gr-mocha)' }}>
+
+          <h1
+            className="mb-3 text-3xl md:text-4xl lg:text-5xl font-extrabold"
+            style={{ color: 'var(--text)' }}
+          >
+            Talks &amp; Presentations
+          </h1>
+          <p className="mb-12 text-base" style={{ color: 'var(--text-muted)' }}>
             {allTalks.length} talk{allTalks.length !== 1 ? 's' : ''} at meetups and conferences
           </p>
 
-          {/* Talk grid */}
           {allTalks.length === 0 ? (
-            <p style={{ color: 'var(--gr-mocha)' }}>No talks yet. Check back soon.</p>
+            <p style={{ color: 'var(--text-muted)' }}>No talks yet. Check back soon.</p>
           ) : (
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {allTalks.map((talk) => (
