@@ -5,6 +5,24 @@ import type { Project } from '../../types/blog'
 const projects: Project[] = [
   {
     id: '0',
+    name: 'One Man Shop',
+    summary: 'Free, open-source offline POS for small shops. Go + React desktop app (Wails v3) with UPI QR payments, customer display, product management, sales reports, and auto backups.',
+    role: 'Full-Stack Developer / Open Source',
+    context: 'Built for a friend\'s small shop and made open source for everyone. A complete point-of-sale solution that works entirely offline with no server, no cloud, and no subscription.',
+    challenge: 'Create a reliable offline-first POS system that handles UPI payments, supports dual-screen customer display, and provides business insights through sales reports — all without requiring internet connectivity.',
+    architecture: 'Desktop app using Wails v3 (Go backend + React frontend). Embedded PocketBase (SQLite) for data persistence. WebSocket-based customer display on second screen. Nightly backup scheduler to user-chosen folders.',
+    impact: [
+      'Free and open-source alternative to subscription-based POS systems',
+      'Works completely offline — no internet required for core functionality',
+      'Supports UPI payments via QR codes for Indian market',
+      'Dual-screen capability for customer-facing displays',
+      '181 tests across frontend and backend for reliability',
+    ],
+    tech: ['Go', 'React', 'Wails v3', 'PocketBase', 'Tailwind CSS', 'DaisyUI', 'TypeScript'],
+    link: 'https://one-man-shop.vercel.app',
+  },
+  {
+    id: '1',
     name: 'AI EYE Inspector',
     summary: 'Built a browser extension that makes AI crawler visibility and accessibility signals inspectable in a few seconds.',
     role: 'Founder / Frontend Architect',
@@ -20,7 +38,7 @@ const projects: Project[] = [
     link: 'https://aieye.yk0.in/',
   },
   {
-    id: '1',
+    id: '2',
     name: 'Enterprise Hybrid Desktop Application',
     summary: 'Architected a React + Electron platform for field engineers operating in disconnected and security-constrained environments.',
     role: 'UI Architect / Principal Frontend Engineer',
@@ -35,7 +53,7 @@ const projects: Project[] = [
     tech: ['React', 'Electron', 'TypeScript', 'IndexedDB', 'Redux'],
   },
   {
-    id: '2',
+    id: '3',
     name: 'Micro-frontend Architecture Migration',
     summary: 'Led the breakup of a large React monolith into a modular micro-frontend platform with clearer ownership boundaries.',
     role: 'Frontend Architecture Lead',
@@ -50,7 +68,7 @@ const projects: Project[] = [
     tech: ['Module Federation', 'React', 'Webpack', 'Nx', 'TypeScript'],
   },
   {
-    id: '3',
+    id: '4',
     name: 'Enterprise Design System',
     summary: 'Established a governed design system for multi-team product development with strong accessibility and delivery standards.',
     role: 'Design System Architect',
@@ -65,7 +83,7 @@ const projects: Project[] = [
     tech: ['React', 'Storybook', 'TypeScript', 'Tailwind CSS', 'Chromatic'],
   },
   {
-    id: '4',
+    id: '5',
     name: 'Real-time Data Visualization Platform',
     summary: 'Built a high-performance visualization experience for large datasets and near-real-time analysis workflows.',
     role: 'Principal Frontend Engineer',
@@ -80,7 +98,7 @@ const projects: Project[] = [
     tech: ['React', 'D3.js', 'Canvas API', 'Web Workers', 'WebSocket'],
   },
   {
-    id: '5',
+    id: '6',
     name: 'GenAI Design-to-Code Tool',
     summary: 'Developed an internal accelerator that turned design inputs into production-aligned React code faster.',
     role: 'Frontend Innovation Lead',
@@ -95,7 +113,7 @@ const projects: Project[] = [
     tech: ['React', 'OpenAI API', 'TypeScript', 'AST Parsing', 'Figma API'],
   },
   {
-    id: '6',
+    id: '7',
     name: 'Frontend Performance Framework',
     summary: 'Created a performance governance layer that made budgets, regressions, and user-impact metrics visible during delivery.',
     role: 'Frontend Platform Lead',
@@ -202,7 +220,7 @@ export function Projects() {
                           whiteSpace: 'nowrap',
                         }}
                       >
-                        Live Project <ExternalLink size={14} />
+                        {project.link.includes('github.com') ? 'View on GitHub' : 'Live Project'} <ExternalLink size={14} />
                       </a>
                     )}
                   </div>
