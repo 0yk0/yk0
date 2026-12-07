@@ -3,8 +3,15 @@ import { motion } from 'framer-motion'
 import { Send, CheckCircle, AlertCircle } from 'lucide-react'
 import { track } from '../../lib/analytics.ts'
 
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
+
+function isValidEmail(value: string) {
+  return EMAIL_PATTERN.test(value.trim())
+}
+
 export function ContactForm() {
   const [formState, setFormState] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle')
+  const [emailError, setEmailError] = useState('')
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -14,6 +21,22 @@ export function ContactForm() {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
+
+    const payload = {
+      name: formData.name.trim(),
+      email: formData.email.trim(),
+      company: formData.company.trim(),
+      message: formData.message.trim(),
+    }
+
+    if (!isValidEmail(payload.email)) {
+      setEmailError('Enter a valid email address, e.g. you@company.com.')
+      document.getElementById('email')?.focus()
+      return
+    }
+
+    setEmailError('')
+    setFormData(payload)
     setFormState('submitting')
 
     try {
@@ -22,11 +45,11 @@ export function ContactForm() {
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify(formData),
+        body: JSON.stringify(payload),
       })
 
       if (response.ok) {
-        track('contact_form_submit_success', { has_company: formData.company ? 'true' : 'false' })
+        track('contact_form_submit_success', { has_company: payload.company ? 'true' : 'false' })
         setFormState('success')
         setFormData({ name: '', email: '', company: '', message: '' })
         setTimeout(() => setFormState('idle'), 5000)
@@ -44,10 +67,28 @@ export function ContactForm() {
   }
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const { name, value } = e.target
     setFormData(prev => ({
       ...prev,
-      [e.target.name]: e.target.value
+      [name]: value
     }))
+
+    // Clear the email error as soon as the value becomes valid.
+    if (name === 'email' && emailError && isValidEmail(value)) {
+      setEmailError('')
+    }
+  }
+
+  const handleEmailBlur = () => {
+    const email = formData.email.trim()
+    if (email !== formData.email) {
+      setFormData(prev => ({ ...prev, email }))
+    }
+    if (email && !isValidEmail(email)) {
+      setEmailError('Enter a valid email address, e.g. you@company.com.')
+    } else {
+      setEmailError('')
+    }
   }
 
   return (
@@ -92,13 +133,27 @@ export function ContactForm() {
                 id="email"
                 name="email"
                 required
+                autoComplete="email"
                 value={formData.email}
                 onChange={handleChange}
+                onBlur={handleEmailBlur}
                 className="sketch-input"
                 placeholder="your.email@company.com"
                 disabled={formState === 'submitting'}
+                aria-invalid={Boolean(emailError)}
+                aria-describedby={emailError ? 'email-error' : undefined}
               />
             </span>
+            {emailError && (
+              <p
+                id="email-error"
+                role="alert"
+                className="mt-1.5 text-xs"
+                style={{ color: 'var(--pencil-red)' }}
+              >
+                {emailError}
+              </p>
+            )}
           </div>
         </div>
 
