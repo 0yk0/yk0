@@ -5,8 +5,8 @@ export function ProjectsPage() {
   return (
     <>
       <SEO 
-        title="Projects - Yatheesh Konduru | Featured Work"
-        description="A showcase of enterprise-scale projects showcasing UI architecture, system design, and solutions to complex frontend challenges."
+        title="Projects - Yatheesh Konduru | Architecture & Delivery"
+        description="Enterprise-scale projects framed around the architectural decisions owned, the teams led, and the outcomes delivered — offline-first platforms, micro-frontend migrations, design systems, and data visualization at scale."
       />
       <Projects />
     </>

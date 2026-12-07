@@ -28,13 +28,10 @@ export function TalkDetailPage() {
   if (!talk) {
     return (
       <div className="gr-container py-20 text-center">
-        <h1
-          className="mb-4 text-3xl font-extrabold"
-          style={{ color: 'var(--text)' }}
-        >
+        <h1 className="mb-4 text-3xl">
           Talk Not Found
         </h1>
-        <p className="mb-8 text-sm" style={{ color: 'var(--text-muted)' }}>
+        <p className="mb-8 text-sm" style={{ color: 'var(--ink-muted)' }}>
           The talk you're looking for doesn't exist.
         </p>
         <a
@@ -43,7 +40,7 @@ export function TalkDetailPage() {
           className="gr-btn gr-btn-primary text-sm"
           style={{ textDecoration: 'none' }}
         >
-          <ArrowLeft size={14} />
+          <ArrowLeft size={14} aria-hidden="true" />
           Back to Talks
         </a>
       </div>
@@ -65,34 +62,36 @@ export function TalkDetailPage() {
       {coverPhoto && (
         <div
           className="relative w-full overflow-hidden"
-          style={{ height: 'clamp(220px, 40vh, 420px)' }}
+          style={{ height: 'clamp(220px, 40vh, 420px)', borderBottom: '2px solid var(--ink)' }}
         >
           <img
             src={coverPhoto.src}
             alt={coverPhoto.alt}
             className="absolute inset-0 w-full h-full object-cover object-center"
+            style={{ filter: 'grayscale(1) contrast(1.1) brightness(0.9)' }}
           />
           <div
             className="absolute inset-0"
             style={{
-              background: 'linear-gradient(to top, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.28) 55%, transparent 100%)',
+              background: 'linear-gradient(to top, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.3) 55%, transparent 100%)',
             }}
+            aria-hidden="true"
           />
           <div className="absolute bottom-0 left-0 right-0 gr-container pb-6 pt-10">
             <h1
-              className="text-2xl md:text-4xl font-extrabold leading-tight mb-2"
-              style={{ color: '#fff', textShadow: '0 1px 4px rgba(0,0,0,0.5)' }}
+              className="text-2xl md:text-4xl leading-tight mb-2"
+              style={{ color: '#faf8f5', textShadow: '0 1px 4px rgba(0,0,0,0.5)' }}
             >
               {talk.title}
             </h1>
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm" style={{ color: 'rgba(255,255,255,0.85)' }}>
-              <span className="font-semibold">{talk.venue}</span>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm" style={{ color: 'rgba(250,248,245,0.85)' }}>
+              <span style={{ fontWeight: 600 }}>{talk.venue}</span>
               <span className="flex items-center gap-1">
-                <MapPin size={13} strokeWidth={2} />
+                <MapPin size={13} strokeWidth={2} aria-hidden="true" />
                 {talk.location}
               </span>
               <span className="flex items-center gap-1">
-                <Calendar size={13} strokeWidth={2} />
+                <Calendar size={13} strokeWidth={2} aria-hidden="true" />
                 {talk.date}
               </span>
               {talk.eventUrl && (
@@ -101,9 +100,9 @@ export function TalkDetailPage() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-1 hover:underline"
-                  style={{ color: 'rgba(255,255,255,0.85)', textDecoration: 'none' }}
+                  style={{ color: 'rgba(250,248,245,0.85)', textDecoration: 'none' }}
                 >
-                  <ExternalLink size={12} strokeWidth={2} />
+                  <ExternalLink size={12} strokeWidth={2} aria-hidden="true" />
                   Meetup event
                 </a>
               )}
@@ -112,8 +111,47 @@ export function TalkDetailPage() {
         </div>
       )}
 
+      {/* ── Hero band (typographic fallback for talks without a photo) ── */}
+      {!coverPhoto && (
+        <div className="gr-container" style={{ paddingTop: '88px' }}>
+          <div className="sketch-badge sketch-badge--yellow mb-4">
+            {talk.status === 'upcoming' ? 'Upcoming talk' : 'Talk'}
+          </div>
+          <h1 className="text-3xl md:text-4xl lg:text-5xl mb-4" style={{ maxWidth: '26ch' }}>
+            {talk.title}
+          </h1>
+          <div
+            className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm"
+            style={{ color: 'var(--ink-muted)' }}
+          >
+            <span style={{ color: 'var(--ink-soft)', fontWeight: 600 }}>{talk.venue}</span>
+            <span className="flex items-center gap-1">
+              <MapPin size={13} strokeWidth={2} aria-hidden="true" />
+              {talk.location}
+            </span>
+            <span className="flex items-center gap-1">
+              <Calendar size={13} strokeWidth={2} aria-hidden="true" />
+              {talk.date}
+            </span>
+            {talk.eventUrl && (
+              <a
+                href={talk.eventUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-1 hover:underline"
+                style={{ color: 'var(--ink-muted)', textDecoration: 'none' }}
+              >
+                <ExternalLink size={12} strokeWidth={2} aria-hidden="true" />
+                Event page
+              </a>
+            )}
+          </div>
+          <div className="sketch-rule mt-8" aria-hidden="true" />
+        </div>
+      )}
+
       {/* ── Body ── */}
-      <div className="gr-container" style={{ paddingTop: '80px', paddingBottom: '80px' }}>
+      <div className="gr-container" style={{ paddingTop: coverPhoto ? '80px' : '40px', paddingBottom: '80px' }}>
         <motion.div
           className="flex flex-col md:flex-row md:gap-12"
           initial={{ opacity: 0, y: 12 }}
@@ -125,80 +163,77 @@ export function TalkDetailPage() {
             <a
               href="/talks"
               onClick={handleBackClick}
-              className="inline-flex items-center gap-1 mb-8 text-sm font-semibold rounded-full px-3 py-1 transition-all"
-              style={{ color: '#2563EB', textDecoration: 'none', backgroundColor: '#DBEAFE' }}
+              className="sketch-badge sketch-badge--blue mb-8"
             >
-              <ArrowLeft size={14} />
+              <ArrowLeft size={14} aria-hidden="true" />
               All Talks
             </a>
 
             <section className="mb-10">
               <h2
-                className="mb-3 text-xs font-bold uppercase tracking-widest"
-                style={{ color: 'var(--text-subtle)' }}
+                className="mb-3 text-xs uppercase tracking-widest"
+                style={{ color: 'var(--ink-subtle)', fontFamily: 'var(--font-mono)' }}
               >
                 About this talk
               </h2>
-              <div style={{ borderTop: '2px solid var(--border)', paddingTop: '1rem' }}>
-                <p className="text-base leading-relaxed" style={{ color: 'var(--text-body)' }}>
-                  {talk.description}
-                </p>
-              </div>
+              <div className="sketch-rule mb-4" aria-hidden="true" />
+              <p className="text-base leading-relaxed" style={{ color: 'var(--ink-soft)' }}>
+                {talk.description}
+              </p>
             </section>
 
             {talk.photos.length > 0 && (
               <section className="mb-10">
                 <h2
-                  className="mb-3 text-xs font-bold uppercase tracking-widest"
-                  style={{ color: 'var(--text-subtle)' }}
+                  className="mb-3 text-xs uppercase tracking-widest"
+                  style={{ color: 'var(--ink-subtle)', fontFamily: 'var(--font-mono)' }}
                 >
                   Photos from the event
                 </h2>
-                <div style={{ borderTop: '2px solid var(--border)', paddingTop: '1rem' }}>
-                  <TalkPhotoGrid photos={talk.photos} />
-                </div>
+                <div className="sketch-rule mb-4" aria-hidden="true" />
+                <TalkPhotoGrid photos={talk.photos} />
               </section>
             )}
 
             {talk.references && talk.references.length > 0 && (
               <section className="mb-10">
                 <h2
-                  className="mb-3 text-xs font-bold uppercase tracking-widest"
-                  style={{ color: 'var(--text-subtle)' }}
+                  className="mb-3 text-xs uppercase tracking-widest"
+                  style={{ color: 'var(--ink-subtle)', fontFamily: 'var(--font-mono)' }}
                 >
                   Related &amp; Reference Links
                 </h2>
-                <div style={{ borderTop: '2px solid var(--border)', paddingTop: '1rem' }}>
-                  <ul className="space-y-4">
-                    {talk.references.map((ref) => (
-                      <li key={ref.url} className="flex items-start gap-3 gr-card p-4">
-                        <BookOpen
-                          size={14}
-                          strokeWidth={2}
-                          className="mt-0.5 flex-shrink-0"
-                          style={{ color: 'var(--text-subtle)' }}
-                        />
-                        <div>
-                          <a
-                            href={ref.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-sm font-semibold hover:underline"
-                            style={{ color: 'var(--link)', textDecoration: 'none' }}
-                          >
-                            {ref.label}
-                            <ExternalLink size={11} strokeWidth={2} className="inline ml-1 opacity-60" />
-                          </a>
-                          {ref.description && (
-                            <p className="mt-0.5 text-xs leading-relaxed" style={{ color: 'var(--text-muted)' }}>
-                              {ref.description}
-                            </p>
-                          )}
-                        </div>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                <div className="sketch-rule mb-4" aria-hidden="true" />
+                <ul className="space-y-4 list-none p-0">
+                  {talk.references.map((ref) => (
+                    <li key={ref.url} className="flex items-start gap-3 gr-card p-4">
+                      <BookOpen
+                        size={14}
+                        strokeWidth={2}
+                        className="mt-0.5 flex-shrink-0"
+                        style={{ color: 'var(--ink-subtle)' }}
+                        aria-hidden="true"
+                      />
+                      <div>
+                        <a
+                          href={ref.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-sm hover:underline"
+                          style={{ color: 'var(--ink)', textDecoration: 'none' }}
+                        >
+                          {ref.label}
+                          <ExternalLink size={11} strokeWidth={2} className="inline ml-1 opacity-60" aria-hidden="true" />
+                        </a>
+                        {ref.description && (
+                          <p className="mt-0.5 text-xs leading-relaxed" style={{ color: 'var(--ink-muted)' }}>
+                            {ref.description}
+                          </p>
+                        )}
+                      </div>
+                    </li>
+                  ))}
+                </ul>
               </section>
             )}
           </main>
@@ -208,22 +243,22 @@ export function TalkDetailPage() {
             <div className="gr-card p-6 sticky top-20 space-y-4">
               <div>
                 <h3
-                  className="mb-3 text-xs font-bold uppercase tracking-wider"
-                  style={{ color: 'var(--text-subtle)' }}
+                  className="mb-3 text-xs uppercase tracking-wider"
+                  style={{ color: 'var(--ink-subtle)', fontFamily: 'var(--font-mono)' }}
                 >
                   Event details
                 </h3>
-                <dl className="space-y-2 text-sm" style={{ color: 'var(--text-body)' }}>
+                <dl className="space-y-2 text-sm" style={{ color: 'var(--ink-soft)' }}>
                   <div>
-                    <dt className="font-semibold" style={{ color: 'var(--text)' }}>Venue</dt>
+                    <dt style={{ color: 'var(--ink)', fontWeight: 600 }}>Venue</dt>
                     <dd>{talk.venue}</dd>
                   </div>
                   <div>
-                    <dt className="font-semibold" style={{ color: 'var(--text)' }}>Location</dt>
+                    <dt style={{ color: 'var(--ink)', fontWeight: 600 }}>Location</dt>
                     <dd>{talk.location}</dd>
                   </div>
                   <div>
-                    <dt className="font-semibold" style={{ color: 'var(--text)' }}>Date</dt>
+                    <dt style={{ color: 'var(--ink)', fontWeight: 600 }}>Date</dt>
                     <dd>{talk.date}</dd>
                   </div>
                 </dl>
@@ -234,10 +269,10 @@ export function TalkDetailPage() {
                   href={talk.eventUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="gr-btn gr-btn-secondary text-xs w-full justify-center"
+                  className="gr-btn gr-btn-secondary text-xs w-full"
                   style={{ textDecoration: 'none' }}
                 >
-                  <ExternalLink size={12} strokeWidth={2} />
+                  <ExternalLink size={12} strokeWidth={2} aria-hidden="true" />
                   View event page
                 </a>
               )}
@@ -245,16 +280,28 @@ export function TalkDetailPage() {
               {talk.photos.length > 0 && (
                 <div
                   className="flex items-center gap-1.5 text-xs"
-                  style={{ color: 'var(--text-subtle)' }}
+                  style={{ color: 'var(--ink-subtle)' }}
                 >
-                  <Images size={13} strokeWidth={2} />
+                  <Images size={13} strokeWidth={2} aria-hidden="true" />
                   {talk.photos.length} photo{talk.photos.length !== 1 ? 's' : ''}
                 </div>
               )}
 
-              <div style={{ borderTop: '1px solid var(--border)', paddingTop: '1rem' }}>
-                <TalkActions slidesUrl={talk.slidesUrl} talkTitle={talk.title} compact />
-              </div>
+              {(talk.presentUrl || talk.slidesUrl) && (
+                <div>
+                  <div className="sketch-rule mb-4" aria-hidden="true" />
+                  <TalkActions talkTitle={talk.title} slidesUrl={talk.slidesUrl} presentUrl={talk.presentUrl} compact />
+                </div>
+              )}
+
+              {!talk.presentUrl && !talk.slidesUrl && talk.status === 'upcoming' && (
+                <div>
+                  <div className="sketch-rule mb-4" aria-hidden="true" />
+                  <p className="m-0 text-xs leading-relaxed" style={{ color: 'var(--ink-subtle)' }}>
+                    Slides and speaker notes are published here once the talk is confirmed.
+                  </p>
+                </div>
+              )}
             </div>
           </aside>
         </motion.div>

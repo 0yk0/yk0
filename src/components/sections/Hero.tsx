@@ -5,10 +5,9 @@ import { useRippleNavigate } from '../../hooks/useRippleNavigate.ts'
 import { track } from '../../lib/analytics.ts'
 
 const highlights = [
-  { text: 'Scaled React platforms to 10K+ concurrent users in enterprise environments', color: '#F5C542' },
-  { text: 'Built React + Electron hybrid apps field engineers rely on daily — offline-first, always-on', color: '#2563EB' },
-  { text: 'Cut build times 60% with micro-frontend migration across 6 teams', color: '#10B981' },
-  { text: 'Shipped design systems with 100+ components and WCAG 2.1 AA compliance', color: '#EC4899' },
+  { text: 'Led 15-engineer teams on two enterprise products, owning architecture, delivery, and technology-stack decisions', color: 'var(--marker-strong)' },
+  { text: 'Owned the architecture behind platforms serving 10K+ active users in disconnected and real-time environments', color: 'var(--pencil-blue)' },
+  { text: 'Set the direction for a 6-team micro-frontend migration and a governed 100+ component design system', color: 'var(--pencil-green)' },
 ]
 
 export function Hero() {
@@ -33,25 +32,10 @@ export function Hero() {
           <div className="flex flex-col gap-10 md:flex-row md:gap-16 md:items-start">
             {/* Left column — photo + quick links */}
             <div className="flex-shrink-0 flex flex-col items-center gap-5">
-              {/* Profile photo with gradient ring */}
-              <div className="relative">
-                <div
-                  className="absolute -inset-3 rounded-full"
-                  style={{ backgroundColor: '#F5C542' }}
-                />
-                {/* Inner white border for clean separation */}
-                <div
-                  className="absolute -inset-1 rounded-full"
-                  style={{ backgroundColor: 'var(--bg)' }}
-                />
-                <img
-                  src={profilePhoto}
-                  alt="Yatheesh Konduru"
-                  className="relative w-44 h-44 md:w-56 md:h-56 object-cover rounded-full"
-                  style={{ border: '4px solid var(--bg)' }}
-                />
+              {/* Profile photo, ink-framed */}
+              <div className="sketch-photo sketch-photo--round w-44 h-44 md:w-56 md:h-56">
+                <img src={profilePhoto} alt="Yatheesh Konduru" />
               </div>
-
 
               {/* Social links */}
               <div className="flex flex-col gap-3 w-full max-w-[220px]">
@@ -62,7 +46,7 @@ export function Hero() {
                   className="gr-btn gr-btn-blue text-sm w-full justify-center"
                   style={{ textDecoration: 'none' }}
                 >
-                  <Linkedin size={16} />
+                  <Linkedin size={16} aria-hidden="true" />
                   LinkedIn
                 </a>
                 <a
@@ -70,7 +54,7 @@ export function Hero() {
                   className="gr-btn gr-btn-secondary text-sm w-full justify-center"
                   style={{ textDecoration: 'none' }}
                 >
-                  <Mail size={16} />
+                  <Mail size={16} aria-hidden="true" />
                   Email
                 </a>
                 <a
@@ -80,7 +64,7 @@ export function Hero() {
                   className="gr-btn gr-btn-secondary text-sm w-full justify-center"
                   style={{ textDecoration: 'none' }}
                 >
-                  <Github size={16} />
+                  <Github size={16} aria-hidden="true" />
                   GitHub
                 </a>
               </div>
@@ -89,70 +73,63 @@ export function Hero() {
             {/* Right column — bio */}
             <div className="flex-1 min-w-0">
               {/* Badge */}
-              <div
-                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-4"
-                style={{ backgroundColor: '#FEF3C7', color: '#92400e', border: '1px solid #F5C542' }}
-              >
-                <CheckCircle size={13} />
-                Open to Opportunities / Work
+              <div className="sketch-badge sketch-badge--yellow mb-4">
+                <CheckCircle size={13} aria-hidden="true" />
+                Open to Remote Roles · EU Hours
               </div>
 
-              <h1
-                className="mb-2 text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight"
-                style={{ color: 'var(--text)' }}
-              >
+              <h1 className="mb-2 text-4xl md:text-5xl lg:text-6xl leading-tight">
                 Yatheesh Konduru
               </h1>
 
-              <p
-                className="mb-2 text-lg md:text-xl font-semibold"
-                style={{ color: 'var(--text-muted)' }}
-              >
-                UI Architect / Principal Frontend Engineer
+              <p className="mb-2 text-lg md:text-xl" style={{ color: 'var(--ink-muted)' }}>
+                Software Architect / Principal Engineer
               </p>
 
-              <p
-                className="mb-6 text-sm flex items-center gap-1.5"
-                style={{ color: 'var(--text-subtle)' }}
-              >
-                <MapPin size={14} />
+              <p className="mb-4 text-sm" style={{ color: 'var(--ink-subtle)' }}>
+                15 years owning architecture, teams, and delivery for enterprise systems.
+              </p>
+
+              <p className="mb-6 text-sm flex items-center gap-1.5" style={{ color: 'var(--ink-subtle)' }}>
+                <MapPin size={14} aria-hidden="true" />
                 Bangalore, India
               </p>
 
               {/* Bio card */}
-              <div
-                className="mb-8 p-6 rounded-2xl"
-                style={{
-                  backgroundColor: 'var(--surface)',
-                  border: '2px solid var(--border)',
-                  boxShadow: 'var(--shadow-sm)',
-                }}
-              >
-                <p className="text-base leading-relaxed" style={{ color: 'var(--text-body)' }}>
-                  I architect <strong style={{ color: 'var(--text)' }}>frontend systems that don't break</strong> —
-                  apps that run offline for weeks, handle massive datasets, and serve thousands of
-                  concurrent users without a hiccup.
+              <div className="gr-card mb-8 p-6">
+                <p className="text-base leading-relaxed" style={{ color: 'var(--ink-soft)' }}>
+                  I set technical direction for products that can't afford to fail: field operations,
+                  real-time dashboards, and hybrid desktop apps people rely on all day. I own the
+                  <strong style={{ color: 'var(--ink)' }}> architecture and the delivery</strong>, and I stay
+                  close enough to the code to keep both honest.
                 </p>
-                <p className="mt-3 text-base leading-relaxed" style={{ color: 'var(--text-body)' }}>
-                  <strong style={{ color: 'var(--text)' }}>15 years</strong> building React platforms for
-                  enterprises that can't afford downtime: field operations, real-time dashboards, and
-                  hybrid desktop apps used by teams worldwide.
+                <p className="mt-3 text-base leading-relaxed" style={{ color: 'var(--ink-soft)' }}>
+                  15 years building React platforms for enterprises that can't afford downtime — leading
+                  15-engineer teams, <strong style={{ color: 'var(--ink)' }}>choosing the technology stack</strong>,
+                  and carrying the outcome from requirements to release.
                 </p>
               </div>
 
               {/* Highlights list */}
               <h2
-                className="mb-4 text-xs font-bold uppercase tracking-widest"
-                style={{ color: 'var(--text-subtle)' }}
+                className="mb-4 text-xs uppercase tracking-widest"
+                style={{ color: 'var(--ink-subtle)', fontFamily: 'var(--font-mono)' }}
               >
                 What I bring
               </h2>
-              <ul className="space-y-3 mb-8">
+              <ul className="space-y-3 mb-8 list-none p-0">
                 {highlights.map((item) => (
-                  <li key={item.text} className="flex items-start gap-3 text-sm" style={{ color: 'var(--text-body)' }}>
+                  <li key={item.text} className="flex items-start gap-3 text-sm" style={{ color: 'var(--ink-soft)' }}>
                     <span
-                      className="mt-1.5 h-2.5 w-2.5 rounded-full flex-shrink-0"
-                      style={{ backgroundColor: item.color }}
+                      className="mt-1.5 flex-shrink-0"
+                      aria-hidden="true"
+                      style={{
+                        width: 10,
+                        height: 10,
+                        borderRadius: '48% 52% 45% 55% / 52% 46% 54% 48%',
+                        backgroundColor: item.color,
+                        border: '1.5px solid var(--ink)',
+                      }}
                     />
                     {item.text}
                   </li>
@@ -163,10 +140,10 @@ export function Hero() {
               <div className="flex flex-wrap gap-3">
                 <a href="/projects" onClick={(e) => handleRippleClick(e, '/projects')} className="gr-btn gr-btn-primary text-sm" style={{ textDecoration: 'none' }}>
                   View Projects
-                  <ArrowRight size={16} />
+                  <ArrowRight size={16} aria-hidden="true" />
                 </a>
                 <a href="/expertise" onClick={(e) => handleRippleClick(e, '/expertise')} className="gr-btn gr-btn-secondary text-sm" style={{ textDecoration: 'none' }}>
-                  My Expertise
+                  How I Architect
                 </a>
                 <a href="/blog" onClick={(e) => handleRippleClick(e, '/blog')} className="gr-btn gr-btn-ghost text-sm" style={{ textDecoration: 'none' }}>
                   Read the Blog
@@ -176,56 +153,33 @@ export function Hero() {
           </div>
 
           {/* What I'm Looking For */}
-          <div
-            className="mt-14 p-8 rounded-2xl"
-            style={{
-              background: 'linear-gradient(135deg, #FEF3C7 0%, #ffffff 100%)',
-              border: '2px solid #F5C542',
-            }}
-          >
+          <div className="gr-card mt-14 p-8">
             <div className="flex flex-col md:flex-row md:items-start md:gap-8">
               <div className="flex-1">
-                <h2
-                  className="mb-3 text-xl font-bold"
-                  style={{ color: '#92400e' }}
-                >
-                  What I'm Looking For
+                <h2 className="mb-3 text-xl">
+                  <span className="marker">What I'm Looking For</span>
                 </h2>
-                <p className="text-base leading-relaxed" style={{ color: '#78350f' }}>
-                  <strong>UI Architect / Principal Frontend Engineer</strong> roles
-                  where frontend architecture directly impacts product quality — not just styling pixels.
-                  I want teams that care about offline resilience, performance budgets, and building
-                  systems that scale with the organization.
+                <p className="text-base leading-relaxed" style={{ color: 'var(--ink-soft)' }}>
+                  <strong style={{ color: 'var(--ink)' }}>Software Architect or Principal Engineer</strong> roles
+                  where the scope runs beyond a single team — setting technical direction, choosing the stack,
+                  and staying accountable for delivery.
                 </p>
               </div>
               <div className="mt-4 md:mt-0 flex-shrink-0">
                 <a
                   href="/resume"
                   onClick={(e) => handleRippleClick(e, '/resume')}
-                  className="gr-btn text-sm font-bold"
-                  style={{
-                    textDecoration: 'none',
-                    backgroundColor: '#111827',
-                    color: '#ffffff',
-                    border: '2px solid #111827',
-                  }}
+                  className="gr-btn gr-btn-secondary text-sm"
+                  style={{ textDecoration: 'none' }}
                 >
                   View Resume
-                  <ArrowRight size={16} />
+                  <ArrowRight size={16} aria-hidden="true" />
                 </a>
               </div>
             </div>
           </div>
         </motion.div>
       </div>
-
-      {/* Pulse animation */}
-      <style>{`
-        @keyframes pulse {
-          0%, 100% { opacity: 1; }
-          50% { opacity: 0.5; }
-        }
-      `}</style>
     </section>
   )
 }

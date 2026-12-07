@@ -42,28 +42,25 @@ export function BlogCard({ post }: BlogCardProps) {
     <a
       href={`/blog/${post.slug}`}
       onClick={handleClick}
-      className="group block gr-card p-6 hover:shadow-lg transition-all"
+      className="group block gr-card p-6"
       style={{ textDecoration: 'none' }}
     >
       <div className="flex flex-col gap-3">
-        <h2
-          className="text-lg md:text-xl font-bold leading-snug transition-colors group-hover:underline"
-          style={{ color: 'var(--text)' }}
-        >
-          {post.title}
+        <h2 className="text-lg md:text-xl leading-snug">
+          <span className="marker">{post.title}</span>
         </h2>
 
-        <p className="text-sm leading-relaxed" style={{ color: 'var(--text-muted)' }}>
+        <p className="text-sm leading-relaxed" style={{ color: 'var(--ink-muted)' }}>
           {post.description}
         </p>
 
-        <div className="flex flex-wrap items-center gap-3 text-xs" style={{ color: 'var(--text-subtle)' }}>
+        <div className="flex flex-wrap items-center gap-3 text-xs" style={{ color: 'var(--ink-subtle)' }}>
           <time dateTime={post.date}>{formatDate(post.date)}</time>
           {post.readingTime && (
             <>
-              <span>&middot;</span>
+              <span aria-hidden="true">&middot;</span>
               <span className="inline-flex items-center gap-1">
-                <Clock size={12} />
+                <Clock size={12} aria-hidden="true" />
                 {post.readingTime} min read
               </span>
             </>
@@ -74,11 +71,8 @@ export function BlogCard({ post }: BlogCardProps) {
           {post.tags.map((tag) => (
             <span key={tag} className={`gr-tag ${tagColorMap[tag] || ''}`}>{tag}</span>
           ))}
-          <span
-            className="inline-flex items-center gap-1 text-xs font-semibold ml-auto transition-all group-hover:gap-2"
-            style={{ color: '#2563EB' }}
-          >
-            Read <ArrowRight size={12} />
+          <span className="sketch-read-link inline-flex items-center gap-1 text-xs ml-auto transition-all group-hover:gap-2">
+            Read <ArrowRight size={12} aria-hidden="true" />
           </span>
         </div>
       </div>

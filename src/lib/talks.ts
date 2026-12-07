@@ -9,6 +9,8 @@ export interface TalkReference {
   description?: string
 }
 
+export type TalkStatus = 'upcoming' | 'delivered'
+
 export interface Talk {
   id: string
   /** URL-safe slug used in /talks/:slug */
@@ -18,8 +20,12 @@ export interface Talk {
   location: string
   date: string
   description: string
+  /** Set to 'upcoming' for announced-but-not-yet-delivered talks. Defaults to 'delivered'. */
+  status?: TalkStatus
   /** Path to the slides PDF — should live in public/talks/<id>/ */
-  slidesUrl: string
+  slidesUrl?: string
+  /** Path to a live HTML deck (its own page) opened in a new tab to present */
+  presentUrl?: string
   /** Optional link to the event page (Meetup, Luma, etc.) */
   eventUrl?: string
   photos: TalkPhoto[]

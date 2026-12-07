@@ -20,21 +20,15 @@ export function PrivacyPolicyPage() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
         >
-          <div
-            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-4"
-            style={{ backgroundColor: '#EDE9FE', color: '#5b21b6', border: '1px solid #8B5CF6' }}
-          >
-            <Shield size={13} />
+          <div className="sketch-badge sketch-badge--purple mb-4">
+            <Shield size={13} aria-hidden="true" />
             Legal
           </div>
 
-          <h1
-            className="mb-2 text-3xl md:text-4xl font-extrabold leading-tight"
-            style={{ color: 'var(--text)' }}
-          >
+          <h1 className="mb-2 text-3xl md:text-4xl leading-tight">
             Privacy Policy
           </h1>
-          <p className="mb-10 text-sm" style={{ color: 'var(--text-subtle)' }}>
+          <p className="mb-10 text-sm" style={{ color: 'var(--ink-subtle)' }}>
             Last updated: {lastUpdated}
           </p>
 
@@ -167,19 +161,13 @@ function Section({ title, children }: SectionProps) {
   return (
     <section className="mb-10">
       <h2
-        className="mb-3 text-xs font-bold uppercase tracking-widest"
-        style={{ color: 'var(--text-subtle)' }}
+        className="mb-3 text-xs uppercase tracking-widest"
+        style={{ color: 'var(--ink-subtle)', fontFamily: 'var(--font-mono)' }}
       >
         {title}
       </h2>
-      <div
-        className="text-sm leading-relaxed"
-        style={{
-          borderTop: '2px solid var(--border)',
-          paddingTop: '1rem',
-          color: 'var(--text-body)',
-        }}
-      >
+      <div className="text-sm leading-relaxed" style={{ color: 'var(--ink-soft)' }}>
+        <div className="sketch-rule mb-4" aria-hidden="true" />
         {children}
       </div>
     </section>

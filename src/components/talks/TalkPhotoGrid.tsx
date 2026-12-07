@@ -14,22 +14,21 @@ export function TalkPhotoGrid({ photos }: TalkPhotoGridProps) {
 
   return (
     <>
-      <div className="grid grid-cols-2 md:grid-cols-3 gap-3 mb-6">
+      <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mb-6">
         {photos.map((photo, i) => (
           <motion.button
             key={photo.src}
             type="button"
             onClick={() => setLightboxIndex(i)}
-            whileHover={{ scale: 1.03 }}
+            whileHover={{ rotate: -0.6 }}
             whileTap={{ scale: 0.98 }}
             transition={{ duration: 0.15 }}
-            className="relative overflow-hidden rounded-lg focus:outline-none focus-visible:ring-2"
+            className="sketch-photo"
             style={{
               aspectRatio: '4/3',
               padding: 0,
-              background: 'var(--surface-inset)',
-              border: '1px solid var(--border)',
               cursor: 'pointer',
+              background: 'var(--paper-inset)',
             }}
             aria-label={`View photo: ${photo.alt}`}
           >
@@ -37,18 +36,17 @@ export function TalkPhotoGrid({ photos }: TalkPhotoGridProps) {
               src={photo.src}
               alt={photo.alt}
               loading="lazy"
-              className="w-full h-full object-cover"
-              style={{ display: 'block' }}
             />
-            <motion.div
+            <motion.span
               className="absolute inset-0 flex items-center justify-center"
               initial={{ opacity: 0 }}
               whileHover={{ opacity: 1 }}
               transition={{ duration: 0.15 }}
-              style={{ background: 'rgba(0,0,0,0.3)' }}
+              style={{ background: 'rgba(20, 20, 18, 0.45)', zIndex: 2 }}
+              aria-hidden="true"
             >
-              <span className="text-white text-xs font-medium">View</span>
-            </motion.div>
+              <span className="text-xs" style={{ color: 'var(--paper)' }}>View</span>
+            </motion.span>
           </motion.button>
         ))}
       </div>

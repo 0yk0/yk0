@@ -5,14 +5,14 @@ export type Theme = 'light' | 'dark'
 const STORAGE_KEY = 'yk0-theme'
 
 const FAVICON_COLOR: Record<Theme, string> = {
-  light: '#F5C542',
-  dark: '#0f172a',
+  light: '#FFF066',
+  dark: '#F1EDE3',
 }
 
 function buildFaviconHref(theme: Theme): string {
   const fill = FAVICON_COLOR[theme]
-  const textColor = theme === 'dark' ? '#F5C542' : '#111827'
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="10" fill="${fill}"/><text x="16" y="22" text-anchor="middle" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="${textColor}" letter-spacing="-0.5">YK</text></svg>`
+  const textColor = '#1E1E1E'
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="${fill}" stroke="#1E1E1E" stroke-width="2"/><text x="16" y="22" text-anchor="middle" font-family="Architects Daughter,sans-serif" font-size="14" font-weight="400" fill="${textColor}" letter-spacing="-0.5">YK</text></svg>`
   return `data:image/svg+xml,${encodeURIComponent(svg)}`
 }
 

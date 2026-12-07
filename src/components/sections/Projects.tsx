@@ -41,7 +41,9 @@ const projects: Project[] = [
     id: '2',
     name: 'Enterprise Hybrid Desktop Application',
     summary: 'Architected a React + Electron platform for field engineers operating in disconnected and security-constrained environments.',
-    role: 'UI Architect / Principal Frontend Engineer',
+    role: 'Solution Architect',
+    scope: '15-engineer team · full ownership · 10K+ active users · disconnected environments',
+    decision: 'Chose an offline-first React + Electron architecture with local persistence and explicit sync and conflict-resolution rules over a thin-client model, so the app stayed usable through long sessions on unreliable networks.',
     context: 'The application supported field workflows where network access could be unreliable for long periods and sessions often remained open for extended operational windows.',
     challenge: 'The system had to stay reliable offline, handle large local datasets, and resolve synchronization conflicts without compromising user trust.',
     architecture: 'Defined an offline-first frontend architecture using React, Electron, IndexedDB, and structured sync flows with local persistence, recovery patterns, and conflict resolution safeguards.',
@@ -56,7 +58,7 @@ const projects: Project[] = [
     id: '3',
     name: 'Micro-frontend Architecture Migration',
     summary: 'Led the breakup of a large React monolith into a modular micro-frontend platform with clearer ownership boundaries.',
-    role: 'Frontend Architecture Lead',
+    role: 'Architecture Lead',
     context: 'The existing product had grown into a tightly coupled application that slowed releases, made ownership fuzzy, and increased coordination cost across teams.',
     challenge: 'The migration needed to improve delivery speed without fragmenting user experience or creating dependency chaos across independently shipped modules.',
     architecture: 'Defined module boundaries, shared dependency rules, and deployment conventions around Module Federation so teams could ship independently while preserving a coherent shell experience.',
@@ -86,7 +88,9 @@ const projects: Project[] = [
     id: '5',
     name: 'Real-time Data Visualization Platform',
     summary: 'Built a high-performance visualization experience for large datasets and near-real-time analysis workflows.',
-    role: 'Principal Frontend Engineer',
+    role: 'Principal Engineer / Architecture Lead',
+    scope: '15-engineer team · full ownership · 100K+ data points · live updates',
+    decision: 'Split rendering from computation — Canvas for drawing, Web Workers for the heavy lifting, virtualization for interaction — instead of routing everything through React state and the DOM.',
     context: 'Users needed to explore dense operational data quickly without waiting on sluggish rendering or losing context during live updates.',
     challenge: 'Traditional rendering approaches could not maintain responsiveness once datasets and interaction complexity crossed production scale.',
     architecture: 'Combined React orchestration with Canvas rendering, worker-based computation, and virtualization patterns to keep interactions responsive under heavy data load.',
@@ -129,14 +133,14 @@ const projects: Project[] = [
   },
 ]
 
-const accentColors = [
-  { border: '#F5C542', badge: '#FEF3C7', badgeText: '#92400e' },
-  { border: '#2563EB', badge: '#DBEAFE', badgeText: '#1e40af' },
-  { border: '#10B981', badge: '#D1FAE5', badgeText: '#065f46' },
-  { border: '#EC4899', badge: '#FCE7F3', badgeText: '#9d174d' },
-  { border: '#8B5CF6', badge: '#EDE9FE', badgeText: '#5b21b6' },
-  { border: '#F97316', badge: '#FFEDD5', badgeText: '#9a3412' },
-  { border: '#EF4444', badge: '#FEE2E2', badgeText: '#991b1b' },
+const badgeStyles = [
+  'sketch-badge--yellow',
+  'sketch-badge--blue',
+  'sketch-badge--green',
+  'sketch-badge--pink',
+  'sketch-badge--purple',
+  'sketch-badge--orange',
+  'sketch-badge--red',
 ]
 
 const tagColors = ['gr-tag-yellow', 'gr-tag-blue', 'gr-tag-green', 'gr-tag-pink', 'gr-tag-purple', 'gr-tag-orange', 'gr-tag-red']
@@ -150,29 +154,24 @@ export function Projects() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
         >
-          <div
-            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-4"
-            style={{ backgroundColor: '#DBEAFE', color: '#1e40af', border: '1px solid #2563EB' }}
-          >
-            Portfolio
-          </div>
+          <div className="sketch-badge sketch-badge--blue mb-4">Portfolio</div>
 
           <h1
             id="projects-heading"
-            className="mb-3 text-3xl md:text-4xl lg:text-5xl font-extrabold"
-            style={{ color: 'var(--text)' }}
+            className="mb-4 text-3xl md:text-4xl lg:text-5xl"
           >
             Projects
           </h1>
-          <p className="mb-12 text-base leading-relaxed" style={{ color: 'var(--text-muted)', maxWidth: '60ch' }}>
+          <p className="mb-12 text-base leading-relaxed" style={{ color: 'var(--ink-muted)', maxWidth: '60ch' }}>
             Framed around the problems being solved, the architectural decisions that mattered, and the measurable
-            outcomes that made the work valuable.
+            outcomes that made the work valuable. The decisions are mine; the figures are program outcomes
+            delivered by the teams I led.
           </p>
         </motion.div>
 
-        <ul className="space-y-6" role="list">
+        <ul className="space-y-8 list-none p-0" role="list">
           {projects.map((project, index) => {
-            const colors = accentColors[index % accentColors.length]
+            const badgeClass = badgeStyles[index % badgeStyles.length]
             const techTagClass = tagColors[index % tagColors.length]
             return (
               <motion.li
@@ -182,45 +181,40 @@ export function Projects() {
                 viewport={{ once: true, margin: '-40px' }}
                 transition={{ duration: 0.5, delay: index * 0.05 }}
               >
-                <article
-                  className="gr-card overflow-hidden hover:shadow-lg transition-all"
-                  style={{ borderTop: `3px solid ${colors.border}` }}
-                >
+                <article className="gr-card">
                   {/* Card header */}
                   <div className="px-6 md:px-8 py-6 flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
                     <div className="flex-1">
                       {/* Role badge */}
-                      <span
-                        className="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-3"
-                        style={{ backgroundColor: colors.badge, color: colors.badgeText, border: `1px solid ${colors.border}` }}
-                      >
+                      <span className={`sketch-badge ${badgeClass} mb-3`}>
                         {project.role}
                       </span>
 
-                      <h2
-                        className="text-xl md:text-2xl font-extrabold mb-2"
-                        style={{ color: 'var(--text)' }}
-                      >
+                      <h2 className="text-xl md:text-2xl mb-2">
                         {project.name}
                       </h2>
-                      <p className="text-sm leading-relaxed" style={{ color: 'var(--text-muted)' }}>
+                      <p className="text-sm leading-relaxed" style={{ color: 'var(--ink-muted)' }}>
                         {project.summary}
                       </p>
+                      {project.scope && (
+                        <p
+                          className="mt-2.5 text-xs"
+                          style={{ color: 'var(--ink-subtle)', fontFamily: 'var(--font-mono)' }}
+                        >
+                          {project.scope}
+                        </p>
+                      )}
                     </div>
                     {project.link && (
                       <a
                         href={project.link}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-sm font-semibold px-4 py-2 rounded-full self-start transition-all"
-                        style={{
-                          color: '#ffffff',
-                          backgroundColor: '#2563EB',
-                          textDecoration: 'none',
-                          whiteSpace: 'nowrap',
-                        }}
+                        className="gr-btn gr-btn-primary gr-btn--sm self-start"
+                        style={{ textDecoration: 'none', whiteSpace: 'nowrap' }}
                       >
-                        {project.link.includes('github.com') ? 'View on GitHub' : 'Live Project'} <ExternalLink size={14} />
+                        {project.link.includes('github.com') ? 'View on GitHub' : 'Live Project'}
+                        <ExternalLink size={14} aria-hidden="true" />
                       </a>
                     )}
                   </div>
@@ -228,6 +222,20 @@ export function Projects() {
                   {/* Card body */}
                   <div className="px-6 md:px-8 pb-6 md:pb-8 grid gap-6 md:grid-cols-[1fr_240px]">
                     <div className="space-y-5">
+                      {project.decision && (
+                        <div className="gr-card-inset p-4 md:p-5">
+                          <p
+                            className="mb-1.5 text-xs uppercase tracking-wider"
+                            style={{ color: 'var(--ink-subtle)', fontFamily: 'var(--font-mono)' }}
+                          >
+                            <span className="marker">Decision I owned</span>
+                          </p>
+                          <p className="text-sm leading-relaxed" style={{ color: 'var(--ink-soft)' }}>
+                            {project.decision}
+                          </p>
+                        </div>
+                      )}
+
                       {[
                         { label: 'Context', text: project.context },
                         { label: 'Challenge', text: project.challenge },
@@ -235,12 +243,12 @@ export function Projects() {
                       ].map(({ label, text }) => (
                         <div key={label}>
                           <p
-                            className="mb-1.5 text-xs font-bold uppercase tracking-wider"
-                            style={{ color: 'var(--text-subtle)' }}
+                            className="mb-1.5 text-xs uppercase tracking-wider"
+                            style={{ color: 'var(--ink-subtle)', fontFamily: 'var(--font-mono)' }}
                           >
                             {label}
                           </p>
-                          <p className="text-sm leading-relaxed" style={{ color: 'var(--text-body)' }}>
+                          <p className="text-sm leading-relaxed" style={{ color: 'var(--ink-soft)' }}>
                             {text}
                           </p>
                         </div>
@@ -249,24 +257,21 @@ export function Projects() {
 
                     <div className="space-y-5">
                       {/* Impact */}
-                      <div
-                        className="p-5 rounded-2xl"
-                        style={{ backgroundColor: '#D1FAE5', border: '1px solid #10B981' }}
-                      >
+                      <div className="gr-card-inset p-5">
                         <p
-                          className="mb-3 text-xs font-bold uppercase tracking-wider"
-                          style={{ color: '#065f46' }}
+                          className="mb-3 text-xs uppercase tracking-wider"
+                          style={{ color: 'var(--pencil-green)', fontFamily: 'var(--font-mono)' }}
                         >
-                          Impact
+                          {project.scope ? 'Program Impact' : 'Impact'}
                         </p>
-                        <ul className="space-y-2">
+                        <ul className="space-y-2 list-none p-0">
                           {project.impact.map((item) => (
                             <li
                               key={item}
                               className="text-xs leading-relaxed flex gap-2"
-                              style={{ color: '#065f46' }}
+                              style={{ color: 'var(--ink-soft)' }}
                             >
-                              <CheckCircle size={14} className="flex-shrink-0 mt-0.5" style={{ color: '#10B981' }} />
+                              <CheckCircle size={14} className="flex-shrink-0 mt-0.5" style={{ color: 'var(--pencil-green)' }} aria-hidden="true" />
                               {item}
                             </li>
                           ))}
@@ -276,8 +281,8 @@ export function Projects() {
                       {/* Tech stack */}
                       <div>
                         <p
-                          className="mb-2 text-xs font-bold uppercase tracking-wider"
-                          style={{ color: 'var(--text-subtle)' }}
+                          className="mb-2 text-xs uppercase tracking-wider"
+                          style={{ color: 'var(--ink-subtle)', fontFamily: 'var(--font-mono)' }}
                         >
                           Stack
                         </p>

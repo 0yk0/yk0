@@ -26,26 +26,20 @@ export function TalksPage() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
         >
-          <div
-            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-4"
-            style={{ backgroundColor: '#EDE9FE', color: '#5b21b6', border: '1px solid #8B5CF6' }}
-          >
-            <Mic size={13} />
+          <div className="sketch-badge sketch-badge--purple mb-4">
+            <Mic size={13} aria-hidden="true" />
             Talks
           </div>
 
-          <h1
-            className="mb-3 text-3xl md:text-4xl lg:text-5xl font-extrabold"
-            style={{ color: 'var(--text)' }}
-          >
+          <h1 className="mb-4 text-3xl md:text-4xl lg:text-5xl">
             Talks &amp; Presentations
           </h1>
-          <p className="mb-12 text-base" style={{ color: 'var(--text-muted)' }}>
+          <p className="mb-12 text-base" style={{ color: 'var(--ink-muted)' }}>
             {allTalks.length} talk{allTalks.length !== 1 ? 's' : ''} at meetups and conferences
           </p>
 
           {allTalks.length === 0 ? (
-            <p style={{ color: 'var(--text-muted)' }}>No talks yet. Check back soon.</p>
+            <p style={{ color: 'var(--ink-muted)' }}>No talks yet. Check back soon.</p>
           ) : (
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {allTalks.map((talk) => (

@@ -49,7 +49,8 @@ function ReadingProgressBar() {
         left: 0,
         width: `${progress}%`,
         height: '3px',
-        background: 'linear-gradient(90deg, #F5C542, #EC4899)',
+        background: 'var(--marker-strong)',
+        boxShadow: '0 0 0 1px var(--ink)',
         zIndex: 9999,
         transition: 'width 0.1s linear',
         pointerEvents: 'none',
@@ -65,11 +66,11 @@ function ArticleSkeleton() {
       {[100, 90, 95, 80, 100, 85, 70, 92].map((w, i) => (
         <div
           key={i}
-          className="mb-3 rounded-xl animate-pulse"
+          className="sketch-skeleton mb-3 animate-pulse"
           style={{
             height: i === 0 ? '1.5rem' : '0.9rem',
             width: `${w}%`,
-            background: 'var(--surface-inset)',
+            background: 'var(--paper-inset)',
             marginTop: i === 0 ? '0' : undefined,
           }}
         />
@@ -81,10 +82,10 @@ function ArticleSkeleton() {
 export function BlogPostPage() {
   const { slug } = useParams<{ slug: string }>()
   const post = slug ? getPostBySlug(slug) : undefined
-  const [state, setState] = useState<{
+  const [loaded, setLoaded] = useState<{
+    slug: string
     content: React.ComponentType | null
-    isLoading: boolean
-  }>({ content: null, isLoading: true })
+  } | null>(null)
   const components = useMDXComponents({})
   const rippleNavigate = useRippleNavigate()
   const articleRef = useRef<HTMLElement>(null)
@@ -109,18 +110,17 @@ export function BlogPostPage() {
   useEffect(() => {
     if (!slug) return
 
-    setState({ content: null, isLoading: true })
     let cancelled = false
 
     getPostContent(slug)
       .then((component) => {
         if (!cancelled) {
-          setState({ content: component, isLoading: false })
+          setLoaded({ slug, content: component })
         }
       })
       .catch(() => {
         if (!cancelled) {
-          setState({ content: null, isLoading: false })
+          setLoaded({ slug, content: null })
         }
       })
 
@@ -129,18 +129,16 @@ export function BlogPostPage() {
     }
   }, [slug])
 
-  const { content: Content, isLoading } = state
+  const Content = loaded && loaded.slug === slug ? loaded.content : null
+  const isLoading = Boolean(slug) && loaded?.slug !== slug
 
   if (!post) {
     return (
       <div className="gr-container py-20 text-center">
-        <h1
-          className="mb-4 text-3xl font-extrabold"
-          style={{ color: 'var(--text)' }}
-        >
+        <h1 className="mb-4 text-3xl">
           Post Not Found
         </h1>
-        <p className="mb-8 text-sm" style={{ color: 'var(--text-muted)' }}>
+        <p className="mb-8 text-sm" style={{ color: 'var(--ink-muted)' }}>
           The blog post you&apos;re looking for doesn&apos;t exist.
         </p>
         <a
@@ -179,43 +177,40 @@ export function BlogPostPage() {
             <a
               href="/blog"
               onClick={(e) => handleRippleClick(e, '/blog')}
-              className="inline-flex items-center gap-1 mb-6 text-sm font-semibold rounded-full px-3 py-1 transition-all"
-              style={{ color: '#2563EB', textDecoration: 'none', backgroundColor: '#DBEAFE' }}
+              className="sketch-badge sketch-badge--blue mb-6"
             >
-              <ArrowLeft size={14} />
+              <ArrowLeft size={14} aria-hidden="true" />
               Back to Blog
             </a>
 
             {/* Article header */}
-            <header className="mb-8 pb-6" style={{ borderBottom: '2px solid var(--border)' }}>
+            <header className="mb-8">
               <div className="flex flex-wrap gap-1.5 mb-4">
                 {post.tags.map((tag) => (
                   <span key={tag} className={`gr-tag ${tagColorMap[tag] || ''}`}>{tag}</span>
                 ))}
               </div>
-              <h1
-                className="mb-3 text-2xl md:text-3xl lg:text-4xl font-extrabold leading-snug"
-                style={{ color: 'var(--text)' }}
-              >
+              <h1 className="mb-3 text-2xl md:text-3xl lg:text-4xl leading-snug">
                 {post.title}
               </h1>
-              <p className="mb-4 text-base" style={{ color: 'var(--text-muted)' }}>
+              <p className="mb-4 text-base" style={{ color: 'var(--ink-muted)' }}>
                 {post.description}
               </p>
-              <div className="flex items-center gap-3 text-sm" style={{ color: 'var(--text-subtle)' }}>
-                <span className="font-medium" style={{ color: 'var(--text-body)' }}>Yatheesh Konduru</span>
-                <span>&middot;</span>
+              <div className="flex items-center gap-3 text-sm" style={{ color: 'var(--ink-subtle)' }}>
+                <span style={{ color: 'var(--ink-soft)' }}>Yatheesh Konduru</span>
+                <span aria-hidden="true">&middot;</span>
                 <time dateTime={post.date}>{formatDate(post.date)}</time>
                 {post.readingTime && (
                   <>
-                    <span>&middot;</span>
+                    <span aria-hidden="true">&middot;</span>
                     <span className="inline-flex items-center gap-1">
-                      <Clock size={13} />
+                      <Clock size={13} aria-hidden="true" />
                       {post.readingTime} min read
                     </span>
                   </>
                 )}
               </div>
+              <div className="sketch-rule mt-6" aria-hidden="true" />
             </header>
 
             {/* MDX content */}
@@ -235,25 +230,20 @@ export function BlogPostPage() {
 
             {/* Prev / Next navigation */}
             {(prevPost || nextPost) && !isLoading && (
-              <nav
-                aria-label="Post navigation"
-                className="mt-12 pt-8 grid gap-4 sm:grid-cols-2"
-                style={{ borderTop: '2px solid var(--border)' }}
-              >
+              <nav aria-label="Post navigation">
+                <div className="sketch-rule mb-8" aria-hidden="true" />
+                <div className="grid gap-4 sm:grid-cols-2">
                 {prevPost ? (
                   <a
                     href={`/blog/${prevPost.slug}`}
                     onClick={(e) => { track('blog_prev_post_click', { from: slug ?? '', to: prevPost.slug }); handleRippleClick(e, `/blog/${prevPost.slug}`) }}
-                    className="group block gr-card p-5 hover:shadow-md transition-all"
+                    className="group block gr-card p-5"
                     style={{ textDecoration: 'none' }}
                   >
-                    <span className="flex items-center gap-1 text-xs mb-2 font-medium" style={{ color: 'var(--text-subtle)' }}>
-                      <ArrowLeft size={12} /> Previous
+                    <span className="flex items-center gap-1 text-xs mb-2" style={{ color: 'var(--ink-subtle)' }}>
+                      <ArrowLeft size={12} aria-hidden="true" /> Previous
                     </span>
-                    <span
-                      className="text-sm font-bold leading-snug group-hover:underline"
-                      style={{ color: 'var(--link)' }}
-                    >
+                    <span className="text-sm leading-snug" style={{ color: 'var(--ink)' }}>
                       {prevPost.title}
                     </span>
                   </a>
@@ -263,43 +253,39 @@ export function BlogPostPage() {
                   <a
                     href={`/blog/${nextPost.slug}`}
                     onClick={(e) => { track('blog_next_post_click', { from: slug ?? '', to: nextPost.slug }); handleRippleClick(e, `/blog/${nextPost.slug}`) }}
-                    className="group block gr-card p-5 hover:shadow-md transition-all text-right"
+                    className="group block gr-card p-5 text-right"
                     style={{ textDecoration: 'none' }}
                   >
-                    <span className="flex items-center justify-end gap-1 text-xs mb-2 font-medium" style={{ color: 'var(--text-subtle)' }}>
-                      Next <ArrowRight size={12} />
+                    <span className="flex items-center justify-end gap-1 text-xs mb-2" style={{ color: 'var(--ink-subtle)' }}>
+                      Next <ArrowRight size={12} aria-hidden="true" />
                     </span>
-                    <span
-                      className="text-sm font-bold leading-snug group-hover:underline"
-                      style={{ color: 'var(--link)' }}
-                    >
+                    <span className="text-sm leading-snug" style={{ color: 'var(--ink)' }}>
                       {nextPost.title}
                     </span>
                   </a>
                 ) : <div className="flex-1" />}
+                </div>
               </nav>
             )}
           </article>
 
           {/* Sidebar */}
           <aside className="mt-10 md:mt-0 md:w-56 flex-shrink-0">
-            <div
-              className="gr-card p-6 sticky top-20"
-            >
+            <div className="gr-card p-6 sticky top-20">
               <h3
-                className="mb-3 text-xs font-bold uppercase tracking-wider"
-                style={{ color: 'var(--text-subtle)' }}
+                className="mb-3 text-xs uppercase tracking-wider"
+                style={{ color: 'var(--ink-subtle)', fontFamily: 'var(--font-mono)' }}
               >
                 About the author
               </h3>
-              <p className="text-sm leading-relaxed mb-4" style={{ color: 'var(--text-body)' }}>
-                Yatheesh Konduru is a UI Architect &amp; Principal Frontend Engineer with 15 years
-                building enterprise React systems.
+              <p className="text-sm leading-relaxed mb-4" style={{ color: 'var(--ink-soft)' }}>
+                Yatheesh Konduru is a Software Architect &amp; Principal Engineer with 15 years
+                building enterprise systems and leading engineering teams.
               </p>
               <a
                 href="/"
                 onClick={(e) => handleRippleClick(e, '/')}
-                className="gr-btn gr-btn-secondary text-xs w-full text-center block"
+                className="gr-btn gr-btn-secondary text-xs w-full"
                 style={{ textDecoration: 'none' }}
               >
                 View Profile

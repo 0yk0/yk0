@@ -9,15 +9,23 @@
   <!-- Homepage - Highest Priority -->
   <url>
     <loc>https://yk0.in/</loc>
-    <lastmod>2026-03-15</lastmod>
+    <lastmod>2026-06-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+  </url>
+
+  <!-- Architecture / Expertise -->
+  <url>
+    <loc>https://yk0.in/expertise</loc>
+    <lastmod>2026-06-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
   </url>
 
   <!-- Projects Page -->
   <url>
     <loc>https://yk0.in/projects</loc>
-    <lastmod>2026-03-15</lastmod>
+    <lastmod>2026-06-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -25,12 +33,65 @@
   <!-- Blog Index -->
   <url>
     <loc>https://yk0.in/blog</loc>
-    <lastmod>2026-03-15</lastmod>
+    <lastmod>2026-06-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
 
-  <!-- Blog Posts - All 8 articles -->
+  <!-- Talks -->
+  <url>
+    <loc>https://yk0.in/talks</loc>
+    <lastmod>2026-06-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Resume -->
+  <url>
+    <loc>https://yk0.in/resume</loc>
+    <lastmod>2026-06-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Contact -->
+  <url>
+    <loc>https://yk0.in/contact</loc>
+    <lastmod>2026-06-07</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- Privacy -->
+  <url>
+    <loc>https://yk0.in/privacy</loc>
+    <lastmod>2026-06-07</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.2</priority>
+  </url>
+
+  <!-- Blog Posts - All 11 articles -->
+  <url>
+    <loc>https://yk0.in/blog/are-you-loggedout-yet</loc>
+    <lastmod>2026-06-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://yk0.in/blog/a-story-of-a-button</loc>
+    <lastmod>2026-04-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://yk0.in/blog/ui-architecture-bridge-designers-and-devs</loc>
+    <lastmod>2026-04-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
   <url>
     <loc>https://yk0.in/blog/offline-first-react-electron-apps</loc>
     <lastmod>2026-03-10</lastmod>

@@ -70,7 +70,7 @@ export function SlidesViewer({ slidesUrl, talkTitle, onClose }: SlidesViewerProp
         exit={{ opacity: 0 }}
         transition={{ duration: 0.2 }}
         className="fixed inset-0 z-[999] flex flex-col items-center justify-center"
-        style={{ backgroundColor: 'rgba(0,0,0,0.92)', backdropFilter: 'blur(6px)' }}
+        style={{ backgroundColor: 'rgba(22, 21, 18, 0.95)', backdropFilter: 'blur(4px)' }}
         onClick={onClose}
         aria-modal="true"
         role="dialog"
@@ -78,40 +78,31 @@ export function SlidesViewer({ slidesUrl, talkTitle, onClose }: SlidesViewerProp
       >
         {/* Top bar */}
         <div
-          className="absolute top-0 left-0 right-0 flex items-center justify-between px-4 py-3"
-          style={{ background: 'rgba(0,0,0,0.4)' }}
+          className="slides-topbar absolute top-0 left-0 right-0 flex items-center justify-between gap-4 px-4 py-3"
+          style={{ borderBottom: '2px solid var(--ink)' }}
           onClick={(e) => e.stopPropagation()}
         >
-          <span className="text-sm font-medium truncate max-w-xs" style={{ color: 'rgba(255,255,255,0.85)' }}>
+          <span className="text-sm truncate max-w-xs" style={{ color: 'var(--ink)' }}>
             {talkTitle}
           </span>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 flex-shrink-0">
             <a
               href={slidesUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1.5 text-xs px-3 py-1.5 rounded transition-colors"
-              style={{
-                color: '#ffffff',
-                background: 'rgba(255,255,255,0.15)',
-                textDecoration: 'none',
-              }}
-              onMouseEnter={(e) => { (e.currentTarget as HTMLAnchorElement).style.background = 'rgba(255,255,255,0.25)' }}
-              onMouseLeave={(e) => { (e.currentTarget as HTMLAnchorElement).style.background = 'rgba(255,255,255,0.15)' }}
+              className="sketch-badge"
+              style={{ textDecoration: 'none', letterSpacing: '0.02em' }}
             >
-              <ExternalLink size={12} />
+              <ExternalLink size={12} aria-hidden="true" />
               Open PDF
             </a>
             <button
               type="button"
               onClick={onClose}
-              className="p-1.5 rounded transition-colors"
-              style={{ color: '#ffffff', background: 'rgba(255,255,255,0.15)', border: 'none', cursor: 'pointer' }}
+              className="sketch-icon-btn"
               aria-label="Close slides viewer"
-              onMouseEnter={(e) => { (e.currentTarget as HTMLButtonElement).style.background = 'rgba(255,255,255,0.25)' }}
-              onMouseLeave={(e) => { (e.currentTarget as HTMLButtonElement).style.background = 'rgba(255,255,255,0.15)' }}
             >
-              <X size={18} />
+              <X size={18} aria-hidden="true" />
             </button>
           </div>
         </div>
@@ -122,17 +113,14 @@ export function SlidesViewer({ slidesUrl, talkTitle, onClose }: SlidesViewerProp
             type="button"
             onClick={(e) => { e.stopPropagation(); prev() }}
             disabled={pageNumber <= 1}
-            className="absolute left-4 top-1/2 -translate-y-1/2 p-3 rounded-full transition-colors"
+            className="sketch-icon-btn absolute left-4 top-1/2 -translate-y-1/2 p-3"
             style={{
-              color: '#ffffff',
-              background: pageNumber <= 1 ? 'rgba(255,255,255,0.06)' : 'rgba(255,255,255,0.15)',
-              border: 'none',
               cursor: pageNumber <= 1 ? 'not-allowed' : 'pointer',
               opacity: pageNumber <= 1 ? 0.4 : 1,
             }}
             aria-label="Previous slide"
           >
-            <ChevronLeft size={24} />
+            <ChevronLeft size={24} aria-hidden="true" />
           </button>
         )}
 
@@ -146,15 +134,15 @@ export function SlidesViewer({ slidesUrl, talkTitle, onClose }: SlidesViewerProp
             file={slidesUrl}
             onLoadSuccess={onDocumentLoadSuccess}
             loading={
-              <div className="flex flex-col items-center justify-center gap-3" style={{ color: 'rgba(255,255,255,0.6)', minWidth: 300, minHeight: 200 }}>
-                <Loader size={28} className="animate-spin" />
+              <div className="flex flex-col items-center justify-center gap-3" style={{ color: 'var(--paper)', minWidth: 300, minHeight: 200 }}>
+                <Loader size={28} className="animate-spin" aria-hidden="true" />
                 <span className="text-sm">Loading slides…</span>
               </div>
             }
             error={
-              <div className="flex flex-col items-center justify-center gap-2 text-center p-8" style={{ color: 'rgba(255,255,255,0.6)', minWidth: 300 }}>
+              <div className="flex flex-col items-center justify-center gap-2 text-center p-8" style={{ color: 'var(--paper)', minWidth: 300 }}>
                 <span className="text-sm">Could not load PDF.</span>
-                <a href={slidesUrl} target="_blank" rel="noopener noreferrer" className="text-xs underline" style={{ color: 'rgba(255,255,255,0.8)' }}>
+                <a href={slidesUrl} target="_blank" rel="noopener noreferrer" className="text-xs underline" style={{ color: 'var(--paper)' }}>
                   Open directly
                 </a>
               </div>
@@ -165,6 +153,13 @@ export function SlidesViewer({ slidesUrl, talkTitle, onClose }: SlidesViewerProp
               initial={{ opacity: 0, x: 12 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.18 }}
+              style={{
+                border: '2px solid var(--paper)',
+                borderRadius: '6px',
+                boxShadow: '8px 8px 0 rgba(241, 237, 227, 0.18)',
+                overflow: 'hidden',
+                background: '#fff',
+              }}
             >
               <Page
                 pageNumber={pageNumber}
@@ -182,17 +177,14 @@ export function SlidesViewer({ slidesUrl, talkTitle, onClose }: SlidesViewerProp
             type="button"
             onClick={(e) => { e.stopPropagation(); next() }}
             disabled={pageNumber >= numPages}
-            className="absolute right-4 top-1/2 -translate-y-1/2 p-3 rounded-full transition-colors"
+            className="sketch-icon-btn absolute right-4 top-1/2 -translate-y-1/2 p-3"
             style={{
-              color: '#ffffff',
-              background: pageNumber >= numPages ? 'rgba(255,255,255,0.06)' : 'rgba(255,255,255,0.15)',
-              border: 'none',
               cursor: pageNumber >= numPages ? 'not-allowed' : 'pointer',
               opacity: pageNumber >= numPages ? 0.4 : 1,
             }}
             aria-label="Next slide"
           >
-            <ChevronRight size={24} />
+            <ChevronRight size={24} aria-hidden="true" />
           </button>
         )}
 
@@ -202,10 +194,7 @@ export function SlidesViewer({ slidesUrl, talkTitle, onClose }: SlidesViewerProp
             className="absolute bottom-5 left-1/2 -translate-x-1/2 flex items-center gap-3"
             onClick={(e) => e.stopPropagation()}
           >
-            <span
-              className="text-xs font-medium px-3 py-1 rounded-full"
-              style={{ color: '#ffffff', background: 'rgba(255,255,255,0.15)' }}
-            >
+            <span className="sketch-badge" style={{ fontFamily: 'var(--font-mono)' }}>
               {pageNumber} / {numPages}
             </span>
           </div>

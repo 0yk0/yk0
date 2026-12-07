@@ -12,13 +12,13 @@ interface SEOProps {
   article?: boolean
 }
 
-export function SEO({ 
-  title = 'Yatheesh Konduru - UI Architect & Principal Frontend Engineer', 
-  description = 'Experienced UI Architect and Principal Frontend Engineer specializing in enterprise-grade frontend systems, offline-first React + Electron applications, micro-frontend architecture, design systems, and large-scale data visualization. 15 years building scalable web applications for enterprise teams.',
+export function SEO({
+  title = 'Yatheesh Konduru - Software Architect & Principal Engineer',
+  description = 'Software Architect and Principal Engineer with 15 years building enterprise systems: offline-first React + Electron platforms, micro-frontend architecture, design systems, and large-scale data visualization. Led 15-engineer teams, owned architecture and technology-stack decisions, and stayed accountable for delivery. Open to remote roles with EU timezone overlap.',
   image = '/og-image.png',
   url = 'https://yk0.in',
   type = 'website',
-  keywords = 'UI Architect, Principal Frontend Engineer, React Developer, Electron Developer, Micro-Frontends, Design Systems, Frontend Architecture, TypeScript Expert, Enterprise Frontend, Offline-First Applications, Data Visualization, Web Performance, GenAI Frontend Development',
+  keywords = 'Software Architect, Principal Engineer, Staff Engineer, Frontend Architect, Architecture Leadership, Technology Strategy, React, TypeScript, Electron, Micro-Frontends, Design Systems, Offline-First Applications, Data Visualization, Enterprise Frontend, Remote EU',
   author = 'Yatheesh Konduru',
   publishedTime,
   article = false
@@ -31,46 +31,40 @@ export function SEO({
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Yatheesh Konduru",
-    "jobTitle": "UI Architect / Principal Frontend Engineer",
-    "description": "UI Architect specializing in enterprise-grade frontend systems, React + Electron applications, micro-frontends, and design systems with 15 years of experience",
+    "jobTitle": "Software Architect / Principal Engineer",
+    "description": "Software Architect and Principal Engineer with 15 years building enterprise systems: offline-first React + Electron platforms, micro-frontend architecture, design systems, and large-scale data visualization.",
     "url": "https://yk0.in",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Bangalore",
+      "addressCountry": "IN"
+    },
     "sameAs": [
-      "https://www.linkedin.com/in/yatheeshkonduru/"
+      "https://www.linkedin.com/in/yatheeshkonduru/",
+      "https://github.com/0yk0"
     ],
     "knowsAbout": [
+      "Software Architecture",
+      "Software Architecture Patterns",
+      "Frontend Architecture",
+      "Micro-Frontend Architecture",
+      "Design Systems",
+      "Offline-First Applications",
       "React",
       "TypeScript",
       "Electron",
-      "Micro-Frontend Architecture",
-      "Design Systems",
-      "Frontend Performance Optimization",
+      "Web Performance",
       "Data Visualization",
-      "Offline-First Applications",
-      "UI Architecture",
-      "Web Development",
-      "JavaScript",
-      "GenAI Frontend Development"
+      "Accessibility",
+      "Technology Strategy",
+      "GenAI-Assisted Software Development"
     ],
-    "alumniOf": {
-      "@type": "Organization",
-      "name": "Software Engineering"
-    },
     "hasOccupation": {
       "@type": "Occupation",
-      "name": "UI Architect",
+      "name": "Software Architect",
       "occupationLocation": {
         "@type": "Place",
         "name": "Bangalore, India"
-      },
-      "estimatedSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "USD",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 150000,
-          "maxValue": 250000,
-          "unitText": "YEAR"
-        }
       },
       "experienceRequirements": {
         "@type": "OccupationalExperienceRequirements",
@@ -84,27 +78,13 @@ export function SEO({
     "@context": "https://schema.org",
     "@type": "WebSite",
     "name": "Yatheesh Konduru Portfolio",
-    "description": "Professional portfolio showcasing frontend architecture, React development, and UI engineering expertise",
+    "description": "Architecture writing and selected work from Yatheesh Konduru — software architecture, system design, and enterprise frontend engineering",
     "url": "https://yk0.in",
     "author": {
       "@type": "Person",
       "name": "Yatheesh Konduru"
     },
     "inLanguage": "en-US"
-  }
-
-  // Professional Service Schema
-  const professionalServiceSchema = {
-    "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    "name": "Yatheesh Konduru - Frontend Architecture Consulting",
-    "description": "Expert frontend architecture consulting for enterprise applications",
-    "provider": {
-      "@type": "Person",
-      "name": "Yatheesh Konduru"
-    },
-    "serviceType": "Frontend Architecture & UI Engineering",
-    "areaServed": "Global"
   }
 
   // Article Schema (for blog posts)
@@ -171,9 +151,6 @@ export function SEO({
       </script>
       <script type="application/ld+json">
         {JSON.stringify(websiteSchema)}
-      </script>
-      <script type="application/ld+json">
-        {JSON.stringify(professionalServiceSchema)}
       </script>
       {articleSchema && (
         <script type="application/ld+json">

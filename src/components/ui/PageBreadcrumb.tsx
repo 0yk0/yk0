@@ -11,7 +11,7 @@ interface PageBreadcrumbProps {
 }
 
 /**
- * Clean breadcrumb navigation with modern styling.
+ * Hand-drawn breadcrumb trail.
  */
 export function PageBreadcrumb({ crumbs }: PageBreadcrumbProps) {
   const rippleNavigate = useRippleNavigate()
@@ -23,22 +23,17 @@ export function PageBreadcrumb({ crumbs }: PageBreadcrumbProps) {
   }
 
   return (
-    <nav
-      aria-label="Breadcrumb"
-      style={{ borderBottom: '1px solid var(--border)' }}
-    >
-      <div className="gr-container py-3">
-        <ol className="flex items-center gap-1.5 flex-wrap" style={{ listStyle: 'none', margin: 0, padding: 0 }}>
-          {/* Home */}
+    <nav aria-label="Breadcrumb">
+      <div className="gr-container pt-3">
+        <ol className="flex items-center gap-1.5 flex-wrap m-0 p-0 list-none">
           <li className="flex items-center gap-1">
             <a
               href="/"
               onClick={(e) => handleClick(e, '/')}
-              className="flex items-center gap-1 text-xs font-medium transition-colors hover:underline rounded-lg px-2 py-1"
-              style={{ color: 'var(--link)', textDecoration: 'none', cursor: 'pointer' }}
+              className="sketch-crumb"
               aria-label="Home"
             >
-              <Home size={12} strokeWidth={2} />
+              <Home size={12} strokeWidth={2} aria-hidden="true" />
               <span>Home</span>
             </a>
           </li>
@@ -50,13 +45,13 @@ export function PageBreadcrumb({ crumbs }: PageBreadcrumbProps) {
                 <ChevronRight
                   size={12}
                   strokeWidth={2}
-                  style={{ color: 'var(--text-subtle)', flexShrink: 0 }}
+                  style={{ color: 'var(--ink-subtle)', flexShrink: 0 }}
                   aria-hidden="true"
                 />
                 {isLast || !crumb.to ? (
                   <span
-                    className="text-xs font-medium truncate px-2 py-1 rounded-lg"
-                    style={{ color: 'var(--text-muted)', maxWidth: '40ch' }}
+                    className="sketch-crumb truncate"
+                    style={{ color: 'var(--ink-muted)', maxWidth: '40ch' }}
                     aria-current={isLast ? 'page' : undefined}
                   >
                     {crumb.label}
@@ -65,8 +60,7 @@ export function PageBreadcrumb({ crumbs }: PageBreadcrumbProps) {
                   <a
                     href={crumb.to}
                     onClick={(e) => handleClick(e, crumb.to!)}
-                    className="text-xs font-medium transition-colors hover:underline rounded-lg px-2 py-1"
-                    style={{ color: 'var(--link)', textDecoration: 'none', cursor: 'pointer' }}
+                    className="sketch-crumb"
                   >
                     {crumb.label}
                   </a>
@@ -75,6 +69,7 @@ export function PageBreadcrumb({ crumbs }: PageBreadcrumbProps) {
             )
           })}
         </ol>
+        <div className="sketch-rule mt-3" aria-hidden="true" />
       </div>
     </nav>
   )

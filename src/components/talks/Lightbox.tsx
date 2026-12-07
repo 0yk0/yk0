@@ -48,7 +48,7 @@ export function Lightbox({ photos, index, onClose, onNavigate }: LightboxProps) 
         exit={{ opacity: 0 }}
         transition={{ duration: 0.2 }}
         className="fixed inset-0 z-[999] flex items-center justify-center"
-        style={{ backgroundColor: 'rgba(0,0,0,0.88)', backdropFilter: 'blur(6px)' }}
+        style={{ backgroundColor: 'rgba(22, 21, 18, 0.94)', backdropFilter: 'blur(4px)' }}
         onClick={onClose}
         aria-modal="true"
         role="dialog"
@@ -58,11 +58,11 @@ export function Lightbox({ photos, index, onClose, onNavigate }: LightboxProps) 
         <button
           type="button"
           onClick={onClose}
-          className="absolute top-4 right-4 p-2 rounded-full transition-colors"
-          style={{ color: '#ffffff', background: 'rgba(255,255,255,0.15)', border: 'none', cursor: 'pointer' }}
+          className="sketch-icon-btn absolute top-4 right-4"
+          style={{ zIndex: 3 }}
           aria-label="Close photo viewer"
         >
-          <X size={20} />
+          <X size={20} aria-hidden="true" />
         </button>
 
         {/* Prev arrow */}
@@ -70,11 +70,11 @@ export function Lightbox({ photos, index, onClose, onNavigate }: LightboxProps) 
           <button
             type="button"
             onClick={(e) => { e.stopPropagation(); prev() }}
-            className="absolute left-4 top-1/2 -translate-y-1/2 p-3 rounded-full transition-colors"
-            style={{ color: '#ffffff', background: 'rgba(255,255,255,0.15)', border: 'none', cursor: 'pointer' }}
+            className="sketch-icon-btn absolute left-4 top-1/2 -translate-y-1/2 p-3"
+            style={{ zIndex: 3 }}
             aria-label="Previous photo"
           >
-            <ChevronLeft size={24} />
+            <ChevronLeft size={24} aria-hidden="true" />
           </button>
         )}
 
@@ -88,8 +88,17 @@ export function Lightbox({ photos, index, onClose, onNavigate }: LightboxProps) 
           src={photo.src}
           alt={photo.alt}
           onClick={(e) => e.stopPropagation()}
-          className="max-h-[88vh] max-w-[88vw] rounded-lg object-contain shadow-2xl"
-          style={{ userSelect: 'none' }}
+          className="object-contain"
+          style={{
+            userSelect: 'none',
+            maxWidth: '84vw',
+            maxHeight: '88vh',
+            border: '3px solid var(--paper)',
+            borderRadius: '14px 20px 12px 22px / 20px 12px 22px 14px',
+            filter: 'grayscale(1) contrast(1.08)',
+            boxShadow: '8px 8px 0 rgba(241, 237, 227, 0.18)',
+            zIndex: 1,
+          }}
           draggable={false}
         />
 
@@ -98,19 +107,19 @@ export function Lightbox({ photos, index, onClose, onNavigate }: LightboxProps) 
           <button
             type="button"
             onClick={(e) => { e.stopPropagation(); next() }}
-            className="absolute right-4 top-1/2 -translate-y-1/2 p-3 rounded-full transition-colors"
-            style={{ color: '#ffffff', background: 'rgba(255,255,255,0.15)', border: 'none', cursor: 'pointer' }}
+            className="sketch-icon-btn absolute right-4 top-1/2 -translate-y-1/2 p-3"
+            style={{ zIndex: 3 }}
             aria-label="Next photo"
           >
-            <ChevronRight size={24} />
+            <ChevronRight size={24} aria-hidden="true" />
           </button>
         )}
 
         {/* Counter */}
         {total > 1 && (
           <div
-            className="absolute bottom-5 left-1/2 -translate-x-1/2 text-xs font-medium px-3 py-1 rounded-full"
-            style={{ color: '#ffffff', background: 'rgba(255,255,255,0.15)' }}
+            className="sketch-badge absolute bottom-5 left-1/2 -translate-x-1/2"
+            style={{ fontFamily: 'var(--font-mono)', zIndex: 3 }}
           >
             {index + 1} / {total}
           </div>

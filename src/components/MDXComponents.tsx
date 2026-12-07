@@ -4,41 +4,52 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
   return {
     // Headings
     h1: ({ children }) => (
-      <h1 className="text-4xl md:text-5xl font-extrabold text-[var(--text)] mt-16 mb-8 leading-tight first:mt-0 scroll-mt-20">
+      <h1 className="text-4xl md:text-5xl mt-16 mb-8 leading-tight first:mt-0 scroll-mt-20">
         {children}
       </h1>
     ),
     h2: ({ children }) => (
-      <h2 className="text-3xl md:text-4xl font-extrabold text-[var(--text)] mt-16 mb-6 pb-4 border-b-2 border-[var(--border)] leading-tight scroll-mt-20 relative group">
-        <span className="absolute -left-8 text-[#F5C542] opacity-0 group-hover:opacity-100 transition-opacity">#</span>
+      <h2 className="text-3xl md:text-4xl mt-16 mb-6 leading-tight scroll-mt-20 relative group">
+        <span className="absolute -left-8 opacity-0 group-hover:opacity-100 transition-opacity" style={{ color: 'var(--ink-subtle)', fontFamily: 'var(--font-mono)' }} aria-hidden="true">#</span>
         {children}
+        <span className="sketch-rule mt-3 block" aria-hidden="true" />
       </h2>
     ),
     h3: ({ children }) => (
-      <h3 className="text-2xl md:text-3xl font-bold text-[var(--text)] mt-12 mb-5 leading-snug scroll-mt-20 relative group pl-4 border-l-4 border-[#F5C542]">
+      <h3 className="text-2xl md:text-3xl mt-12 mb-5 leading-snug scroll-mt-20 relative group pl-4" style={{ borderLeft: '3px solid var(--ink)' }}>
         {children}
       </h3>
     ),
     h4: ({ children }) => (
-      <h4 className="text-xl md:text-2xl font-bold text-[var(--text)] mt-10 mb-4 scroll-mt-20 relative group flex items-center gap-3">
-        <span className="w-2.5 h-2.5 rounded-full bg-[#F5C542] flex-shrink-0"></span>
+      <h4 className="text-xl md:text-2xl mt-10 mb-4 scroll-mt-20 relative group flex items-center gap-3">
+        <span
+          className="flex-shrink-0"
+          aria-hidden="true"
+          style={{
+            width: 10,
+            height: 10,
+            borderRadius: '48% 52% 45% 55% / 52% 46% 54% 48%',
+            backgroundColor: 'var(--marker-strong)',
+            border: '1.5px solid var(--ink)',
+          }}
+        />
         {children}
       </h4>
     ),
     h5: ({ children }) => (
-      <h5 className="text-lg md:text-xl font-bold text-[var(--text-body)] mt-8 mb-3 scroll-mt-20 uppercase tracking-wide">
+      <h5 className="text-lg md:text-xl mt-8 mb-3 scroll-mt-20 uppercase tracking-wide" style={{ fontFamily: 'var(--font-mono)', color: 'var(--ink-soft)' }}>
         {children}
       </h5>
     ),
     h6: ({ children }) => (
-      <h6 className="text-base md:text-lg font-semibold text-[var(--text-muted)] mt-6 mb-3 scroll-mt-20 italic">
+      <h6 className="text-base md:text-lg mt-6 mb-3 scroll-mt-20 italic" style={{ fontFamily: 'var(--font-mono)', color: 'var(--ink-muted)' }}>
         {children}
       </h6>
     ),
 
     // Paragraphs
     p: ({ children }) => (
-      <p className="text-lg text-[var(--text-body)] leading-relaxed mb-6">
+      <p className="text-base leading-relaxed mb-6" style={{ color: 'var(--ink-soft)' }}>
         {children}
       </p>
     ),
@@ -47,7 +58,8 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
     a: ({ href, children }) => (
       <a
         href={href}
-        className="text-[var(--link)] font-medium no-underline hover:underline transition-colors"
+        className="no-underline hover:underline"
+        style={{ color: 'var(--ink)', fontWeight: 500 }}
         target={href?.startsWith('http') ? '_blank' : undefined}
         rel={href?.startsWith('http') ? 'noopener noreferrer' : undefined}
       >
@@ -57,19 +69,26 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
 
     // Lists
     ul: ({ children }) => (
-      <ul className="text-[var(--text-body)] my-6 space-y-3 list-none ml-0">
+      <ul className="my-6 space-y-3 list-none ml-0 p-0" style={{ color: 'var(--ink-soft)' }}>
         {children}
       </ul>
     ),
     ol: ({ children }) => (
-      <ol className="text-[var(--text-body)] my-6 space-y-3 list-none ml-0">
+      <ol className="my-6 space-y-3 list-none ml-0 p-0" style={{ color: 'var(--ink-soft)' }}>
         {children}
       </ol>
     ),
     li: ({ children }) => (
-      <li className="text-lg text-[var(--text-body)] leading-relaxed pl-8 relative group">
-        <span className="absolute left-0 top-2 w-5 h-5 flex items-center justify-center">
-          <span className="w-2.5 h-2.5 rounded-full bg-[#F5C542] group-hover:scale-125 transition-transform"></span>
+      <li className="text-base leading-relaxed pl-8 relative group" style={{ color: 'var(--ink-soft)' }}>
+        <span className="absolute left-0 top-2.5 flex items-center justify-center" aria-hidden="true">
+          <span
+            className="w-2.5 h-2.5 group-hover:scale-125 transition-transform"
+            style={{
+              borderRadius: '48% 52% 45% 55% / 52% 46% 54% 48%',
+              backgroundColor: 'var(--marker-strong)',
+              border: '1.5px solid var(--ink)',
+            }}
+          />
         </span>
         {children}
       </li>
@@ -81,7 +100,15 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
 
       if (isInline) {
         return (
-          <code className="text-[var(--text)] bg-[var(--code-inline-bg)] px-2 py-0.5 rounded-lg text-sm font-mono border border-[var(--border)]">
+          <code
+            className="px-2 py-0.5 text-sm"
+            style={{
+              color: 'var(--code-inline-text)',
+              backgroundColor: 'var(--code-inline-bg)',
+              border: '1.5px solid var(--ink)',
+              borderRadius: '7px 10px 6px 9px / 9px 6px 10px 7px',
+            }}
+          >
             {children}
           </code>
         )
@@ -123,54 +150,30 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
       }
 
       return (
-        <div className="code-block-wrapper my-8 group">
-          {language && (
-            <div
-              className="code-block-header border border-b-0 rounded-t-xl px-4 py-2.5 flex items-center justify-between"
-              style={{
-                backgroundColor: 'var(--code-bg-header)',
-                borderColor: 'var(--code-border)',
-              }}
-            >
+        <div className="code-block-wrapper group">
+          <div className="code-block-header">
+            <span className="flex items-center gap-2">
               <span
-                className="text-xs font-semibold uppercase tracking-wider flex items-center gap-2"
-                style={{ color: 'var(--code-text-muted)' }}
-              >
-                <span
-                  className="w-2.5 h-2.5 rounded-full"
-                  style={{ backgroundColor: 'var(--code-text-muted)' }}
-                ></span>
-                {language}
-              </span>
-              <button
-                onClick={handleCopy}
-                className="text-xs font-medium opacity-0 group-hover:opacity-100 transition-all px-3 py-1 rounded-lg"
+                aria-hidden="true"
                 style={{
-                  color: 'var(--code-text)',
-                  backgroundColor: 'transparent',
-                  border: '1px solid var(--code-border)',
-                  cursor: 'pointer',
+                  width: 9,
+                  height: 9,
+                  borderRadius: '48% 52% 45% 55% / 52% 46% 54% 48%',
+                  border: '1.5px solid var(--ink-muted)',
+                  display: 'inline-block',
                 }}
-                onMouseEnter={(e) => {
-                  (e.currentTarget as HTMLElement).style.backgroundColor = 'rgba(0,0,0,0.1)'
-                }}
-                onMouseLeave={(e) => {
-                  (e.currentTarget as HTMLElement).style.backgroundColor = 'transparent'
-                }}
-                aria-label="Copy code to clipboard"
-              >
-                Copy
-              </button>
-            </div>
-          )}
-          <pre
-            className={`border ${language ? 'rounded-b-xl' : 'rounded-xl'} p-6 overflow-x-auto shadow-lg relative text-sm leading-relaxed`}
-            style={{
-              backgroundColor: 'var(--code-bg)',
-              borderColor: 'var(--code-border)',
-              color: 'var(--code-text)',
-            }}
-          >
+              />
+              {language || 'code'}
+            </span>
+            <button
+              onClick={handleCopy}
+              className="opacity-60 group-hover:opacity-100 transition-opacity"
+              aria-label="Copy code to clipboard"
+            >
+              Copy
+            </button>
+          </div>
+          <pre>
             {children}
           </pre>
         </div>
@@ -179,9 +182,22 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
 
     // Blockquote
     blockquote: ({ children }) => (
-      <blockquote className="border-l-4 border-[#F5C542] bg-[var(--accent-light)] rounded-r-xl my-8 relative overflow-hidden group">
+      <blockquote
+        className="my-8 relative"
+        style={{
+          borderLeft: '3px solid var(--ink)',
+          background: 'var(--paper-inset)',
+          borderRadius: '3px 14px 16px 3px / 3px 18px 12px 3px',
+        }}
+      >
         <div className="pl-6 pr-4 py-4 relative">
-          <div className="absolute -top-2 -left-2 text-6xl text-[#F5C542] opacity-10 font-serif leading-none">&ldquo;</div>
+          <div
+            className="absolute -top-2 -left-2 text-6xl leading-none opacity-20 select-none"
+            style={{ color: 'var(--ink)', fontFamily: 'var(--font-hand)' }}
+            aria-hidden="true"
+          >
+            &ldquo;
+          </div>
           <div className="relative z-10">
             {children}
           </div>
@@ -191,7 +207,7 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
 
     // Tables
     table: ({ children }) => (
-      <div className="my-10 overflow-hidden rounded-xl border border-[var(--border)] shadow-sm">
+      <div className="mdx-table">
         <div className="overflow-x-auto">
           <table className="w-full border-collapse">
             {children}
@@ -200,27 +216,30 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
       </div>
     ),
     thead: ({ children }) => (
-      <thead className="bg-[var(--surface-inset)] border-b-2 border-[var(--border)]">
+      <thead style={{ backgroundColor: 'var(--paper-deep)', borderBottom: '2px solid var(--ink)' }}>
         {children}
       </thead>
     ),
     tbody: ({ children }) => (
-      <tbody className="divide-y divide-[var(--border)]">
+      <tbody>
         {children}
       </tbody>
     ),
     tr: ({ children }) => (
-      <tr className="hover:bg-[var(--surface-inset)] transition-colors duration-150">
+      <tr className="transition-colors duration-150">
         {children}
       </tr>
     ),
     th: ({ children }) => (
-      <th className="text-[var(--text)] font-bold text-left p-4 uppercase text-sm tracking-wider">
+      <th
+        className="text-left p-4 uppercase text-sm tracking-wider"
+        style={{ color: 'var(--ink)', fontFamily: 'var(--font-mono)', borderBottom: '1.5px solid var(--ink)' }}
+      >
         {children}
       </th>
     ),
     td: ({ children }) => (
-      <td className="text-[var(--text-body)] p-4 text-base">
+      <td className="p-4 text-base" style={{ color: 'var(--ink-soft)', borderBottom: '1px solid var(--ink-line)' }}>
         {children}
       </td>
     ),
@@ -231,25 +250,25 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
 
       if (text.match(/^(Before|After|Example|Note|Warning|Tip|Important):/i)) {
         const type = text.split(':')[0].toLowerCase()
-        const colors: Record<string, string> = {
-          before: 'bg-red-100 text-red-700 border-red-300',
-          after: 'bg-green-100 text-green-700 border-green-300',
-          example: 'bg-blue-100 text-blue-700 border-blue-300',
-          note: 'bg-amber-100 text-amber-700 border-amber-300',
-          warning: 'bg-orange-100 text-orange-700 border-orange-300',
-          tip: 'bg-purple-100 text-purple-700 border-purple-300',
-          important: 'bg-pink-100 text-pink-700 border-pink-300',
+        const stampClasses: Record<string, string> = {
+          before: 'mdx-stamp--before',
+          after: 'mdx-stamp--after',
+          example: 'mdx-stamp--example',
+          note: 'mdx-stamp--note',
+          warning: 'mdx-stamp--warning',
+          tip: 'mdx-stamp--tip',
+          important: 'mdx-stamp--important',
         }
 
         return (
-          <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-sm font-bold border ${colors[type] || 'bg-[var(--surface-inset)] text-[var(--text)] border-[var(--border)]'}`}>
+          <span className={`mdx-stamp ${stampClasses[type] || ''}`}>
             {children}
           </span>
         )
       }
 
       return (
-        <strong className="text-[var(--text)] font-bold">
+        <strong style={{ color: 'var(--ink)', fontWeight: 700 }}>
           {children}
         </strong>
       )
@@ -257,26 +276,23 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
 
     // Emphasis/Italic
     em: ({ children }) => (
-      <em className="text-[var(--text-body)] italic">
+      <em className="italic" style={{ color: 'var(--ink-soft)' }}>
         {children}
       </em>
     ),
 
     // Horizontal Rule
     hr: () => (
-      <div className="my-16 relative">
-        <hr className="border-0 h-px bg-gradient-to-r from-transparent via-[var(--border)] to-transparent" />
-        <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-[#F5C542]"></div>
+      <div className="mdx-hr">
+        <div className="sketch-rule" aria-hidden="true" />
       </div>
     ),
 
     // Images
     img: ({ src, alt }) => (
-      <img
-        src={src}
-        alt={alt || ''}
-        className="rounded-xl shadow-md my-8 w-full border border-[var(--border)]"
-      />
+      <span className="sketch-photo sketch-photo--contain my-8">
+        <img src={src} alt={alt || ''} />
+      </span>
     ),
 
     ...components,

@@ -4,9 +4,9 @@ import { SEO } from '../components/seo/SEO'
 export function ContactPage() {
   return (
     <>
-      <SEO 
-        title="Contact - Yatheesh Konduru | Let's Connect"
-        description="Get in touch for UI Architect / Principal Frontend Engineer roles. Available for hybrid work with immediate start."
+      <SEO
+        title="Contact - Yatheesh Konduru | Architect & Principal Roles"
+        description="Get in touch about Software Architect, Principal Engineer, or Staff Engineer roles."
       />
       <Contact />
     </>

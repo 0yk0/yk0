@@ -8,7 +8,7 @@ import { track } from '../../lib/analytics.ts'
 
 const navLinks = [
   { label: 'Home', to: '/' },
-  { label: 'Expertise', to: '/expertise' },
+  { label: 'Architecture', to: '/expertise' },
   { label: 'Projects', to: '/projects' },
   { label: 'Talks', to: '/talks' },
   { label: 'Blog', to: '/blog' },
@@ -40,42 +40,24 @@ export function Navbar() {
     rippleNavigate(to, originFromEvent(e))
   }
 
+  function handleThemeToggle(e: React.MouseEvent<HTMLButtonElement>) {
+    const rect = e.currentTarget.getBoundingClientRect()
+    track('theme_toggle', { from: theme, to: theme === 'light' ? 'dark' : 'light' })
+    toggleTheme({ x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 })
+  }
+
   return (
-    <header
-      className="sticky top-0 z-50 transition-all duration-200"
-      style={{
-        backgroundColor: isDark ? '#0f172a' : '#ffffff',
-        boxShadow: isDark ? '0 1px 3px rgba(0,0,0,0.4)' : '0 1px 3px rgba(0,0,0,0.08)',
-      }}
-    >
+    <header className="site-nav">
       <div className="gr-container-wide">
-        <div className="flex items-center justify-between h-16">
+        <div className="flex h-16 items-center justify-between">
           {/* Logo */}
           <a
             href="/"
             onClick={(e) => handleNavClick(e, '/', 'Logo')}
-            className="flex items-center"
-            style={{ textDecoration: 'none' }}
+            className="site-logo"
             aria-label="Yatheesh Konduru home"
           >
-            <div
-              className="flex items-center justify-center rounded-xl"
-              style={{
-                width: 36,
-                height: 36,
-                backgroundColor: '#F5C542',
-              }}
-            >
-              <span
-                style={{
-                  fontFamily: 'Inter, sans-serif',
-                  fontSize: 14,
-                  fontWeight: 800,
-                  color: '#111827',
-                  letterSpacing: '-0.5',
-                }}
-              >YK</span>
-            </div>
+            <span className="site-logo-mark">YK</span>
           </a>
 
           {/* Desktop nav */}
@@ -85,68 +67,37 @@ export function Navbar() {
                 key={link.to}
                 href={link.to}
                 onClick={(e) => handleNavClick(e, link.to, link.label)}
-                className="px-3.5 py-2 rounded-xl text-sm font-medium transition-all"
-                style={{
-                  color: isActive(link.to) ? (isDark ? '#f1f5f9' : '#111827') : (isDark ? '#94a3b8' : '#6b7280'),
-                  backgroundColor: isActive(link.to) ? (isDark ? '#1e293b' : '#f3f4f6') : 'transparent',
-                  textDecoration: 'none',
-                  cursor: 'pointer',
-                }}
+                className="sketch-nav-link"
+                data-active={isActive(link.to)}
               >
                 {link.label}
               </a>
             ))}
 
-            {/* Theme toggle */}
             <button
               type="button"
-              onClick={(e) => {
-                const rect = e.currentTarget.getBoundingClientRect()
-                track('theme_toggle', { from: theme, to: theme === 'light' ? 'dark' : 'light' })
-                toggleTheme({ x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 })
-              }}
-              className="ml-2 p-2 rounded-xl transition-all"
-              style={{
-                color: isDark ? '#94a3b8' : '#6b7280',
-                background: 'transparent',
-                border: `1px solid ${isDark ? '#334155' : '#e5e7eb'}`,
-                cursor: 'pointer',
-              }}
+              onClick={handleThemeToggle}
+              className="sketch-icon-btn ml-2"
               aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
             >
               {isDark ? <Sun size={16} /> : <Moon size={16} />}
             </button>
 
-            {/* GitHub */}
             <a
               href="https://github.com/0yk0"
               target="_blank"
               rel="noopener noreferrer"
-              className="ml-2 p-2 rounded-xl transition-all"
-              style={{
-                color: isDark ? '#94a3b8' : '#6b7280',
-                border: `1px solid ${isDark ? '#334155' : '#e5e7eb'}`,
-                cursor: 'pointer',
-              }}
+              className="sketch-icon-btn ml-2"
               aria-label="GitHub"
             >
               <Github size={16} />
             </a>
 
-            {/* CTA */}
             <a
               href="https://www.linkedin.com/in/yatheeshkonduru/"
               target="_blank"
               rel="noopener noreferrer"
-              className="ml-1 text-xs font-bold px-5 py-2 rounded-full transition-all"
-              style={{
-                textDecoration: 'none',
-                backgroundColor: '#F5C542',
-                color: '#111827',
-                boxShadow: '0 2px 8px rgba(245, 197, 66, 0.3)',
-              }}
-              onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.backgroundColor = '#E5B532' }}
-              onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.backgroundColor = '#F5C542' }}
+              className="gr-btn gr-btn-primary gr-btn--sm ml-1"
             >
               Connect
             </a>
@@ -156,31 +107,15 @@ export function Navbar() {
           <div className="flex items-center gap-2 md:hidden">
             <button
               type="button"
-              onClick={(e) => {
-                const rect = e.currentTarget.getBoundingClientRect()
-                track('theme_toggle', { from: theme, to: theme === 'light' ? 'dark' : 'light' })
-                toggleTheme({ x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 })
-              }}
-              className="p-2 rounded-xl transition-all"
-              style={{
-                color: isDark ? '#94a3b8' : '#6b7280',
-                background: 'transparent',
-                border: `1px solid ${isDark ? '#334155' : '#e5e7eb'}`,
-                cursor: 'pointer',
-              }}
+              onClick={handleThemeToggle}
+              className="sketch-icon-btn"
               aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
             >
               {isDark ? <Sun size={18} /> : <Moon size={18} />}
             </button>
             <button
               type="button"
-              className="p-2 rounded-xl transition-all"
-              style={{
-                color: isDark ? '#94a3b8' : '#6b7280',
-                background: 'transparent',
-                border: `1px solid ${isDark ? '#334155' : '#e5e7eb'}`,
-                cursor: 'pointer',
-              }}
+              className="sketch-icon-btn"
               onClick={() => setMobileOpen((o) => !o)}
               aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
             >
@@ -190,6 +125,8 @@ export function Navbar() {
         </div>
       </div>
 
+      <div className="sketch-rule site-nav-rule" aria-hidden="true" />
+
       {/* Mobile drawer */}
       <AnimatePresence>
         {mobileOpen && (
@@ -198,12 +135,9 @@ export function Navbar() {
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="overflow-hidden md:hidden"
-            style={{
-              backgroundColor: isDark ? '#0f172a' : '#ffffff',
-              borderTop: `1px solid ${isDark ? '#334155' : '#e5e7eb'}`,
-            }}
+            className="site-nav-drawer overflow-hidden md:hidden"
           >
+            <div className="sketch-rule" aria-hidden="true" />
             <nav aria-label="Mobile navigation" className="gr-container py-3 flex flex-col gap-1">
               {navLinks.map((link) => (
                 <a
@@ -213,13 +147,8 @@ export function Navbar() {
                     setMobileOpen(false)
                     handleNavClick(e, link.to, link.label)
                   }}
-                  className="px-4 py-3 rounded-xl text-sm font-medium transition-all"
-                  style={{
-                    textDecoration: 'none',
-                    color: isActive(link.to) ? (isDark ? '#f1f5f9' : '#111827') : (isDark ? '#94a3b8' : '#6b7280'),
-                    backgroundColor: isActive(link.to) ? (isDark ? '#1e293b' : '#f3f4f6') : 'transparent',
-                    cursor: 'pointer',
-                  }}
+                  className="sketch-nav-link w-full"
+                  data-active={isActive(link.to)}
                 >
                   {link.label}
                 </a>
@@ -228,12 +157,7 @@ export function Navbar() {
                 href="https://www.linkedin.com/in/yatheeshkonduru/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-2 text-center text-xs font-bold px-5 py-3 rounded-full"
-                style={{
-                  textDecoration: 'none',
-                  backgroundColor: '#F5C542',
-                  color: '#111827',
-                }}
+                className="gr-btn gr-btn-primary mt-2 w-full"
                 onClick={() => setMobileOpen(false)}
               >
                 Connect on LinkedIn
@@ -242,12 +166,7 @@ export function Navbar() {
                 href="https://github.com/0yk0"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-center text-xs font-bold px-5 py-3 rounded-full flex items-center justify-center gap-2"
-                style={{
-                  textDecoration: 'none',
-                  border: `2px solid ${isDark ? '#334155' : '#e5e7eb'}`,
-                  color: isDark ? '#94a3b8' : '#6b7280',
-                }}
+                className="gr-btn gr-btn-secondary mt-1 w-full"
                 onClick={() => setMobileOpen(false)}
               >
                 <Github size={14} />

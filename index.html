@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     
     <!-- Primary Meta Tags -->
-    <title>Yatheesh Konduru - UI Architect & Principal Frontend Engineer</title>
-    <meta name="title" content="Yatheesh Konduru - UI Architect & Principal Frontend Engineer" />
-    <meta name="description" content="Experienced UI Architect specializing in enterprise-grade frontend systems, React + Electron applications, micro-frontends, and design systems. 10+ years of experience." />
-    <meta name="keywords" content="UI Architect, Principal Frontend Engineer, React Developer, TypeScript Expert, Electron Developer, Micro-Frontends, Design Systems, Frontend Architecture, Yatheesh Konduru" />
+    <title>Yatheesh Konduru - Software Architect &amp; Principal Engineer</title>
+    <meta name="title" content="Yatheesh Konduru - Software Architect & Principal Engineer" />
+    <meta name="description" content="Software Architect and Principal Engineer with 15 years building enterprise systems — offline-first React + Electron platforms, micro-frontend architecture, design systems, and large-scale data visualization. Open to remote roles with EU timezone overlap." />
+    <meta name="keywords" content="Software Architect, Principal Engineer, Staff Engineer, Frontend Architect, Architecture Leadership, Technology Strategy, React, TypeScript, Electron, Micro-Frontends, Design Systems, Offline-First Applications, Data Visualization, Remote EU, Yatheesh Konduru" />
     <meta name="author" content="Yatheesh Konduru" />
     <meta name="robots" content="index, follow" />
     
@@ -21,8 +21,8 @@
     <!-- Open Graph / Facebook / LinkedIn -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://yk0.in" />
-    <meta property="og:title" content="Yatheesh Konduru - UI Architect & Principal Frontend Engineer" />
-    <meta property="og:description" content="Experienced UI Architect specializing in enterprise-grade frontend systems, React + Electron applications, micro-frontends, and design systems." />
+    <meta property="og:title" content="Yatheesh Konduru - Software Architect & Principal Engineer" />
+    <meta property="og:description" content="Software Architect and Principal Engineer — 15 years owning architecture, 15-engineer teams, and delivery for enterprise systems. Open to remote roles with EU overlap." />
     <meta property="og:image" content="https://yk0.in/og-image.png" />
     <meta property="og:site_name" content="Yatheesh Konduru Portfolio" />
     <meta property="og:locale" content="en_US" />
@@ -30,8 +30,8 @@
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content="https://yk0.in" />
-    <meta name="twitter:title" content="Yatheesh Konduru - UI Architect & Principal Frontend Engineer" />
-    <meta name="twitter:description" content="Experienced UI Architect specializing in enterprise-grade frontend systems, React + Electron applications, micro-frontends, and design systems." />
+    <meta name="twitter:title" content="Yatheesh Konduru - Software Architect & Principal Engineer" />
+    <meta name="twitter:description" content="Software Architect and Principal Engineer — 15 years owning architecture, 15-engineer teams, and delivery for enterprise systems. Open to remote roles with EU overlap." />
     <meta name="twitter:image" content="https://yk0.in/og-image.png" />
     
     <!-- Geo Tags -->
@@ -39,13 +39,13 @@
     <meta name="geo.placename" content="India" />
     
     <!-- Theme Color -->
-    <meta name="theme-color" content="#F5C542" />
+    <meta name="theme-color" content="#FAF8F5" />
     
     <!-- Preconnect for Performance -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" />
   </head>
   <body>
     <!-- Apply saved theme before React mounts to avoid flash -->
@@ -56,6 +56,27 @@
       } catch(e) {}
     </script>
     <div id="root"></div>
+
+    <!-- Hand-drawn edge filters. Keep this in the DOM (not display:none) so CSS filter references resolve. -->
+    <svg
+      aria-hidden="true"
+      focusable="false"
+      width="0"
+      height="0"
+      style="position:absolute;width:0;height:0;overflow:hidden"
+    >
+      <defs>
+        <filter id="sketch-wobble" x="-12%" y="-12%" width="124%" height="124%" color-interpolation-filters="sRGB">
+          <feTurbulence type="fractalNoise" baseFrequency="0.012 0.018" numOctaves="2" seed="7" result="noise" />
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="3" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+        <filter id="sketch-wobble-soft" x="-12%" y="-12%" width="124%" height="124%" color-interpolation-filters="sRGB">
+          <feTurbulence type="fractalNoise" baseFrequency="0.018 0.026" numOctaves="2" seed="3" result="noise" />
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.1" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </defs>
+    </svg>
+
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

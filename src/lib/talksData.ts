@@ -10,6 +10,27 @@ import type { Talk } from './talks.ts'
 
 const talks: Talk[] = [
   {
+    id: 'designing_for_10x_growth',
+    slug: 'designing-for-10x-growth',
+    title: 'Designing for 10x Growth Without Over-Engineering Today',
+    venue: 'Venue to be announced',
+    location: 'Bengaluru, India',
+    date: 'Date to be announced',
+    status: 'upcoming',
+    description:
+      'Tenfold growth rarely breaks your servers — it breaks your teams. Capacity you can buy; coordination you cannot. ' +
+      'This talk replaces "design for scale" advice with a test you can run on a proposal in ten minutes: can we ' +
+      'retrofit this later, and how far does the decision spread? Almost everything is deferrable. The exceptions — ' +
+      'identity, ownership, stable IDs, event history — are the ones you cannot reconstruct afterwards, and they are ' +
+      'the ones that look like no feature shipped. ' +
+      'It covers when to build them, how to get them funded when they compete with visible work, and five rules for ' +
+      'building modular enough that later features fit, without building a framework nobody asked for.',
+    // The deck lives in a gitignored folder until the talk is confirmed and published.
+    // In dev it resolves locally; production shows no Present button rather than a 404.
+    presentUrl: import.meta.env.DEV ? '/talks/upcoming/designing-for-10x/index.html' : undefined,
+    photos: [],
+  },
+  {
     id: 'react_meetup_101',
     slug: 'is-your-web-app-ready-for-ai',
     title: 'Is Your Web App Ready for AI?',

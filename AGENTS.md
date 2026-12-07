@@ -1,174 +1,65 @@
-# AGENTS.md - Developer Guide for AI Coding Agents
+# AGENTS.md
 
-## Project Overview
-
-A **macOS-inspired portfolio website and blog** (desktop UI metaphor with Finder windows, Dock, MenuBar) built with:
-- **React 19** + TypeScript — functional components only, no `React.FC`
-- **Vite 8** — build tool and dev server (ESM only)
-- **Tailwind CSS 4** — v4 syntax (`@import "tailwindcss"`), utility-first, **dark theme hardcoded** (no light mode toggle)
-- **React Router DOM 7** — routing
-- **Framer Motion 12** — animations
-- **MDX 3** — blog content (rehype-prism-plus for syntax highlighting, remark-gfm, remark-frontmatter)
-- **lucide-react** — icons
+Personal portfolio and blog for Yatheesh Konduru (yk0.in). React 19 + TypeScript + Vite 8 SPA, Tailwind CSS 4, Framer Motion, MDX blog. No backend: the contact form posts to Formspree and analytics go to Microsoft Clarity.
 
 ## Commands
 
 ```bash
-# Development
-npm run dev          # Start dev server at http://localhost:5173
-npm run preview      # Preview production build locally
-
-# Build & type-check
-npm run build        # tsc -b && vite build (outputs to dist/)
-tsc -b               # Type-check only, no build
-tsc -b --force       # Force full recompile
-
-# Linting
-npm run lint         # ESLint all .ts/.tsx files
-npm run lint -- --fix  # Auto-fix lint issues
-
-# Testing
-# No test framework configured. Suggested additions: Vitest + React Testing Library
-# To run a single Vitest test once added:
-#   npx vitest run src/path/to/file.test.ts
+npm run dev      # Vite dev server at http://localhost:5173
+npm run build    # tsc -b && vite build -> dist/  (the only typecheck)
+npm run lint     # eslint .  (ESLint 9 flat config, ignores dist/)
+npm run preview  # serve the production build
 ```
 
-Always run `npm run build` before considering a task complete to catch type errors and build failures.
+- There is no test framework, test script, or CI. Don't invent a test command.
+- `npm run build` is the required final verification.
+- The build warns about >500 kB chunks and a ~1 MB `pdf.worker` asset. That's expected, not a regression.
+- Deploys to Vercel; `vercel.json` rewrites every path to `index.html` so client-side routes work.
 
-## Project Structure
+## Stale docs: trust the code
 
-```
-src/
-├── main.tsx              # Entry point — mounts React root
-├── App.tsx               # Router + HelmetProvider + all routes
-├── index.css             # Global styles (Tailwind v4 import + CSS custom props)
-├── components/
-│   ├── desktop/          # macOS UI chrome: Desktop, MenuBar, Dock, DesktopIcon, DesktopBackground
-│   ├── layout/           # DesktopLayout, EditorLayout, Layout, Sidebar, navigation.ts
-│   ├── sections/         # Page content sections (Hero, Projects, etc.)
-│   ├── blog/             # Blog-specific components (BlogCard, etc.)
-│   ├── ui/               # Primitives: Button, Card, ContactForm, FileIcon
-│   ├── seo/              # SEO / Helmet components
-│   ├── resume/           # Resume-specific components
-│   ├── games/            # Game components
-│   └── MDXComponents.tsx # Custom MDX renderer overrides
-├── pages/                # Route-level components (AboutPage, BlogPage, etc.)
-├── hooks/                # useIsMobile.ts
-├── lib/                  # blog.ts — post manifest + helpers (getAllPosts, getPostBySlug, getPostContent, formatDate)
-├── types/                # TypeScript types (blog.ts, mdx.d.ts, assets.d.ts)
-└── content/blog/         # MDX blog post files (slug.mdx)
-```
+`README.md`, `SETUP_INSTRUCTIONS.md`, and `OS_THEME_GUIDE.md` are outdated. They describe removed macOS/Windows "OS" themes and layouts, an old file tree, and a placeholder Formspree ID. Verify claims against `src/`, `package.json`, and config files instead.
 
-## Architecture Notes
+## Entrypoints and routing
 
-- **Routing**: `/` → `<Desktop>` (macOS landing). Content routes (`/about`, `/projects`, etc.) wrap pages in `<DesktopLayout>` (Finder window). `/blog/:slug` and `/resume` use `<EditorLayout>` (text editor window).
-- **Blog posts**: Metadata is manually declared in `src/lib/blog.ts`. MDX files live in `src/content/blog/<slug>.mdx` and are dynamically imported via `getPostContent(slug)`.
-- **Mobile**: `useIsMobile` hook switches Desktop to an iOS-style app grid; DesktopLayout renders a simplified layout.
-- **Theme**: Site is permanently dark-themed. CSS custom properties `--accent` (`#60a5fa`) and `--border` (`#2c2c2e`) are defined in `:root`. No `useTheme` hook exists — do not add light/dark toggling.
-- **Animations**: Use `framer-motion` `motion.*` components with `initial/animate/transition` props.
+- `src/main.tsx` mounts `App` and calls `Clarity.init('wafg8gqpb9')` at import time.
+- `src/App.tsx` defines every route. All pages render inside `PageLayout` (Navbar + Footer); `/` is the About/Hero page and `/about` redirects to `/`.
+- Existing pages: about, expertise, projects, talks, blog, contact, resume, privacy, 404. The old Finder/editor/desktop layouts no longer exist.
+- Internal navigation intentionally uses plain `<a href>` + `preventDefault()` + `useRippleNavigate()` (View Transitions API), e.g. in Navbar, Hero, and BlogPostPage. Keep the real `href` for accessibility/SEO and follow this pattern instead of routing clicks through React Router `<Link>`.
+- New routes need a `<Route>` in `src/App.tsx`, a link in `Navbar`'s `navLinks` array, and an entry in `public/sitemap.xml` (the sitemap is static, not generated).
 
-## Code Style
+## Where content lives
 
-### TypeScript
-- Strict mode on: `noUnusedLocals`, `noUnusedParameters`, `verbatimModuleSyntax`, `noUncheckedSideEffectImports`, `erasableSyntaxOnly`
-- Use `interface` for object shapes, `type` for unions/intersections/primitives
-- Always include `.tsx` / `.ts` extensions in relative imports
-- Use `import type` for type-only imports
-- Prefix unused parameters with `_` if they cannot be removed
+- **Blog metadata:** hand-maintained in `src/lib/blog.ts` (`blogPosts`). MDX files live at `src/content/blog/<slug>.mdx` and are loaded by `getPostContent(slug)`.
+  - Add a post in both places; the `slug` must match the MDX filename.
+  - MDX frontmatter is **not** used for display — `BlogPostPage` reads `blog.ts`. Editing only frontmatter does nothing. MDX files use a legacy `excerpt` key; `blog.ts` uses `description`.
+  - MDX renders through `MDXProvider` with `useMDXComponents()` from `src/components/MDXComponents.tsx`; add/adjust markdown element styling there.
+- **Talks:** registry in `src/lib/talksData.ts`; photos and slide PDFs under `public/talks/<id>/`. Slides are rendered with react-pdf; the `pdfjs` worker setup must stay in the same module as `<Document>`/`<Page>` (`SlidesViewer.tsx`). A talk may instead (or also) ship a standalone HTML deck at `public/talks/<id>/index.html` and point `presentUrl` at it — it opens in a new tab, supports `?print` (Save as PDF) and `?notes` (speaker notes). `status: 'upcoming'` covers announced talks with no photos or PDF yet. Unconfirmed decks live under `public/talks/upcoming/`, which is gitignored: point `presentUrl` at that path only behind `import.meta.env.DEV`, so production never links to an asset that was never deployed.
+- **Projects / Expertise / Hero:** inline arrays inside their section components under `src/components/sections/`.
+- **Resume:** an HTML document at `/resume`. Content lives in `src/lib/resume.ts`, rendered by `ResumeSheet.tsx` inside `ResumePreview.tsx`. The Download button calls `window.print()`; the `@media print` rules in `src/index.css` turn the sheet into a clean A4 page for "Save as PDF". There is no static PDF (react-pdf is only for talk slides).
 
-### Components
-```tsx
-// Named export, no React.FC, destructured props with types
-import { motion } from 'framer-motion'
-import type { ReactNode } from 'react'
+## Theme and styling
 
-interface CardProps {
-  children: ReactNode
-  className?: string
-}
+- Light theme by default; dark theme via `data-theme="dark"` on `<html>`. `src/hooks/useTheme.ts` owns the `yk0-theme` localStorage key, swaps the favicon, and animates toggles with the View Transitions API. The inline script in `index.html` applies the saved theme before React mounts to avoid a flash.
+- `useTheme` is **not** a context. `App`, `Navbar`, and `Footer` each create their own instance and stay in sync only through the DOM attribute and localStorage. Don't assume toggling in one place re-renders another consumer.
+- Design tokens (`--bg`, `--surface`, `--border`, `--text*`, `--accent` = `#F5C542`, `--blue`, semantic colors, code-block colors) live in `src/index.css` under `:root` and `[data-theme="dark"]`. Prefer `var(--token)`; many components use inline `style` for this.
+- Reusable styling is the `gr-*` CSS layer: `gr-page`, `gr-container(-wide)`, `gr-card`, `gr-btn-primary|secondary|blue|ghost`, `gr-tag-*`, `gr-prose`. Prefer these plus Tailwind utilities.
+- Tailwind 4 is wired through `@tailwindcss/vite`; there is no `tailwind.config` file. Don't introduce `dark:` variants — the site uses its own `data-theme` tokens.
 
-export function Card({ children, className = '' }: CardProps) {
-  return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      className={`rounded-xl border border-[#2c2c2e] bg-[#1c1c1e] ${className}`}
-    >
-      {children}
-    </motion.div>
-  )
-}
-```
+## Code conventions
 
-### Import Order
-```typescript
-// 1. External packages
-import { useState } from 'react'
-import { motion } from 'framer-motion'
-// 2. Internal components / modules
-import { Button } from '../ui/Button.tsx'
-import type { BlogPost } from '../../types/blog'
-// 3. Styles (top-level files only)
-import './index.css'
-// 4. Assets
-import logo from './assets/logo.svg'
-```
+- Named exports only for components/pages (`App` is the sole default export). No `React.FC`; declare a local `interface` for props and destructure them.
+- TS is strict with `noUnusedLocals`, `noUnusedParameters`, `verbatimModuleSyntax`, `erasableSyntaxOnly`, `noUncheckedSideEffectImports`.
+  - Use `import type` for type-only imports; prefix intentionally unused params with `_`.
+  - `erasableSyntaxOnly` forbids enums, namespaces, and constructor parameter properties. Use unions/`const` objects instead.
+- No path aliases; use relative imports. Both `../foo.tsx` and `../foo` resolve (`allowImportingTsExtensions` + bundler resolution) — match the surrounding file.
+- Analytics: import `track` from `src/lib/analytics.ts`; it wraps Clarity and must never throw. Event names are snake_case (`blog_post_view`, `talk_slides_view`, `resume_download`, ...).
+- SEO: each page calls `<SEO ... />` from `src/components/seo/SEO.tsx` (Helmet + JSON-LD, canonical hardcoded to `https://yk0.in`). Add it to any new page.
 
-### Naming
-| Entity | Convention | Example |
-|--------|-----------|---------|
-| Components / Types | PascalCase | `DesktopIcon`, `BlogPost` |
-| Files (components) | PascalCase | `DesktopIcon.tsx` |
-| Files (utils/hooks) | camelCase | `useIsMobile.ts`, `blog.ts` |
-| Hooks | `use` prefix | `useIsMobile` |
-| Constants | UPPER_SNAKE_CASE | `MAX_RETRIES` |
-| Variables/functions | camelCase | `formatDate`, `isMobile` |
+## Gotchas
 
-### Styling
-- Tailwind utility classes are preferred over custom CSS
-- Use `dark:` prefix sparingly — the site is always dark; use explicit color values or CSS custom props instead
-- CSS custom properties: `var(--accent)` for blue accent (`#60a5fa`), `var(--border)` for borders (`#2c2c2e`)
-- Custom CSS goes in `src/index.css`; scoped component styles are acceptable inline via `className`
-- glassmorphism pattern: `bg-white/10 backdrop-blur-xl border border-white/12`
-
-### Error Handling
-```typescript
-// Always type errors; use optional chaining and nullish coalescing
-async function getPostContent(slug: string): Promise<React.ComponentType | null> {
-  try {
-    const mod = await import(`../content/blog/${slug}.mdx`)
-    return mod.default
-  } catch (error) {
-    console.error(`Failed to load blog post: ${slug}`, error)
-    return null
-  }
-}
-```
-
-## Adding Content
-
-### New blog post
-1. Create `src/content/blog/<slug>.mdx` with frontmatter (`title`, `description`, `date`, `tags`)
-2. Add an entry to the `blogPosts` array in `src/lib/blog.ts`
-
-### New page/route
-1. Create `src/pages/MyPage.tsx` (default or named export)
-2. Add a `<Route>` in `src/App.tsx`, wrapping with `<DesktopLayout>` or `<EditorLayout>` as appropriate
-
-### New component
-Place in the most specific subdirectory under `src/components/`. Follow the Card/Button pattern above.
-
-## Key Dependencies & Versions
-
-| Package | Version |
-|---------|---------|
-| react | 19.2.4 |
-| vite | 8.0.0 |
-| tailwindcss | 4.2.1 |
-| react-router-dom | 7.13.1 |
-| framer-motion | 12.36.0 |
-| typescript | ~5.9.3 |
-| @mdx-js/rollup | 3.1.1 |
-
----
-**Last Updated**: 2026-04-12 | **For**: AI coding agents in this repository
+- React `StrictMode` is on, so effects double-invoke in dev; that can duplicate analytics events locally.
+- The Formspree endpoint is hardcoded in `ContactForm.tsx` (`formspree.io/f/mjgjbbjv`); the setup doc's placeholder instructions are stale.
+- `SEO.tsx` and `index.html` reference `/og-image.png`, which is not in `public/`.
+- `useClickParticles.ts` exists but is currently unused.
+- `npm run lint` is currently green. Keep it that way: `react-hooks/set-state-in-effect` is enabled, so don't call `setState` synchronously inside an effect — derive loading state from a keyed `loaded` value instead.
